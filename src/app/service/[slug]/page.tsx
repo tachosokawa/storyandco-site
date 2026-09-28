@@ -102,13 +102,37 @@ export default async function ServiceDetailPage({ params }: { params: Promise<{ 
           description: serviceData.description,
           url: `${siteUrl}/service/patchandplay`,
           ...(serviceData.logo?.url ? { image: serviceData.logo.url } : {}),
-          areaServed: ['原宿', '表参道', '東京'],
+          areaServed: ['原宿', '表参道', '東京', '新宿'],
           address: {
             '@type': 'PostalAddress',
-            addressRegion: '東京都',
+            streetAddress: '神宮前6丁目6-2 原宿ベルピア104',
             addressLocality: '渋谷区',
+            addressRegion: '東京都',
+            postalCode: '150-0001',
             addressCountry: 'JP',
           },
+          department: [
+            {
+              '@type': 'ClothingStore',
+              name: 'PATCH&PLAY 新宿店',
+              address: {
+                '@type': 'PostalAddress',
+                streetAddress: '新宿3丁目7-1 東急ステイ新宿1F',
+                addressLocality: '新宿区',
+                addressRegion: '東京都',
+                postalCode: '160-0022',
+                addressCountry: 'JP',
+              },
+              openingHoursSpecification: {
+                '@type': 'OpeningHoursSpecification',
+                dayOfWeek: [
+                  'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday',
+                ],
+                opens: '12:00',
+                closes: '20:00',
+              },
+            },
+          ],
           parentOrganization: {
             '@type': 'Organization',
             name: '株式会社STORY&Co.',
