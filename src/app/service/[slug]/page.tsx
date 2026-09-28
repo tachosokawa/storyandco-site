@@ -103,6 +103,7 @@ export default async function ServiceDetailPage({ params }: { params: Promise<{ 
           url: `${siteUrl}/service/patchandplay`,
           ...(serviceData.logo?.url ? { image: serviceData.logo.url } : {}),
           areaServed: ['原宿', '表参道', '東京', '新宿'],
+          telephone: '080-7167-2756',
           address: {
             '@type': 'PostalAddress',
             streetAddress: '神宮前6丁目6-2 原宿ベルピア104',
@@ -115,6 +116,7 @@ export default async function ServiceDetailPage({ params }: { params: Promise<{ 
             {
               '@type': 'ClothingStore',
               name: 'PATCH&PLAY 新宿店',
+              telephone: '080-4187-9218',
               address: {
                 '@type': 'PostalAddress',
                 streetAddress: '新宿3丁目7-1 東急ステイ新宿1F',
