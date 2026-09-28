@@ -4,7 +4,7 @@ export const metadata: Metadata = {
   title: 'プライバシーポリシー',
   description: 'STORY&Co.のプライバシーポリシー。個人情報の取り扱いについて。',
   alternates: { canonical: '/privacy' },
-  openGraph: { url: '/privacy' },
+  openGraph: { type: 'website', siteName: 'STORY & Co.', url: '/privacy' },
 }
 
 export default function PrivacyPage() {

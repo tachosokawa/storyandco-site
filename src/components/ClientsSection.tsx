@@ -271,6 +271,9 @@ export default function ClientsSection() {
               <img
                 src={isPrevHovered ? "/images/clients/arrow-left-white.svg" : "/images/clients/arrow-right.svg"}
                 className={!isPrevHovered ? 'translate-x-[1px] rotate-180' : ''}
+                width={20}
+                height={20}
+                alt="前へ"
               />
             </button>
             <button
@@ -286,6 +289,9 @@ export default function ClientsSection() {
               <img
                 src={isNextHovered ? "/images/clients/arrow-left-white.svg" : "/images/clients/arrow-right.svg"}
                 className={isNextHovered ? 'translate-x-[1px] rotate-180' : ''}
+                width={20}
+                height={20}
+                alt="次へ"
               />
             </button>
           </span>

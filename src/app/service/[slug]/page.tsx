@@ -118,6 +118,14 @@ export default async function ServiceDetailPage({ params }: { params: Promise<{ 
             'https://www.instagram.com/patchandplay_tokyo/',
             'https://www.tiktok.com/@patchandplay_tokyo',
           ],
+          openingHoursSpecification: {
+            '@type': 'OpeningHoursSpecification',
+            dayOfWeek: [
+              'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday',
+            ],
+            opens: '12:00',
+            closes: '20:00',
+          },
           hasOfferCatalog: {
             '@type': 'OfferCatalog',
             name: 'お直し・カスタムメニュー',

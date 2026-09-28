@@ -5,7 +5,7 @@ export const metadata: Metadata = {
   title: '採用情報',
   description: 'STORY&Co.の採用情報。体験やコミュニティのデザインを通じて、新しい物語を一緒に生み出す仲間を募集しています。',
   alternates: { canonical: '/recruit' },
-  openGraph: { url: '/recruit' },
+  openGraph: { type: 'website', siteName: 'STORY & Co.', url: '/recruit' },
 }
 
 export default function RecruitPage() {

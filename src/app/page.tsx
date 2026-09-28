@@ -3,7 +3,7 @@ import HeroSection from '@/components/HeroSection'
 
 export const metadata: Metadata = {
   alternates: { canonical: '/' },
-  openGraph: { url: '/' },
+  openGraph: { type: 'website', siteName: 'STORY & Co.', url: '/' },
 }
 import AboutSection from '@/components/AboutSection'
 import ClientsSection from '@/components/ClientsSection'

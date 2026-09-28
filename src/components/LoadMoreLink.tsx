@@ -18,8 +18,8 @@ export default function LoadMoreLink({
   const content = (
     <div className="flex w-full items-center transition-colors group transition-all justify-between font-bold">
       {linkText}
-      <img src="/images/clients/arrow-long-right.svg" alt="arrow" className="rotate-90 group-hover:hidden" width={20} height={12} />
-      <img src="/images/clients/arrow-long-right-white.svg" alt="arrow" className="rotate-90 hidden group-hover:block" width={20} height={12} />
+      <img src="/images/clients/arrow-long-right.svg" alt="" className="rotate-90 group-hover:hidden" width={20} height={12} />
+      <img src="/images/clients/arrow-long-right-white.svg" alt="" className="rotate-90 hidden group-hover:block" width={20} height={12} />
     </div>
   )
 

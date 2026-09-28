@@ -28,6 +28,8 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
       description,
       alternates: { canonical: `/cases/${id}` },
       openGraph: {
+        type: 'website',
+        siteName: 'STORY & Co.',
         title: data.title,
         description,
         url: `/cases/${id}`,

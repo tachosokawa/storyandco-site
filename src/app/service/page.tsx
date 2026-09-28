@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   title: '事業のこと',
   description: 'STORY&Co.の事業紹介。お直し・刺繍のPATCH&PLAY、アップサイクルのNewMake、体験プラットフォームAND STORY、地域・イベントプロデュース、SDGs推進支援まで。',
   alternates: { canonical: '/service' },
-  openGraph: { url: '/service' },
+  openGraph: { type: 'website', siteName: 'STORY & Co.', url: '/service' },
 }
 
 export default function ServicePage() {

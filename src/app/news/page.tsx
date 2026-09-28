@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   title: 'お知らせ・プレスリリース',
   description: 'STORY&Co.のお知らせ・プレスリリース・メディア掲載・イベント情報。PATCH&PLAY・NewMakeの最新情報を掲載しています。',
   alternates: { canonical: '/news' },
-  openGraph: { url: '/news' },
+  openGraph: { type: 'website', siteName: 'STORY & Co.', url: '/news' },
 }
 
 const tabs = [
