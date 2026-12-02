@@ -83,8 +83,10 @@ export default function ServicesSection() {
         <div className="col-span-1 lg:col-span-5 border-t md:border-t-0 border-b border-[#2d2a24] pt-3 md:pt-4 lg:pt-[17px] pb-3 md:pb-4 lg:pb-[19px] px-[20px] md:px-6 lg:px-[40px]">
           <h2 className="text-sm md:text-base lg:text-[16px] font-sans font-medium text-[#2d2a24]" style={{ lineHeight: '2' }}>私たちの事業</h2>
         </div>
-        <div className="col-span-1 lg:col-span-2 border-b lg:border-r border-[#2d2a24] flex items-center py-[48px] md:py-[64px] px-[20px] md:px-[40px]">
-          <Diagram />
+        <div className="col-span-1 lg:col-span-2 border-b lg:border-r border-[#2d2a24] py-[48px] md:py-[64px] px-[20px] md:px-[40px]">
+          <div className="lg:sticky lg:top-[120px]">
+            <Diagram />
+          </div>
         </div>
         <div className="col-span-1 lg:col-span-3 border-b border-[#2d2a24]">
           {businesses.map((b, i) => (

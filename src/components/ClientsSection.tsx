@@ -56,6 +56,9 @@ const flowingLogos: Logo[] = [
   { name: 'kakimori', src: '/images/clients/kakimori.svg' },
 ]
 
+// 旧サイトから引き継いだロゴ（/images/clients/*.svg）は 320×240 の余白付きの画像なので、大きめの枠で表示してそろえる
+const isLegacy = (src: string) => !src.includes('/logos/')
+
 export default function ClientsSection() {
   return (
     <section className="border-t border-b border-[#2d2a24]">
@@ -73,13 +76,13 @@ export default function ClientsSection() {
         {fixedLogos.map((logo, i) => (
           <li
             key={logo.name}
-            className={`flex items-center justify-center h-[96px] md:h-[140px] px-[20px] md:px-[40px] border-[#2d2a24] ${i < 6 ? 'border-b' : ''} ${i >= 4 ? 'md:border-b-0' : 'md:border-b'} ${i % 2 === 0 ? 'border-r' : ''} md:border-r ${i % 4 === 3 ? 'md:border-r-0' : ''}`}
+            className={`flex items-center justify-center overflow-hidden h-[96px] md:h-[140px] px-[20px] md:px-[40px] border-[#2d2a24] ${i < 6 ? 'border-b' : ''} ${i >= 4 ? 'md:border-b-0' : 'md:border-b'} ${i % 2 === 0 ? 'border-r' : ''} md:border-r ${i % 4 === 3 ? 'md:border-r-0' : ''}`}
           >
             <img
               src={logo.src}
               alt={logo.name}
               loading="lazy"
-              className={`max-h-[40px] md:max-h-[56px] max-w-full w-auto object-contain grayscale ${logo.className || ''}`}
+              className={`${isLegacy(logo.src) ? 'h-[96px] md:h-[132px] max-w-none' : 'max-h-[40px] md:max-h-[56px] max-w-full'} w-auto object-contain grayscale ${logo.className || ''}`}
             />
           </li>
         ))}
@@ -87,14 +90,14 @@ export default function ClientsSection() {
 
       {/* 流れる帯：マウスを乗せる・タップすると止まる */}
       <div className="clients-marquee overflow-hidden border-t border-[#2d2a24]" tabIndex={0} aria-label="そのほかの主な実績">
-        <ul className="clients-marquee-track flex w-max items-center gap-[40px] md:gap-[64px] py-[24px] md:py-[32px] px-[20px]">
+        <ul className="clients-marquee-track flex w-max items-center gap-[40px] md:gap-[64px] h-[88px] md:h-[112px] px-[20px]">
           {[...flowingLogos, ...flowingLogos].map((logo, i) => (
             <li key={`${logo.name}-${i}`} className="shrink-0 flex items-center" aria-hidden={i >= flowingLogos.length}>
               <img
                 src={logo.src}
                 alt={i < flowingLogos.length ? logo.name : ''}
                 loading="lazy"
-                className={`h-[28px] md:h-[36px] w-auto max-w-[140px] object-contain grayscale ${logo.className || ''}`}
+                className={`${isLegacy(logo.src) ? 'h-[72px] md:h-[96px] max-w-none -mx-[24px] md:-mx-[32px]' : 'h-[28px] md:h-[36px] max-w-[140px]'} w-auto object-contain grayscale ${logo.className || ''}`}
               />
             </li>
           ))}
