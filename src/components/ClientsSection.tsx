@@ -1,368 +1,105 @@
-'use client'
+// TOP「A. 最初の画面＋主な実績ロゴ」のロゴ欄
+// ロゴはカラーのファイルのまま置き、表示のときに CSS の grayscale で白黒にする。
+// brightness(0) などで塗りつぶさない（タカラトミーの白い文字が消えるため）。
 
-import { useState, useEffect, useRef } from 'react'
+type Logo = {
+  name: string // 画像の説明（alt）
+  src: string
+  className?: string // 白黒にしたときの濃さ・大きさの個別調整
+}
 
-const clientLogos = [
-  { name: 'adidas', file: 'adidas.svg' },
-  { name: 'ADORE', file: 'adore.svg' },
-  { name: 'allbirds', file: 'allbirds.svg' },
-  { name: 'asahikawa', file: 'asahikawa.svg' },
-  { name: 'ASICS', file: 'asics.svg' },
-  { name: 'Brother', file: 'brother.svg' },
-  { name: 'Coleman', file: 'coleman.svg' },
-  { name: 'DESCENTE', file: 'descant.svg' },
-  { name: 'kakimori', file: 'kakimori.svg' },
-  { name: 'KEEN', file: 'keen.svg' },
-  { name: 'KITAGAS', file: 'kitagus.svg' },
-  { name: 'le coq sportif', file: 'lecoq.svg' },
-  { name: 'Marubeni', file: 'marubeni.svg' },
-  { name: 'MARGARET HOWELL', file: 'mh.svg' },
-  { name: 'minne', file: 'minne.svg' },
-  { name: 'NATURAL BEAUTY BASIC', file: 'naturalbasics.svg' },
-  { name: 'New Balance', file: 'newbalance.svg' },
-  { name: 'OLD ENGLAND', file: 'oldengland.svg' },
-  { name: 'Osaka Metro Group', file: 'osakametro.svg' },
-  { name: 'SMBC 三井住友カード', file: 'smbc.svg' },
-  { name: 'Teva', file: 'teva.svg' },
-  { name: '東京メトロ', file: 'tokyometro.svg' },
-  { name: '東急不動産', file: 'tokyu.svg' },
-  { name: 'WHOLE EARTH', file: 'wholeearth.svg' },
-  { name: 'SUPER SPORTS XEBIO', file: 'xebio.svg' },
-  { name: 'YKK', file: 'ykk.svg' },
+// 固定表示の8社（2026/10/20決定の並び順）
+const fixedLogos: Logo[] = [
+  { name: '経済産業省', src: '/images/clients/logos/meti.png' },
+  { name: '東京都', src: '/images/clients/logos/tokyo.svg', className: 'brightness-[0.55] contrast-[1.4]' },
+  { name: '東急不動産', src: '/images/clients/tokyu.svg' },
+  { name: 'ブラザー販売', src: '/images/clients/brother.svg' },
+  { name: 'タカラトミー', src: '/images/clients/logos/takaratomy.png' },
+  { name: 'メルカリ', src: '/images/clients/logos/mercari.svg' },
+  { name: '東急ステイ（東急リゾーツ＆ステイ）', src: '/images/clients/logos/tokyustay.svg' },
+  { name: 'MINI（ビー・エム・ダブリュー）', src: '/images/clients/logos/mini.png' },
 ]
 
-const ROWS = 3
-const COLUMNS_VISIBLE_DESKTOP = 5
-const COLUMNS_VISIBLE_MOBILE = 2.5
-const AUTO_SLIDE_INTERVAL = 3000 // 3 seconds
+// 流れる帯（「取引先ロゴ 掲載・許可管理」で継続掲載の会社）
+const flowingLogos: Logo[] = [
+  { name: 'ルミネエスト新宿', src: '/images/clients/logos/lumineest.png', className: 'brightness-[0.7] contrast-[1.3]' },
+  { name: '調布PARCO', src: '/images/clients/logos/chofuparco.svg' },
+  { name: "ARC'TERYX", src: '/images/clients/logos/arcteryx.svg' },
+  { name: "BAYCREW'S", src: '/images/clients/logos/baycrews.png' },
+  { name: 'URBAN RESEARCH', src: '/images/clients/logos/urbanresearch.png' },
+  { name: 'Coachtopia', src: '/images/clients/logos/coachtopia.png' },
+  { name: 'MISSONI', src: '/images/clients/logos/missoni.png' },
+  { name: 'WHILL', src: '/images/clients/logos/whill.png' },
+  { name: '東京メトロ', src: '/images/clients/tokyometro.svg' },
+  { name: 'YKK', src: '/images/clients/ykk.svg' },
+  { name: '三井住友カード', src: '/images/clients/smbc.svg' },
+  { name: '北海道ガス', src: '/images/clients/kitagus.svg' },
+  { name: '丸紅', src: '/images/clients/marubeni.svg' },
+  { name: 'adidas', src: '/images/clients/adidas.svg' },
+  { name: 'DESCENTE', src: '/images/clients/descant.svg' },
+  { name: 'NATURAL BEAUTY BASIC', src: '/images/clients/naturalbasics.svg' },
+  { name: 'Coleman', src: '/images/clients/coleman.svg' },
+  { name: 'Osaka Metro', src: '/images/clients/osakametro.svg' },
+  { name: '旭川市', src: '/images/clients/asahikawa.svg' },
+  { name: 'KEEN', src: '/images/clients/keen.svg' },
+  { name: 'OLD ENGLAND', src: '/images/clients/oldengland.svg' },
+  { name: 'minne', src: '/images/clients/minne.svg' },
+  { name: 'New Balance', src: '/images/clients/newbalance.svg' },
+  { name: 'MARGARET HOWELL', src: '/images/clients/mh.svg' },
+  { name: 'ASICS', src: '/images/clients/asics.svg' },
+  { name: 'allbirds', src: '/images/clients/allbirds.svg' },
+  { name: 'le coq sportif', src: '/images/clients/lecoq.svg' },
+  { name: 'Teva', src: '/images/clients/teva.svg' },
+  { name: 'SUPER SPORTS XEBIO', src: '/images/clients/xebio.svg' },
+  { name: 'WHOLE EARTH', src: '/images/clients/wholeearth.svg' },
+  { name: 'ADORE', src: '/images/clients/adore.svg' },
+  { name: 'kakimori', src: '/images/clients/kakimori.svg' },
+]
 
 export default function ClientsSection() {
-  const [mounted, setMounted] = useState(false)
-  const [columnsVisible, setColumnsVisible] = useState(COLUMNS_VISIBLE_DESKTOP)
-  const [isMobile, setIsMobile] = useState(false)
-
-  // Organize original logos into columns first
-  const originalColumns: (typeof clientLogos[number])[][] = []
-  for (let i = 0; i < clientLogos.length; i += ROWS) {
-    originalColumns.push(clientLogos.slice(i, i + ROWS))
-  }
-  const originalColumnCount = originalColumns.length
-  
-  // Duplicate columns for seamless infinite loop (need at least 2 sets)
-  const columns = [...originalColumns, ...originalColumns, ...originalColumns]
-  const totalColumns = columns.length
-  
-  const [currentColumn, setCurrentColumn] = useState(originalColumnCount)
-  const [isTransitioning, setIsTransitioning] = useState(true)
-  const [isPrevHovered, setIsPrevHovered] = useState(false)
-  const [isNextHovered, setIsNextHovered] = useState(false)
-  const autoSlideRef = useRef<NodeJS.Timeout | null>(null)
-  const scrollContainerRef = useRef<HTMLDivElement>(null)
-  const [scrollProgress, setScrollProgress] = useState(0)
-  const [isDragging, setIsDragging] = useState(false)
-  const scrollbarRef = useRef<HTMLDivElement>(null)
-  const [showScrollbar, setShowScrollbar] = useState(false)
-  const [scrollbarWidth, setScrollbarWidth] = useState(0)
-  const THUMB_WIDTH = 12 // Fixed thumb width in pixels
-
-  // Set mounted flag after hydration
-  useEffect(() => {
-    setMounted(true)
-  }, [])
-
-  // Check if we're on mobile and set columns visible accordingly
-  useEffect(() => {
-    if (!mounted) return
-    const checkMobile = () => {
-      const mobile = window.innerWidth < 768
-      setIsMobile(mobile)
-      setColumnsVisible(mobile ? COLUMNS_VISIBLE_MOBILE : COLUMNS_VISIBLE_DESKTOP)
-    }
-
-    checkMobile()
-    window.addEventListener('resize', checkMobile)
-
-    return () => {
-      window.removeEventListener('resize', checkMobile)
-    }
-  }, [mounted])
-
-  const handlePrev = () => {
-    setCurrentColumn((prev) => {
-      if (prev <= originalColumnCount) {
-        // Jump to the end of the duplicate set (same content as start)
-        return originalColumnCount * 2 - 1
-      }
-      return prev - 1
-    })
-  }
-
-  const handleNext = () => {
-    setCurrentColumn((prev) => {
-      return prev + 1
-    })
-  }
-
-  // Handle seamless reset when reaching the boundary
-  useEffect(() => {
-    if (currentColumn >= originalColumnCount * 2) {
-      // We've scrolled past the second duplicate, reset to the first duplicate (same content)
-      setIsTransitioning(false)
-      const resetTimeout = setTimeout(() => {
-        setCurrentColumn(originalColumnCount)
-        setTimeout(() => {
-          setIsTransitioning(true)
-        }, 50)
-      }, 50)
-      return () => clearTimeout(resetTimeout)
-    }
-  }, [currentColumn, originalColumnCount])
-
-  // Auto-slide functionality - move one column at a time with seamless loop (desktop only)
-  useEffect(() => {
-    if (isMobile) {
-      return // Don't auto-slide on mobile
-    }
-
-    autoSlideRef.current = setInterval(() => {
-      setCurrentColumn((prev) => {
-        return prev + 1
-      })
-    }, AUTO_SLIDE_INTERVAL)
-
-    return () => {
-      if (autoSlideRef.current) {
-        clearInterval(autoSlideRef.current)
-      }
-    }
-  }, [isMobile])
-
-  // Track scroll position for mobile scrollbar
-  useEffect(() => {
-    if (!isMobile || !scrollContainerRef.current) return
-
-    const container = scrollContainerRef.current
-    const updateScrollProgress = () => {
-      const scrollLeft = container.scrollLeft
-      const scrollWidth = container.scrollWidth
-      const clientWidth = container.clientWidth
-      const maxScroll = scrollWidth - clientWidth
-      const progress = maxScroll > 0 ? scrollLeft / maxScroll : 0
-      setScrollProgress(progress)
-      
-      // Update scrollbar width for thumb positioning
-      if (scrollbarRef.current) {
-        setScrollbarWidth(scrollbarRef.current.offsetWidth)
-      }
-      
-      // Show scrollbar only if content is scrollable
-      setShowScrollbar(scrollWidth > clientWidth)
-    }
-
-    container.addEventListener('scroll', updateScrollProgress)
-    const resizeObserver = new ResizeObserver(updateScrollProgress)
-    resizeObserver.observe(container)
-    
-    // Also observe scrollbar width changes
-    let scrollbarResizeObserver: ResizeObserver | null = null
-    if (scrollbarRef.current) {
-      scrollbarResizeObserver = new ResizeObserver(updateScrollProgress)
-      scrollbarResizeObserver.observe(scrollbarRef.current)
-    }
-    
-    updateScrollProgress() // Initial calculation
-
-    return () => {
-      container.removeEventListener('scroll', updateScrollProgress)
-      resizeObserver.disconnect()
-      if (scrollbarResizeObserver) {
-        scrollbarResizeObserver.disconnect()
-      }
-    }
-  }, [isMobile])
-
-  // Track scrollbar width when it becomes available
-  useEffect(() => {
-    if (!isMobile || !showScrollbar || !scrollbarRef.current) return
-
-    const updateScrollbarWidth = () => {
-      if (scrollbarRef.current) {
-        setScrollbarWidth(scrollbarRef.current.offsetWidth)
-      }
-    }
-
-    updateScrollbarWidth()
-    const resizeObserver = new ResizeObserver(updateScrollbarWidth)
-    resizeObserver.observe(scrollbarRef.current)
-
-    return () => {
-      resizeObserver.disconnect()
-    }
-  }, [isMobile, showScrollbar])
-
-  // Handle scrollbar drag (mouse and touch)
-  const handleScrollbarStart = (clientX: number) => {
-    if (!isMobile || !scrollContainerRef.current || !scrollbarRef.current) return
-    
-    setIsDragging(true)
-    const scrollbar = scrollbarRef.current
-    const container = scrollContainerRef.current
-    const scrollbarRect = scrollbar.getBoundingClientRect()
-    const startX = clientX
-    const startScrollLeft = container.scrollLeft
-    const scrollWidth = container.scrollWidth
-    const clientWidth = container.clientWidth
-    const maxScroll = scrollWidth - clientWidth
-    const scrollbarWidth = scrollbarRect.width
-
-    const handleMove = (e: MouseEvent | TouchEvent) => {
-      const currentX = 'touches' in e ? e.touches[0].clientX : e.clientX
-      const deltaX = currentX - startX
-      const scrollRatio = maxScroll / (scrollbarWidth - THUMB_WIDTH)
-      const newScrollLeft = startScrollLeft + deltaX * scrollRatio
-      container.scrollLeft = Math.max(0, Math.min(maxScroll, newScrollLeft))
-    }
-
-    const handleEnd = () => {
-      setIsDragging(false)
-      document.removeEventListener('mousemove', handleMove as EventListener)
-      document.removeEventListener('mouseup', handleEnd)
-      document.removeEventListener('touchmove', handleMove as EventListener)
-      document.removeEventListener('touchend', handleEnd)
-    }
-
-    document.addEventListener('mousemove', handleMove as EventListener)
-    document.addEventListener('mouseup', handleEnd)
-    document.addEventListener('touchmove', handleMove as EventListener, { passive: false })
-    document.addEventListener('touchend', handleEnd)
-  }
-
-  const handleScrollbarMouseDown = (e: React.MouseEvent) => {
-    e.preventDefault()
-    handleScrollbarStart(e.clientX)
-  }
-
-  const handleScrollbarTouchStart = (e: React.TouchEvent) => {
-    e.preventDefault()
-    handleScrollbarStart(e.touches[0].clientX)
-  }
-
-  const canGoPrev = true // Always allow prev for infinite loop
-  const canGoNext = true // Always allow next for infinite loop
-
   return (
-    <section className="border-b border-[#2d2a24]">
-      <div className="border-b border-[#2d2a24] block md:flex items-center justify-between h-[96px]">
-        <div className='px-[20px] md:px-[40px] flex items-center pr-[40px] border-r-0 md:border-r border-[#2d2a24] h-full'>
-          <p className="text-[36px] md:text-[40px] text-[#333] font-semibold font-poppins tracking-[-0.04em] leading-[1]">Our clients</p>
+    <section className="border-t border-b border-[#2d2a24]">
+      <div className="border-b border-[#2d2a24] block md:flex items-center justify-between md:h-[96px]">
+        <div className="px-[20px] md:px-[40px] pt-[20px] md:pt-0 flex items-center pr-[40px] md:border-r border-[#2d2a24] h-full">
+          <h2 className="text-[36px] md:text-[40px] text-[#333] font-semibold font-poppins tracking-[-0.04em] leading-[1]">Our clients</h2>
         </div>
-        <div className='px-[20px] md:px-[40px] pt-[12px] md:pt-0 pb-[16px] md:pb-0 flex items-center justify-start md:justify-end md:h-full border-b border-[#2d2a24] md:border-b-0'>
-          <span className='hidden md:flex mr-[40px] border border-[#2d2a24] rounded-lg'>
-            <button
-              name='prev'
-              onClick={handlePrev}
-              disabled={!canGoPrev}
-              onMouseEnter={() => setIsPrevHovered(true)}
-              onMouseLeave={() => setIsPrevHovered(false)}
-              className={`rounded-lg pl-[16px] pr-[20px] py-[16px] hover:bg-[#18bed7] hover:text-[#FFF] transition-all ${
-                !canGoPrev ? 'opacity-50 cursor-not-allowed' : ''
-              }`}
-            >
-              <img
-                src={isPrevHovered ? "/images/clients/arrow-left-white.svg" : "/images/clients/arrow-right.svg"}
-                className={!isPrevHovered ? 'translate-x-[1px] rotate-180' : ''}
-                width={20}
-                height={20}
-                alt="前へ"
-              />
-            </button>
-            <button
-              name='next'
-              onClick={handleNext}
-              disabled={!canGoNext}
-              onMouseEnter={() => setIsNextHovered(true)}
-              onMouseLeave={() => setIsNextHovered(false)}
-              className={`rounded-lg hover:bg-[#18bed7] hover:text-[#FFFDF7] pl-[20px] pr-[16px] py-[16px]   transition-all ${
-                !canGoNext ? 'opacity-50 cursor-not-allowed' : ''
-              }`}
-            >
-              <img
-                src={isNextHovered ? "/images/clients/arrow-left-white.svg" : "/images/clients/arrow-right.svg"}
-                className={isNextHovered ? 'translate-x-[1px] rotate-180' : ''}
-                width={20}
-                height={20}
-                alt="次へ"
-              />
-            </button>
-          </span>
-          <div className='hidden md:block w-[1px] h-full bg-[#2d2a24]'></div>
-          <p className='text-[12px] md:text-[16px] font-medium text-[#333] tracking-[0.04em] leading-[2] font-sans pl-0 md:pl-[40px]'>お取引企業</p>
+        <div className="px-[20px] md:px-[40px] pt-[12px] md:pt-0 pb-[16px] md:pb-0 flex items-center justify-start md:justify-end md:h-full">
+          <p className="text-[12px] md:text-[16px] font-medium text-[#333] tracking-[0.04em] leading-[2] font-sans">主な実績</p>
         </div>
       </div>
-      <div 
-        ref={scrollContainerRef}
-        className="overflow-x-auto overflow-y-hidden md:overflow-hidden scrollbar-hide-mobile"
-        style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
-      >
-        <div 
-          className={`pt-[70px] pb-[20px] md:py-0 flex md:border-b-0 ${isMobile ? '' : (isTransitioning ? 'transition-transform duration-1000 ease-in-out' : '')}`}
-          style={isMobile ? {} : { transform: `translateX(-${currentColumn * (100 / columnsVisible)}%)` }}
-        >
-          {columns.map((columnLogos, columnIndex) => {
-            return (
-              <div 
-                key={columnIndex}
-                className="flex flex-col shrink-0"
-                style={{ width: `${100 / columnsVisible}%` }}
-              >
-                {Array.from({ length: ROWS }).map((_, rowIndex) => {
-                  const logo = columnLogos[rowIndex]
-                  const isFinalRow = rowIndex === ROWS - 1
-                  const isFinalColumn = columnIndex % columnsVisible === columnsVisible - 1
-                  const shouldRemoveClass = isFinalRow
-                  
-                  return (
-                    <div
-                      key={`${columnIndex}-${rowIndex}`}
-                      className={`shrink-0 flex items-center justify-center h-[100px] md:h-[200px] w-[152px] relative ${shouldRemoveClass ? '' : 'client-logo-item'}`}
-                    >
-                      {logo && (
-                        <img
-                          src={`/images/clients/${logo.file}`}
-                          alt={logo.name}
-                          className="max-h-65 max-w-[120px] object-contain grayscale hover:grayscale-0 transition-all"
-                        />
-                      )}
-                    </div>
-                  )
-                })}
-              </div>
-            )
-          })}
-        </div>
-      </div>
-      {/* Custom scrollbar for mobile only */}
-      {isMobile && showScrollbar && (
-        <div className="md:hidden px-[20px] py-[34px] border-t border-[#2d2a24]">
-          <div 
-            ref={scrollbarRef}
-            className="relative h-[1px] bg-[#2d2a24] rounded-full cursor-pointer select-none"
-            onMouseDown={handleScrollbarMouseDown}
-            onTouchStart={handleScrollbarTouchStart}
+
+      {/* 固定表示：PCは4列×2段、スマホは2列×4段 */}
+      <ul className="grid grid-cols-2 md:grid-cols-4">
+        {fixedLogos.map((logo, i) => (
+          <li
+            key={logo.name}
+            className={`flex items-center justify-center h-[96px] md:h-[140px] px-[20px] md:px-[40px] border-[#2d2a24] ${i < 6 ? 'border-b' : ''} ${i >= 4 ? 'md:border-b-0' : 'md:border-b'} ${i % 2 === 0 ? 'border-r' : ''} md:border-r ${i % 4 === 3 ? 'md:border-r-0' : ''}`}
           >
-            <div
-              className={`absolute aspect-square bg-[#2d2a24] rounded-full ${isDragging ? '' : 'transition-all duration-100'}`}
-              style={{
-                top:'-5px',
-                width: `${THUMB_WIDTH}px`,
-                left: scrollbarWidth > 0 
-                  ? `${scrollProgress * (scrollbarWidth - THUMB_WIDTH)}px`
-                  : '0px',
-              }}
+            <img
+              src={logo.src}
+              alt={logo.name}
+              loading="lazy"
+              className={`max-h-[40px] md:max-h-[56px] max-w-full w-auto object-contain grayscale ${logo.className || ''}`}
             />
-          </div>
-        </div>
-      )}
+          </li>
+        ))}
+      </ul>
+
+      {/* 流れる帯：マウスを乗せる・タップすると止まる */}
+      <div className="clients-marquee overflow-hidden border-t border-[#2d2a24]" tabIndex={0} aria-label="そのほかの主な実績">
+        <ul className="clients-marquee-track flex w-max items-center gap-[40px] md:gap-[64px] py-[24px] md:py-[32px] px-[20px]">
+          {[...flowingLogos, ...flowingLogos].map((logo, i) => (
+            <li key={`${logo.name}-${i}`} className="shrink-0 flex items-center" aria-hidden={i >= flowingLogos.length}>
+              <img
+                src={logo.src}
+                alt={i < flowingLogos.length ? logo.name : ''}
+                loading="lazy"
+                className={`h-[28px] md:h-[36px] w-auto max-w-[140px] object-contain grayscale ${logo.className || ''}`}
+              />
+            </li>
+          ))}
+        </ul>
+      </div>
     </section>
   )
 }

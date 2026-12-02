@@ -21,6 +21,9 @@ const nextConfig = {
   },
   async redirects() {
     return [
+      // 2026-12 TOP改修：事業の一覧ページと採用ページを廃止
+      { source: '/service', destination: '/#business', permanent: true },
+      { source: '/recruit', destination: 'https://www.wantedly.com/companies/storyandco', permanent: true },
       // Old STUDIO URLs → New Next.js URLs (301 permanent redirects)
       { source: '/home', destination: '/', permanent: true },
       { source: '/home/', destination: '/', permanent: true },
@@ -36,7 +39,7 @@ const nextConfig = {
       { source: '/news/category/:slug', destination: '/news', permanent: true },
       // Old service URLs with different slugs
       { source: '/service/new-make', destination: '/service/newmake', permanent: true },
-      { source: '/service/towernohour', destination: '/service', permanent: true },
+      { source: '/service/towernohour', destination: '/', permanent: true },
       // Old service URL variants
       { source: '/service/and-story', destination: '/service/andstory', permanent: true },
       // Old STUDIO news URLs (IDs don't match new microCMS IDs)

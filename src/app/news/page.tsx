@@ -52,7 +52,7 @@ export default async function NewsPage() {
         </h1>
         <p className="mt-5 text-[18px] sm:text-lg md:text-xl lg:text-[20px] font-sans font-bold text-[#2d2a24] leading-[2] tracking-[0.04em]">インフォメーション</p>
       </div>
-      <TabsSection items={news} tabs={tabs} itemLink="/news"/>
+      <TabsSection items={news} tabs={tabs} itemLink="/news" loadMoreText="もっと見る"/>
       <ContactSection />
       <RecruitSection />
       <AndStorySection />

@@ -4,6 +4,8 @@ import ContactSection from '@/components/ContactSection'
 import RecruitSection from '@/components/RecruitSection'
 import AndStorySection from '@/components/AndStorySection'
 import TabsSection from '@/components/TabsSection'
+import Link from 'next/link'
+import CommonLink from '@/components/CommonLink'
 
 
 export const metadata: Metadata = {
@@ -20,6 +22,8 @@ type CaseItem = {
   serviceCategory?: string[]
   summary?: string
   tags?: string[]
+  issues?: string[]
+  industries?: string[]
   thumbnail?: {
     url: string
   }
@@ -48,8 +52,24 @@ const tabs = [
   { id: 'sdgs', label: 'SDGs推進支援', category: 'SDGs推進支援', minWidth: '134.5px' },
 ]
 
-export default async function CasesPage() {
-  const cases = await getLatestCases()
+type SearchParams = Promise<{ [key: string]: string | string[] | undefined }>
+
+function firstParam(v: string | string[] | undefined): string {
+  return (Array.isArray(v) ? v[0] : v || '').trim()
+}
+
+export default async function CasesPage({ searchParams }: { searchParams: SearchParams }) {
+  const params = await searchParams
+  const issue = firstParam(params.issue)
+  const industry = firstParam(params.industry)
+  const allCases = await getLatestCases()
+  // TOPの課題カード・「業種から探す」からの絞り込み
+  const cases = allCases.filter((c) => {
+    if (issue && !(Array.isArray(c.issues) && c.issues.some((v) => String(v).trim() === issue))) return false
+    if (industry && !(Array.isArray(c.industries) && c.industries.some((v) => String(v).trim() === industry))) return false
+    return true
+  })
+  const filterLabel = issue ? `課題：${issue}` : industry ? `業種：${industry}` : ''
 
   return (
     <>
@@ -63,7 +83,22 @@ export default async function CasesPage() {
         </h1>
         <p className="mt-5 text-[18px] sm:text-lg md:text-xl lg:text-[20px] font-sans font-bold text-[#2d2a24] leading-[2] tracking-[0.04em]">事例のご紹介</p>
       </div>
-      <TabsSection items={cases} tabs={tabs} itemLink={"cases"} />
+      {filterLabel && (
+        <div className="border-b border-[#2d2a24] px-[20px] md:px-[40px] pt-[12px] md:pt-[17px] pb-[16px] md:pb-[19px] flex flex-wrap items-center justify-between gap-2 font-sans text-[12px] md:text-[16px] font-medium leading-[2] tracking-[0.04em] text-[#333]">
+          <p>{filterLabel}</p>
+          <Link href="/cases" className="underline underline-offset-4 hover:text-[#18bed7]">すべての事例を見る</Link>
+        </div>
+      )}
+      {filterLabel && cases.length === 0 ? (
+        <div>
+          <p className="px-[20px] md:px-[40px] py-[64px] md:py-[96px] text-center font-sans font-bold text-[14px] md:text-[18px] leading-[2] tracking-[0.04em] text-[#333]">
+            事例を準備中です。お気軽にご相談ください。
+          </p>
+          <CommonLink linkText="お問い合わせ" href="/contact" className="border-t border-[#2d2a24] text-[14px] md:text-[16px]" />
+        </div>
+      ) : (
+        <TabsSection key={filterLabel || 'all'} items={cases} tabs={tabs} itemLink={"cases"} />
+      )}
       <ContactSection />
       <RecruitSection />
       <AndStorySection />

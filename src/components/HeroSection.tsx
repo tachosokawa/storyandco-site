@@ -1,45 +1,4 @@
-'use client'
-
-import { useEffect, useState } from 'react'
-
-type NewsItem = {
-  id: string
-  publishedAt: string
-  publishDate: string
-  title: string
-}
-
-function formatDate(dateStr: string): string {
-  const d = new Date(dateStr)
-  const y = d.getUTCFullYear()
-  const m = String(d.getUTCMonth() + 1).padStart(2, '0')
-  const day = String(d.getUTCDate()).padStart(2, '0')
-  return `${y}.${m}.${day}`
-}
-
-interface HeroSectionProps {
-  initialNews?: NewsItem[]
-}
-
-export default function HeroSection({ initialNews = [] }: HeroSectionProps) {
-  const [newsList] = useState<NewsItem[]>(initialNews)
-  const [currentIndex, setCurrentIndex] = useState(0)
-  const [mounted, setMounted] = useState(false)
-
-  useEffect(() => {
-    setMounted(true)
-  }, [])
-
-  useEffect(() => {
-    if (newsList.length === 0) return
-    const interval = setInterval(() => {
-      setCurrentIndex(prev => (prev + 1) % newsList.length)
-    }, 4000)
-    return () => clearInterval(interval)
-  }, [newsList])
-
-  const current = mounted ? newsList[currentIndex] : undefined
-
+export default function HeroSection() {
   return (
     <section className="relative flex flex-col justify-center overflow-hidden pb-[27px] md:pb-0">
       <div className="absolute inset-0 opacity-10 pointer-events-none">
@@ -62,25 +21,10 @@ export default function HeroSection({ initialNews = [] }: HeroSectionProps) {
           <span id="hero-pass9">.</span>
         </h2>
       </div>
-      <div className="w-full flex flex-col md:flex-row items-left gap-2 md:gap-2 text-sm text-[#2d2a24] mt-[90px] md:mt-16 lg:mt-[172px] pb-8 md:pb-16 lg:pb-[120px] pl-4 md:px-6 lg:px-0">
-        <div className="inline-flex items-center gap-2 text-sm md:text-[16px] font-medium pl-0 md:pl-[40px] pt-4 md:pt-12">
-          <svg className="w-5 h-5 md:w-6 md:h-6 animate-bounce" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <circle cx="12" cy="12" r="10" strokeWidth="1.5" />
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" d="M12 8v8m0 0l-3-3m3 3l3-3" />
-          </svg>
-          <span className="text-[12px] md:inline md:text-[16px]">Scroll down to explore</span>
-        </div>
-        <div className="inline-flex items-center border-l border-t border-b border-[#2d2a24] rounded-tl-lg rounded-bl-lg h-[50px] md:h-[74px] w-full md:w-[55%] ml-0 md:ml-auto mt-[20px] md:mt-0">
-          <p className='px-3 md:px-[24px] font-bold text-sm md:text-[16px] whitespace-nowrap'>
-            {current ? formatDate(current.publishDate) : ''}
-          </p>
-          <div className='border-r border-[#2d2a24] h-full'></div>
-          <div className="flex-1 overflow-hidden">
-            <a href={current ? `/news/${current.id}` : '#'} target="_blank" rel="noopener noreferrer" className='block w-full font-bold text-sm cursor-pointer px-3 truncate hover:text-[#18bed7]'>
-              {current ? current.title : ''}
-            </a>
-          </div>
-        </div>
+      <div className="relative w-full px-6 md:px-6 lg:px-[40px] mt-10 md:mt-14 lg:mt-[72px] pb-12 md:pb-16 lg:pb-[80px] flex justify-end">
+        <p className="font-sans font-bold text-[14px] md:text-[18px] lg:text-[20px] text-[#2d2a24] tracking-[0.04em] max-w-[760px]" style={{ lineHeight: '2' }}>
+          刺繍とお直しの店「PATCH&amp;PLAY」と、1,600名以上のクリエイターコミュニティ「NewMake」を自社で運営。そこで培ったノウハウを活かして、企業・自治体の体験づくりを企画から実施まで担います。
+        </p>
       </div>
     </section>
   )

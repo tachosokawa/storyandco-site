@@ -60,12 +60,12 @@ export default function NewsSectionClient({ news }: { news: NewsItem[] }) {
 
   return (
     <section className="w-full border-t border-[#2d2a24] overflow-hidden">
-      <div className="flex gap-4 md:gap-6 lg:gap-8  animate-marquee whitespace-nowrap py-[32px] md:pt-8 lg:pt-[44px] md:pb-6 lg:pb-[36px]">
+      <div aria-hidden="true" className="hidden md:flex gap-4 md:gap-6 lg:gap-8  animate-marquee whitespace-nowrap py-[32px] md:pt-8 lg:pt-[44px] md:pb-6 lg:pb-[36px]">
         {['News', 'News', 'News', 'News', 'News', 'News'].map((t, i) => (
           <span key={i} className="font-poppins font-semibold text-[48px] md:text-6xl lg:text-[96px] leading-[100%] tracking-[-4%] shrink-0 text-[#333]">{t} ·</span>
         ))}
       </div>
-      <div className='grid grid-cols-2 md:grid-cols-5 lg:grid-cols-9 border-t md:border-b border-[#2d2a24] px-4 md:px-6 lg:px-[40px] font-sans text-[12px] md:text-sm lg:text-[16px] font-medium text-[#333] leading-[2]'>
+      <div className='grid grid-cols-2 md:grid-cols-5 lg:grid-cols-9 md:border-t md:border-b border-[#2d2a24] px-4 md:px-6 lg:px-[40px] font-sans text-[12px] md:text-sm lg:text-[16px] font-medium text-[#333] leading-[2]'>
         <div className='col-span-2 md:col-span-1 lg:col-span-4 md:border-r border-b-0 border-[#2d2a24] pt-[12px] md:pt-4 lg:pt-[17px] pb-[16px] md:pb-4 lg:pb-[19px]'><p>インフォメーション</p></div>
         {tabs.map((tab, index) => (
           <div
@@ -117,7 +117,7 @@ export default function NewsSectionClient({ news }: { news: NewsItem[] }) {
           ))}
         </div>
       )}
-      <CommonLink linkText='インフォメーションをもっとみる' href="/news"/>
+      <CommonLink linkText='もっと見る' href="/news"/>
     </section>
   )
 }

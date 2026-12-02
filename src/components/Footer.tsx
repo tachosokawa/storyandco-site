@@ -5,23 +5,17 @@ const footerLinks = {
   main: [
     { label: 'トップページ', href: '/' },
     { label: '会社のこと', href: '/company' },
-    { label: '事業のこと', href: '/service' },
+    { label: '事業のこと', href: '/#business' },
     { label: '事例のご紹介', href: '/cases' },
     { label: 'インフォメーション', href: '/news' },
-    { label: '採用情報', href: '/recruit' },
+    { label: '採用情報', href: 'https://www.wantedly.com/companies/storyandco' },
     { label: 'お問い合わせ', href: '/contact' },
     { label: 'プライバシーポリシー', href: '/privacy' },
   ],
   services: [
-    { label: 'プラットフォーム事業', href: '/service#platform', bullet: true },
     { label: 'PATCH&PLAY', href: '/service/patchandplay' },
-    { label: 'AND STORY', href: '/service/andstory' },
-    { label: 'コミュニティ事業', href: '/service#community', bullet: true },
     { label: 'NewMake', href: '/service/newmake' },
-    { label: 'ソリューション事業', href: '/service#solution', bullet: true },
-    { label: 'コミュニティ開発', href: '/service/community' },
     { label: '地域・イベントプロデュース', href: '/service/event' },
-    { label: 'SDGs推進支援', href: '/service/sdgs' },
   ],
 }
 
@@ -57,11 +51,8 @@ export function Footer() {
                 <li key={item.href}>
                   <Link
                     href={item.href}
-                    className={`font-sans font-bold text-[12px] md:text-[14px] leading-[200%] tracking-[0.04em] text-[#2d2a24] transition-colors ${
-                      item.bullet ? 'flex items-center gap-2 hover:cursor-text' : 'hover:text-[#18bed7] '
-                    }`}
+                    className="font-sans font-bold text-[12px] md:text-[14px] leading-[200%] tracking-[0.04em] text-[#2d2a24] hover:text-[#18bed7] transition-colors"
                   >
-                    {item.bullet && <span className="w-1.5 h-1.5 rounded-full bg-[#2d2a24] shrink-0" />}
                     {item.label}
                   </Link>
                 </li>

@@ -57,9 +57,21 @@ body {
   animation: marquee 30s linear infinite;
 }
 
+/* TOP「主な実績」の流れる帯（マウスを乗せる・タップで止まる） */
+.clients-marquee-track {
+  animation: marquee 60s linear infinite;
+}
+.clients-marquee:hover .clients-marquee-track,
+.clients-marquee:focus .clients-marquee-track,
+.clients-marquee:focus-within .clients-marquee-track,
+.clients-marquee:active .clients-marquee-track {
+  animation-play-state: paused;
+}
+
 /* Respect user preference for reduced motion */
 @media (prefers-reduced-motion: reduce) {
-  .animate-marquee {
+  .animate-marquee,
+  .clients-marquee-track {
     animation: none;
   }
   * {
