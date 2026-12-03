@@ -192,7 +192,7 @@ export default async function CompanyPage() {
         <div className='border-b border-[#2d2a24] grid grid-cols-1 lg:grid-cols-9'>
           <div className='border-r-0 border-b md:border-b-0 lg:border-r border-[#2d2a24] col-span-1 lg:col-span-4'>
             <div className='border-b border-[#2d2a24] py-[28px] px-[20px] md:p-6 lg:p-[40px]'>
-              <h2 className="text-[22px] md:text-[28px] lg:text-[32px] font-bold text-[#333] font-sans tracking-[-0.04em]" style={{ lineHeight: 2 }}>手にした体験は、熱になる。<br />その熱が、次の誰かを動かす。<br />私たちは、そのバトンを生む会社です。</h2>
+              <h2 className="text-[20px] md:text-[28px] lg:text-[22px] xl:text-[28px] font-bold text-[#333] font-sans tracking-[-0.02em]" style={{ lineHeight: 2 }}>手にした体験は、熱になる。<br />その熱が、次の誰かを動かす。<br />私たちは、そのバトンを生む会社です。</h2>
             </div>
             <div className='py-[56px] md:py-12 lg:py-[80px] px-[20px] md:px-6 lg:px-[40px] text-[#333]'>
               {BUSINESS_TEXT.map((t, i) => (

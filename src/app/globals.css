@@ -279,4 +279,5 @@ body {
 .business-diagram .bd-w { fill: #fff; }
 
 /* TOP 課題カードの番号（「Pass it on.」と同じ枠付きの文字。中はホバー時のタイトルと同じ水色） */
-.issue-number { color: #18bed7; -webkit-text-stroke: 1px #2d2a24; }
+.issue-number { color: #18bed7; -webkit-text-stroke: 1.5px #2d2a24; }
+@media (min-width: 768px) { .issue-number { -webkit-text-stroke-width: 2px; } }

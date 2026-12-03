@@ -20,7 +20,7 @@ export default function NewsSectionClient({ news }: { news: NewsItem[] }) {
         <div>
           {news.map((n: NewsItem) => (
             <div key={n.id} className='grid grid-cols-1 md:grid-cols-3 lg:grid-cols-9 border-b border-[#2d2a24] hover:bg-[#f2f0ea] text-[#333] px-[20px] md:px-0 pt-[28px] md:pt-0 pb-[38px] md:pb-0'>
-              <div className='col-span-1 md:col-span-1 lg:col-span-3 border-r-0 md:border-r lg:border-r md:border-b md:border-b-0 lg:border-b-0 border-[#2d2a24] items-start justify-start flex flex-col md:flex-row gap-2 md:gap-0 md:px-6 lg:px-[40px] md:pt-10 lg:pt-[78px] md:pb-10 lg:pb-[82px]'>
+              <div className='col-span-1 md:col-span-1 lg:col-span-3 border-r-0 md:border-r lg:border-r md:border-b md:border-b-0 lg:border-b-0 border-[#2d2a24] items-start justify-start flex flex-col md:flex-row md:flex-wrap gap-2 md:gap-x-0 md:gap-y-3 md:px-6 lg:px-[40px] md:pt-10 lg:pt-[78px] md:pb-10 lg:pb-[82px]'>
                 <div className='flex flex-row items-center gap-2 md:gap-0'>
                   <span className="font-poppins font-medium text-xs md:text-sm lg:text-[14px] text-[#2d2a24] shrink-0">
                     {formatDate(n.publishDate)}
@@ -31,8 +31,7 @@ export default function NewsSectionClient({ news }: { news: NewsItem[] }) {
                   <span className='block md:hidden'>&nbsp;|&nbsp;</span>
                 </div>
                 {n.tags && n.tags.length > 0 && (
-                  <div className='flex flex-row items-center gap-2 md:gap-0 mt-1 md:mt-0'>
-                    <span className="hidden md:inline">&emsp;|&emsp;</span>
+                  <div className='flex flex-row flex-wrap items-center gap-2 mt-1 md:mt-0'>
                     {n.tags.map((tag, tagIndex) => (
                       <Link 
                         key={tagIndex}
