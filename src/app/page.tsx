@@ -6,7 +6,6 @@ import IssuesSection from '@/components/IssuesSection'
 import NewsSection from '@/components/NewsSection'
 import ContactSection from '@/components/ContactSection'
 import RecruitSection from '@/components/RecruitSection'
-import AndStorySection from '@/components/AndStorySection'
 import { getTopContent } from '@/lib/top-content'
 
 export const metadata: Metadata = {
@@ -26,7 +25,6 @@ export default async function HomePage() {
       <NewsSection />
       <ContactSection />
       <RecruitSection />
-      <AndStorySection />
     </>
   )
 }

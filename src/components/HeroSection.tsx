@@ -23,7 +23,7 @@ export default function HeroSection() {
       </div>
       <div className="relative w-full px-6 md:px-6 lg:px-[40px] mt-10 md:mt-14 lg:mt-[72px] pb-12 md:pb-16 lg:pb-[80px] flex justify-end">
         <p className="font-sans font-bold text-[14px] md:text-[18px] lg:text-[20px] text-[#2d2a24] tracking-[0.04em] max-w-[760px]" style={{ lineHeight: '2' }}>
-          刺繍とお直しの店「PATCH&amp;PLAY」と、1,600名以上のクリエイターコミュニティ「NewMake」を自社で運営。そこで培ったノウハウを活かして、企業・自治体の体験づくりを企画から実施まで担います。
+          刺繍とお直しの店「PATCH&amp;PLAY」と、1,600名以上のクリエイターコミュニティ「NewMake」を自社で運営。そこで培ったノウハウを活かして、企業・自治体の体験づくりを企画から運営まで担います。
         </p>
       </div>
     </section>

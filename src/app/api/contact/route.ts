@@ -35,7 +35,7 @@ export async function POST(req: Request) {
     }
 
     const body = await req.json()
-    const { name, kana, email, tel, company, category, message } = body
+    const { name, kana, email, tel, company, category, source, message } = body
 
     // Honeypot: if this hidden field is filled, it's a bot
     if (body.website) {
@@ -73,6 +73,7 @@ export async function POST(req: Request) {
             ['tel', tel || 'なし'],
             ['companyName', company || 'なし'],
             ['Options 1', category],
+            ['当社を何で知ったか', source || '未回答'],
           ].map(([label, value]) => `
             <div style="border-bottom:1px solid #eee;padding:16px 0;">
               <p style="font-size:12px;color:#999;margin:0 0 8px;">${label}</p>

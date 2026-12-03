@@ -1,7 +1,16 @@
 import type { Metadata } from 'next'
 import ContactSection from '@/components/ContactSection'
 import RecruitSection from '@/components/RecruitSection'
-import AndStorySection from '@/components/AndStorySection'
+import SectionHeading from '@/components/SectionHeading'
+import { DIAGRAM_PC, DIAGRAM_SP } from '@/lib/business-diagram'
+
+// 事業の欄の本文（2026/12 修正依頼 3-2）。約1,600名は公開時点で確認する
+const BUSINESS_TEXT = [
+  '私たちは、人が手を動かし、人とつながり、自分らしさを表現できる「体験」を企画し、形にしています。',
+  '原宿と新宿で刺繍とお直しの店「PATCH&PLAY」を、約1,600名が参加するクリエイターコミュニティ「NewMake」を、自社で運営しています。店とコミュニティで日々生まれる体験と、そこで得た手応えを活かして、企業・自治体が伝えたいことを、生活者が主役になる体験に変え、企画から運営・発信まで一貫して担います。',
+  '新しいファンを増やしたい。訪れた人の思い出に残る体験をつくりたい。廃材や在庫を活かしたい。社員の学びや交流の機会をつくりたい。私たちのもとには、こうしたご相談が寄せられています。',
+  '1社だけでは届かないことも、企業・自治体・地域のつくり手を巻き込みながら形にしてきました。2016年の創業から、切り口は時代とともに変わっても、届けてきたのは「手触り」「つながり」「自己表現」のある体験です。',
+]
 
 export const metadata: Metadata = {
   title: '会社のこと',
@@ -183,15 +192,19 @@ export default async function CompanyPage() {
         <div className='border-b border-[#2d2a24] grid grid-cols-1 lg:grid-cols-9'>
           <div className='border-r-0 border-b md:border-b-0 lg:border-r border-[#2d2a24] col-span-1 lg:col-span-4'>
             <div className='border-b border-[#2d2a24] py-[28px] px-[20px] md:p-6 lg:p-[40px]'>
-              <h2 className="text-[22px] md:text-6xl lg:text-[32px] font-bold text-[#333] font-sans tracking-[-0.04em]" style={{ lineHeight: 2 }}>体験をデザインすることで人生に出会いと変化をもたらし、新しい物語を生み出す企業です。</h2>
+              <h2 className="text-[22px] md:text-[28px] lg:text-[32px] font-bold text-[#333] font-sans tracking-[-0.04em]" style={{ lineHeight: 2 }}>手にした体験は、熱になる。<br />その熱が、次の誰かを動かす。<br />私たちは、そのバトンを生む会社です。</h2>
             </div>
             <div className='py-[56px] md:py-12 lg:py-[80px] px-[20px] md:px-6 lg:px-[40px] text-[#333]'>
-              <p className="text-[14px] md:text-base lg:text-[16px] font-medium text-[#333] tracking-[0.04em] flex justify-start font-sans" style={{ lineHeight: 2 }}>
-              弊社のビジネスの根幹は、「人の心を動かすことで、行動を生み出す」ことにあります。「プラットフォーム事業」「コミュニティ事業」「ソリューション事業」の3つの事業分野がありますが、企業や自治体の課題･ニーズに応じて、オリジナルで面白い体験や居心地の良いコミュニティを提供することで人を動かすことが、弊社の提供価値です。また、1社のみでは解決できないことを、他企業や自治体を巻き込みながら新しい価値創造を手掛けるのも僕たちらしい解決策です。有形のモノ･無形のコト･受け継がれるモノガタリをこれからも生み出していきます。</p>
+              {BUSINESS_TEXT.map((t, i) => (
+                <p key={i} className={`${i > 0 ? 'mt-6' : ''} text-[14px] md:text-base lg:text-[16px] font-medium text-[#333] tracking-[0.04em] font-sans`} style={{ lineHeight: 2 }}>{t}</p>
+              ))}
             </div>
           </div>
           <div className="flex items-center justify-center p-[20px] md:p-6 lg:p-[40px] col-span-1 lg:col-span-5">
-            <img className="max-w-full md:max-w-[100%]" src="/images/clients/about.webp" alt="About Us" height="auto"/>
+            <div className="business-diagram w-full max-w-[640px] mx-auto">
+              <div className="hidden md:block" dangerouslySetInnerHTML={{ __html: DIAGRAM_PC }} />
+              <div className="md:hidden max-w-[360px] mx-auto" dangerouslySetInnerHTML={{ __html: DIAGRAM_SP }} />
+            </div>
           </div>
         </div>
       </section>
@@ -209,7 +222,7 @@ export default async function CompanyPage() {
               <h2 className="text-[22px] md:text-6xl lg:text-[32px] font-bold text-[#333] font-sans tracking-[-0.04em]" style={{ lineHeight: 2 }}>代表メッセージ</h2>
             </div>
             <div className='py-[56px] md:py-12 lg:py-[80px] px-[20px] md:px-6 lg:px-[40px] text-[#2d2a24]'>
-              {company?.presidentMessage ? company.presidentMessage.replace(/\n\n/g, '\n\u00A0\n').split('\n').map((line, index) => (
+              {company?.presidentMessage ? company.presidentMessage.replace(/初めに物語あり/g, 'はじめに物語あり').replace(/\n\n/g, '\n\u00A0\n').split('\n').map((line, index) => (
                 <p key={index} className="text-[14px] md:text-base lg:text-[16px] font-medium tracking-[0.04em] flex justify-start font-sans" style={{ lineHeight: 2 }}>
                   {line}
                 </p>
@@ -225,28 +238,17 @@ export default async function CompanyPage() {
         </div>
       </section>
 
-      {/* Members strip */}
-      <section className="border-b border-[#2d2a24] overflow-hidden">
-        <div className="flex gap-4 md:gap-6 lg:gap-8 animate-marquee whitespace-nowrap py-[33px] sm:pt-8 md:pt-10 lg:pt-[44px] sm:pb-6 md:pb-8 lg:pb-[36px]">
-          {['Members', 'Members', 'Members', 'Members', 'Members', 'Members'].map((t, i) => (
-            <span key={i} className="font-poppins font-semibold text-[48px] sm:text-5xl md:text-6xl lg:text-7xl xl:text-[96px] leading-[100%] tracking-[-4%] shrink-0 text-[#333]">{t} ·</span>
-          ))}
-        </div>
-      </section>
-
       {/* Members */}
       <section className="w-full border-b border-[#2d2a24]">
-        <div className='border-b border-[#2d2a24] pt-[12px] sm:p-[17px] pb-[16px] sm:pb-[19px] px-[20px] sm:px-6 md:px-8 lg:px-[40px]'>
-          <p className="font-sans font-medium text-[12px] sm:text-base lg:text-[16px] tracking-[0.04em] text-[#333]" style={{ lineHeight: '2' }}>メンバー紹介</p>
-        </div>
+        <SectionHeading en="Members" ja="メンバー紹介" />
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
           {members.map((m, index) => {
             const totalItems = members.length
-            const isLastRowMobile = index >= totalItems - (totalItems % 1 || 1)
-            const isLastRowTablet = index >= totalItems - (totalItems % 2 || 2)
-            const isLastRowDesktop = index >= totalItems - (totalItems % 4 || 4)
+            // 線は、隣・下にメンバーがいるときだけ引く（空いているマスに線が残らないように）
+            const hasBelow = (cols: number) => index + cols < totalItems
+            const hasRight = (cols: number) => index % cols !== cols - 1 && index + 1 < totalItems
             return (
-            <div key={m.name} className={`flex flex-col items-center text-left p-[20px] sm:p-6 md:p-8 lg:p-[40px] border-r border-[#2d2a24] ${isLastRowMobile ? '' : 'border-b'} ${isLastRowTablet ? 'sm:border-b-0' : 'sm:border-b'} ${isLastRowDesktop ? 'lg:border-b-0' : 'lg:border-b'}`}>
+            <div key={m.name} className={`flex flex-col items-center text-left p-[20px] sm:p-6 md:p-8 lg:p-[40px] border-[#2d2a24] ${hasBelow(1) ? 'border-b' : ''} ${hasBelow(2) ? 'sm:border-b' : 'sm:border-b-0'} ${hasBelow(4) ? 'lg:border-b' : 'lg:border-b-0'} ${hasRight(2) ? 'sm:border-r' : 'sm:border-r-0'} ${hasRight(4) ? 'lg:border-r' : 'lg:border-r-0'}`}>
               <div className="w-full">
                 <img src={m.photo?.url} alt={m.name} className="w-full h-auto"/>
               </div>
@@ -263,15 +265,7 @@ export default async function CompanyPage() {
 
       {/* Company outline */}
       <section className="w-full">
-        <div className="sm:px-6 md:px-8 lg:px-[40px] border-b border-[#2d2a24] flex flex-col sm:flex-row items-center justify-between min-h-[96px] sm:py-0 sm:h-[96px]">
-          <div className='flex items-center py-[28px] px-[20px] md:py-0 md:px-0 sm:pr-6 md:pr-8 lg:pr-[40px] border-b sm:border-b-0 sm:border-r border-[#2d2a24] h-full w-full sm:w-auto sm:pb-0'>
-            <p className="text-[36px] sm:text-3xl md:text-4xl lg:text-[40px] text-[#333] font-semibold font-poppins tracking-[-0.04em] leading-[1]">Outline</p>
-          </div>
-          <div className='flex items-center md:justify-end h-full w-full sm:w-auto pt-[12px] pb-[16px] px-[20px] sm:pt-0 md:py-0'>
-            <div className='hidden sm:block w-[1px] h-full bg-[#2d2a24]'></div>
-            <p className='text-[12px] sm:text-base lg:text-[16px] font-medium text-[#333] tracking-[0.04em] font-sans pl-0 sm:pl-6 md:pl-8 lg:pl-[40px]' style={{ lineHeight: '2' }}>会社概要</p>
-          </div>
-        </div>
+        <SectionHeading en="Outline" ja="会社概要" />
         <div className='w-full py-[40px] px-[20px] sm:py-12 md:py-16 lg:py-[80px]'>
           {[
             { label: '企業名', value: '株式会社ストーリーアンドカンパニー' },
@@ -289,7 +283,6 @@ export default async function CompanyPage() {
       </section>
       <ContactSection />
       <RecruitSection />
-      <AndStorySection />
     </>
   )
 }

@@ -19,6 +19,7 @@ export default function ContactPage() {
       tel: (form.querySelector('#tel') as HTMLInputElement).value,
       company: (form.querySelector('#company') as HTMLInputElement).value,
       category: (form.querySelector('#category') as HTMLSelectElement).value,
+      source: (form.querySelector('#source') as HTMLSelectElement).value,
       message: (form.querySelector('#message') as HTMLTextAreaElement).value,
     }
     // Honeypot field for bot detection
@@ -34,11 +35,17 @@ export default function ContactPage() {
         throw new Error(`送信エラー: ${res.status}`)
       }
       setSent(true)
-      // GA4 event tracking for form submissions
+      // GA4：送信完了を計測（リニューアル前後の比較用）。generate_lead は GA4 の推奨イベント
       if (typeof window !== 'undefined' && (window as any).gtag) {
         (window as any).gtag('event', 'contact_form_submit', {
           event_category: 'engagement',
           event_label: data.category,
+          inquiry_category: data.category,
+          inquiry_source: data.source || '未回答',
+        })
+        ;(window as any).gtag('event', 'generate_lead', {
+          inquiry_category: data.category,
+          inquiry_source: data.source || '未回答',
         })
       }
       window.scrollTo({ top: 0, behavior: 'smooth' })
@@ -121,6 +128,27 @@ export default function ContactPage() {
               　<option>採用について</option>
               　<option>一緒に何かやりたい</option>
               　<option>その他</option>
+              </select>
+            </div>
+
+            <div>
+              <label htmlFor="source" className="font-sans block text-sm font-bold text-[#2d2a24] leading-[2] tracking-[0.04em] mb-8">
+                当社を何で知りましたか
+              </label>
+              <select
+                id="source"
+                className="w-full border-b border-[#D0C8B8] bg-transparent pb-[32px] text-[16px] font-sana text-medium focus:outline-none focus:border-[#1A1A1A] transition-colors"
+              >
+                <option value="">選択してください</option>
+                <option>検索（Google・Yahoo!など）</option>
+                <option>Instagram・SNS</option>
+                <option>PATCH&amp;PLAYの店舗</option>
+                <option>NewMake</option>
+                <option>ご紹介</option>
+                <option>ニュース・メディアの記事</option>
+                <option>イベント・展示会</option>
+                <option>以前にお取引がある</option>
+                <option>その他</option>
               </select>
             </div>
 

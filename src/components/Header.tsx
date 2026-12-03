@@ -118,19 +118,9 @@ export function Header() {
         <div className="hidden menu:flex items-center gap-2 pl-2">
           <Link
             href="/contact"
-            className="hidden md:flex items-center gap-3 border border-[#2d2a24] rounded-lg px-5 py-2 text-sm font-medium hover:bg-[#18bed7] hover:text-white transition-colors overflow-hidden h-[55px] w-[242px]"
+            className="hidden md:flex items-center justify-center border border-[#2d2a24] rounded-lg px-5 py-2 text-sm font-medium hover:bg-[#18bed7] hover:text-white transition-colors h-[55px] w-[242px]"
           >
-            <span className="text-[15px] font-bold animate-marquee whitespace-nowrap">
-              お問い合わせ&nbsp;&nbsp;<span className="inline-block w-1.5 h-1.5 rounded-full bg-current mx-1 align-middle" />
-              &nbsp;&nbsp;お問い合わせ&nbsp;&nbsp;<span className="inline-block w-1.5 h-1.5 rounded-full bg-current mx-1 align-middle" />
-              &nbsp;&nbsp;お問い合わせ&nbsp;&nbsp;<span className="inline-block w-1.5 h-1.5 rounded-full bg-current mx-1 align-middle" />
-              &nbsp;&nbsp;お問い合わせ&nbsp;&nbsp;<span className="inline-block w-1.5 h-1.5 rounded-full bg-current mx-1 align-middle" />
-              &nbsp;&nbsp;お問い合わせ&nbsp;&nbsp;<span className="inline-block w-1.5 h-1.5 rounded-full bg-current mx-1 align-middle" />
-              &nbsp;&nbsp;お問い合わせ&nbsp;&nbsp;<span className="inline-block w-1.5 h-1.5 rounded-full bg-current mx-1 align-middle" />
-              &nbsp;&nbsp;お問い合わせ&nbsp;&nbsp;<span className="inline-block w-1.5 h-1.5 rounded-full bg-current mx-1 align-middle" />
-              &nbsp;&nbsp;お問い合わせ&nbsp;&nbsp;<span className="inline-block w-1.5 h-1.5 rounded-full bg-current mx-1 align-middle" />
-              &nbsp;&nbsp;お問い合わせ&nbsp;&nbsp;<span className="inline-block w-1.5 h-1.5 rounded-full bg-current mx-1 align-middle" />
-            </span>
+            <span className="text-[15px] font-bold whitespace-nowrap">お問い合わせ</span>
           </Link>
         </div>
 
@@ -172,46 +162,9 @@ export function Header() {
           )}
           <Link
             href="/contact"
-            className="block px-6 py-4 text-sm border-b border-white/10 hover:bg-white/5 transition-colors overflow-hidden"
+            className="block px-6 py-4 text-sm border-b border-white/10 hover:bg-white/5 transition-colors"
           >
-            <div className="flex animate-marquee whitespace-nowrap">
-              <span className="text-[15px] font-bold shrink-0">
-                お問い合わせ&nbsp;&nbsp;<span className="inline-block w-1.5 h-1.5 rounded-full bg-current mx-1 align-middle" />
-                &nbsp;&nbsp;お問い合わせ&nbsp;&nbsp;<span className="inline-block w-1.5 h-1.5 rounded-full bg-current mx-1 align-middle" />
-                &nbsp;&nbsp;お問い合わせ&nbsp;&nbsp;<span className="inline-block w-1.5 h-1.5 rounded-full bg-current mx-1 align-middle" />
-                &nbsp;&nbsp;お問い合わせ&nbsp;&nbsp;<span className="inline-block w-1.5 h-1.5 rounded-full bg-current mx-1 align-middle" />
-                &nbsp;&nbsp;お問い合わせ&nbsp;&nbsp;<span className="inline-block w-1.5 h-1.5 rounded-full bg-current mx-1 align-middle" />
-                &nbsp;&nbsp;お問い合わせ&nbsp;&nbsp;<span className="inline-block w-1.5 h-1.5 rounded-full bg-current mx-1 align-middle" />
-                &nbsp;&nbsp;お問い合わせ&nbsp;&nbsp;<span className="inline-block w-1.5 h-1.5 rounded-full bg-current mx-1 align-middle" />
-                &nbsp;&nbsp;お問い合わせ&nbsp;&nbsp;<span className="inline-block w-1.5 h-1.5 rounded-full bg-current mx-1 align-middle" />
-                &nbsp;&nbsp;お問い合わせ&nbsp;&nbsp;<span className="inline-block w-1.5 h-1.5 rounded-full bg-current mx-1 align-middle" />
-                &nbsp;&nbsp;お問い合わせ&nbsp;&nbsp;<span className="inline-block w-1.5 h-1.5 rounded-full bg-current mx-1 align-middle" />
-                &nbsp;&nbsp;お問い合わせ&nbsp;&nbsp;<span className="inline-block w-1.5 h-1.5 rounded-full bg-current mx-1 align-middle" />
-                &nbsp;&nbsp;お問い合わせ&nbsp;&nbsp;<span className="inline-block w-1.5 h-1.5 rounded-full bg-current mx-1 align-middle" />
-                &nbsp;&nbsp;お問い合わせ&nbsp;&nbsp;<span className="inline-block w-1.5 h-1.5 rounded-full bg-current mx-1 align-middle" />
-                &nbsp;&nbsp;お問い合わせ&nbsp;&nbsp;<span className="inline-block w-1.5 h-1.5 rounded-full bg-current mx-1 align-middle" />
-                &nbsp;&nbsp;お問い合わせ&nbsp;&nbsp;<span className="inline-block w-1.5 h-1.5 rounded-full bg-current mx-1 align-middle" />
-                &nbsp;&nbsp;お問い合わせ&nbsp;&nbsp;<span className="inline-block w-1.5 h-1.5 rounded-full bg-current mx-1 align-middle" />
-              </span>
-              <span className="text-[15px] font-bold shrink-0">
-                お問い合わせ&nbsp;&nbsp;<span className="inline-block w-1.5 h-1.5 rounded-full bg-current mx-1 align-middle" />
-                &nbsp;&nbsp;お問い合わせ&nbsp;&nbsp;<span className="inline-block w-1.5 h-1.5 rounded-full bg-current mx-1 align-middle" />
-                &nbsp;&nbsp;お問い合わせ&nbsp;&nbsp;<span className="inline-block w-1.5 h-1.5 rounded-full bg-current mx-1 align-middle" />
-                &nbsp;&nbsp;お問い合わせ&nbsp;&nbsp;<span className="inline-block w-1.5 h-1.5 rounded-full bg-current mx-1 align-middle" />
-                &nbsp;&nbsp;お問い合わせ&nbsp;&nbsp;<span className="inline-block w-1.5 h-1.5 rounded-full bg-current mx-1 align-middle" />
-                &nbsp;&nbsp;お問い合わせ&nbsp;&nbsp;<span className="inline-block w-1.5 h-1.5 rounded-full bg-current mx-1 align-middle" />
-                &nbsp;&nbsp;お問い合わせ&nbsp;&nbsp;<span className="inline-block w-1.5 h-1.5 rounded-full bg-current mx-1 align-middle" />
-                &nbsp;&nbsp;お問い合わせ&nbsp;&nbsp;<span className="inline-block w-1.5 h-1.5 rounded-full bg-current mx-1 align-middle" />
-                &nbsp;&nbsp;お問い合わせ&nbsp;&nbsp;<span className="inline-block w-1.5 h-1.5 rounded-full bg-current mx-1 align-middle" />
-                &nbsp;&nbsp;お問い合わせ&nbsp;&nbsp;<span className="inline-block w-1.5 h-1.5 rounded-full bg-current mx-1 align-middle" />
-                &nbsp;&nbsp;お問い合わせ&nbsp;&nbsp;<span className="inline-block w-1.5 h-1.5 rounded-full bg-current mx-1 align-middle" />
-                &nbsp;&nbsp;お問い合わせ&nbsp;&nbsp;<span className="inline-block w-1.5 h-1.5 rounded-full bg-current mx-1 align-middle" />
-                &nbsp;&nbsp;お問い合わせ&nbsp;&nbsp;<span className="inline-block w-1.5 h-1.5 rounded-full bg-current mx-1 align-middle" />
-                &nbsp;&nbsp;お問い合わせ&nbsp;&nbsp;<span className="inline-block w-1.5 h-1.5 rounded-full bg-current mx-1 align-middle" />
-                &nbsp;&nbsp;お問い合わせ&nbsp;&nbsp;<span className="inline-block w-1.5 h-1.5 rounded-full bg-current mx-1 align-middle" />
-                &nbsp;&nbsp;お問い合わせ&nbsp;&nbsp;<span className="inline-block w-1.5 h-1.5 rounded-full bg-current mx-1 align-middle" />
-              </span>
-            </div>
+            <span className="text-[15px] font-bold">お問い合わせ</span>
           </Link>
         </div>
       )}

@@ -271,3 +271,12 @@ body {
     margin-top: 80px;
   }
 }
+
+/* 私たちの事業の全体図（src/lib/business-diagram.ts）。サイトの書体を効かせる */
+.business-diagram svg { display: block; width: 100%; height: auto; }
+.business-diagram text { font-family: var(--font-noto); fill: #2D2A24; }
+.business-diagram .bd-en { font-family: var(--font-poppins); font-weight: 600; }
+.business-diagram .bd-w { fill: #fff; }
+
+/* TOP 課題カードの番号（「Pass it on.」と同じ枠付きの文字。中はホバー時のタイトルと同じ水色） */
+.issue-number { color: #18bed7; -webkit-text-stroke: 1px #2d2a24; }

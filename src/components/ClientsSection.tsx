@@ -1,104 +1,108 @@
+import SectionHeading from '@/components/SectionHeading'
+
 // TOP「A. 最初の画面＋主な実績ロゴ」のロゴ欄
 // ロゴはカラーのファイルのまま置き、表示のときに CSS の grayscale で白黒にする。
 // brightness(0) などで塗りつぶさない（タカラトミーの白い文字が消えるため）。
 
 type Logo = {
   name: string // 画像の説明（alt）
-  src: string
-  className?: string // 白黒にしたときの濃さ・大きさの個別調整
+  src: string // 余白を切り落とした画像（public/images/clients/trim）
+  ratio: number // 横÷縦
+  className?: string // 白黒にしたときの濃さの個別調整
 }
 
 // 固定表示の8社（2026/10/20決定の並び順）
 const fixedLogos: Logo[] = [
-  { name: '経済産業省', src: '/images/clients/logos/meti.png' },
-  { name: '東京都', src: '/images/clients/logos/tokyo.svg', className: 'brightness-[0.55] contrast-[1.4]' },
-  { name: '東急不動産', src: '/images/clients/tokyu.svg' },
-  { name: 'ブラザー販売', src: '/images/clients/brother.svg' },
-  { name: 'タカラトミー', src: '/images/clients/logos/takaratomy.png' },
-  { name: 'メルカリ', src: '/images/clients/logos/mercari.svg' },
-  { name: '東急ステイ（東急リゾーツ＆ステイ）', src: '/images/clients/logos/tokyustay.svg' },
-  { name: 'MINI（ビー・エム・ダブリュー）', src: '/images/clients/logos/mini.png' },
+  { name: '経済産業省', src: '/images/clients/trim/meti.png', ratio: 3.821 },
+  { name: '東京都', src: '/images/clients/trim/tokyo.svg', ratio: 3.887, className: 'brightness-[0.55] contrast-[1.4]' },
+  { name: '東急不動産', src: '/images/clients/trim/tokyu.svg', ratio: 1.362 },
+  { name: 'ブラザー販売', src: '/images/clients/trim/brother.svg', ratio: 2.636 },
+  { name: 'タカラトミー', src: '/images/clients/trim/takaratomy.png', ratio: 1.825 },
+  { name: 'メルカリ', src: '/images/clients/trim/mercari.svg', ratio: 4.964 },
+  { name: '東急ステイ（東急リゾーツ＆ステイ）', src: '/images/clients/trim/tokyustay.svg', ratio: 5.338 },
+  { name: 'MINI（ビー・エム・ダブリュー）', src: '/images/clients/trim/mini.png', ratio: 2.279 },
 ]
 
 // 流れる帯（「取引先ロゴ 掲載・許可管理」で継続掲載の会社）
 const flowingLogos: Logo[] = [
-  { name: 'ルミネエスト新宿', src: '/images/clients/logos/lumineest.png', className: 'brightness-[0.7] contrast-[1.3]' },
-  { name: '調布PARCO', src: '/images/clients/logos/chofuparco.svg' },
-  { name: "ARC'TERYX", src: '/images/clients/logos/arcteryx.svg' },
-  { name: "BAYCREW'S", src: '/images/clients/logos/baycrews.png' },
-  { name: 'URBAN RESEARCH', src: '/images/clients/logos/urbanresearch.png' },
-  { name: 'Coachtopia', src: '/images/clients/logos/coachtopia.png' },
-  { name: 'MISSONI', src: '/images/clients/logos/missoni.png' },
-  { name: 'WHILL', src: '/images/clients/logos/whill.png' },
-  { name: '東京メトロ', src: '/images/clients/tokyometro.svg' },
-  { name: 'YKK', src: '/images/clients/ykk.svg' },
-  { name: '三井住友カード', src: '/images/clients/smbc.svg' },
-  { name: '北海道ガス', src: '/images/clients/kitagus.svg' },
-  { name: '丸紅', src: '/images/clients/marubeni.svg' },
-  { name: 'adidas', src: '/images/clients/adidas.svg' },
-  { name: 'DESCENTE', src: '/images/clients/descant.svg' },
-  { name: 'NATURAL BEAUTY BASIC', src: '/images/clients/naturalbasics.svg' },
-  { name: 'Coleman', src: '/images/clients/coleman.svg' },
-  { name: 'Osaka Metro', src: '/images/clients/osakametro.svg' },
-  { name: '旭川市', src: '/images/clients/asahikawa.svg' },
-  { name: 'KEEN', src: '/images/clients/keen.svg' },
-  { name: 'OLD ENGLAND', src: '/images/clients/oldengland.svg' },
-  { name: 'minne', src: '/images/clients/minne.svg' },
-  { name: 'New Balance', src: '/images/clients/newbalance.svg' },
-  { name: 'MARGARET HOWELL', src: '/images/clients/mh.svg' },
-  { name: 'ASICS', src: '/images/clients/asics.svg' },
-  { name: 'allbirds', src: '/images/clients/allbirds.svg' },
-  { name: 'le coq sportif', src: '/images/clients/lecoq.svg' },
-  { name: 'Teva', src: '/images/clients/teva.svg' },
-  { name: 'SUPER SPORTS XEBIO', src: '/images/clients/xebio.svg' },
-  { name: 'WHOLE EARTH', src: '/images/clients/wholeearth.svg' },
-  { name: 'ADORE', src: '/images/clients/adore.svg' },
-  { name: 'kakimori', src: '/images/clients/kakimori.svg' },
+  { name: 'ルミネエスト新宿', src: '/images/clients/trim/lumineest.png', ratio: 4.152, className: 'brightness-[0.7] contrast-[1.3]' },
+  { name: '調布PARCO', src: '/images/clients/trim/chofuparco.svg', ratio: 3.788 },
+  { name: "ARC'TERYX", src: '/images/clients/trim/arcteryx.svg', ratio: 1.525 },
+  { name: "BAYCREW'S", src: '/images/clients/trim/baycrews.png', ratio: 1.661 },
+  { name: 'URBAN RESEARCH', src: '/images/clients/trim/urbanresearch.png', ratio: 2.733 },
+  { name: 'Coachtopia', src: '/images/clients/trim/coachtopia.png', ratio: 5.48 },
+  { name: 'MISSONI', src: '/images/clients/trim/missoni.png', ratio: 5.269 },
+  { name: 'WHILL', src: '/images/clients/trim/whill.png', ratio: 1.692 },
+  { name: '東京メトロ', src: '/images/clients/trim/tokyometro.svg', ratio: 2.038 },
+  { name: 'YKK', src: '/images/clients/trim/ykk.svg', ratio: 3.219 },
+  { name: '三井住友カード', src: '/images/clients/trim/smbc.svg', ratio: 7.512 },
+  { name: '北海道ガス', src: '/images/clients/trim/kitagus.svg', ratio: 4.573 },
+  { name: '丸紅', src: '/images/clients/trim/marubeni.svg', ratio: 9.74 },
+  { name: 'adidas', src: '/images/clients/trim/adidas.svg', ratio: 1.481 },
+  { name: 'DESCENTE', src: '/images/clients/trim/descant.svg', ratio: 6.604 },
+  { name: 'NATURAL BEAUTY BASIC', src: '/images/clients/trim/naturalbasics.svg', ratio: 9.451 },
+  { name: 'Coleman', src: '/images/clients/trim/coleman.svg', ratio: 3.171 },
+  { name: 'Osaka Metro', src: '/images/clients/trim/osakametro.svg', ratio: 0.835 },
+  { name: '旭川市', src: '/images/clients/trim/asahikawa.svg', ratio: 2.71 },
+  { name: 'KEEN', src: '/images/clients/trim/keen.svg', ratio: 2.643 },
+  { name: 'OLD ENGLAND', src: '/images/clients/trim/oldengland.svg', ratio: 1.979 },
+  { name: 'minne', src: '/images/clients/trim/minne.svg', ratio: 2.951 },
+  { name: 'New Balance', src: '/images/clients/trim/newbalance.svg', ratio: 2.079 },
+  { name: 'MARGARET HOWELL', src: '/images/clients/trim/mh.svg', ratio: 4.032 },
+  { name: 'ASICS', src: '/images/clients/trim/asics.svg', ratio: 2.564 },
+  { name: 'allbirds', src: '/images/clients/trim/allbirds.svg', ratio: 3.141 },
+  { name: 'le coq sportif', src: '/images/clients/trim/lecoq.svg', ratio: 3.646 },
+  { name: 'Teva', src: '/images/clients/trim/teva.svg', ratio: 3.297 },
+  { name: 'SUPER SPORTS XEBIO', src: '/images/clients/trim/xebio.svg', ratio: 4.373 },
+  { name: 'WHOLE EARTH', src: '/images/clients/trim/wholeearth.svg', ratio: 1.446 },
+  { name: 'ADORE', src: '/images/clients/trim/adore.svg', ratio: 8.108 },
+  { name: 'kakimori', src: '/images/clients/trim/kakimori.svg', ratio: 2.613 },
 ]
 
-// 旧サイトから引き継いだロゴ（/images/clients/*.svg）は 320×240 の余白付きの画像なので、大きめの枠で表示してそろえる
-const isLegacy = (src: string) => !src.includes('/logos/')
+// ロゴの大きさをそろえる（2026/12 修正依頼 TOPの1・2）
+// 画像の余白は切り落としてあるので、縦横比から「見た目の面積」が同じになる大きさを出し、縦・横の上限で抑える。
+function logoSize(ratio: number, area: number, maxH: number, maxW: number) {
+  let h = Math.sqrt(area / ratio)
+  if (h > maxH) h = maxH
+  if (h * ratio > maxW) h = maxW / ratio
+  return { height: Math.round(h), width: Math.round(h * ratio) }
+}
+
+function LogoImg({ logo, area, maxH, maxW, alt }: { logo: Logo; area: number; maxH: number; maxW: number; alt?: string }) {
+  const pc = logoSize(logo.ratio, area, maxH, maxW)
+  return (
+    <img
+      src={logo.src}
+      alt={alt ?? logo.name}
+      loading="lazy"
+      width={pc.width}
+      height={pc.height}
+      style={{ ['--w' as string]: `${pc.width}px`, ['--h' as string]: `${pc.height}px` }}
+      className={`block max-w-none w-[calc(var(--w)*0.62)] h-[calc(var(--h)*0.62)] md:w-[var(--w)] md:h-[var(--h)] object-contain grayscale ${logo.className || ''}`}
+    />
+  )
+}
 
 export default function ClientsSection() {
   return (
     <section className="border-t border-b border-[#2d2a24]">
-      <div className="border-b border-[#2d2a24] block md:flex items-center justify-between md:h-[96px]">
-        <div className="px-[20px] md:px-[40px] pt-[20px] md:pt-0 flex items-center pr-[40px] md:border-r border-[#2d2a24] h-full">
-          <h2 className="text-[36px] md:text-[40px] text-[#333] font-semibold font-poppins tracking-[-0.04em] leading-[1]">Our clients</h2>
-        </div>
-        <div className="px-[20px] md:px-[40px] pt-[12px] md:pt-0 pb-[16px] md:pb-0 flex items-center justify-start md:justify-end md:h-full">
-          <p className="text-[12px] md:text-[16px] font-medium text-[#333] tracking-[0.04em] leading-[2] font-sans">主な実績</p>
-        </div>
-      </div>
+      <SectionHeading en="Our clients" ja="主な実績" />
 
-      {/* 固定表示：PCは4列×2段、スマホは2列×4段 */}
-      <ul className="grid grid-cols-2 md:grid-cols-4">
-        {fixedLogos.map((logo, i) => (
-          <li
-            key={logo.name}
-            className={`flex items-center justify-center overflow-hidden h-[96px] md:h-[140px] px-[20px] md:px-[40px] border-[#2d2a24] ${i < 6 ? 'border-b' : ''} ${i >= 4 ? 'md:border-b-0' : 'md:border-b'} ${i % 2 === 0 ? 'border-r' : ''} md:border-r ${i % 4 === 3 ? 'md:border-r-0' : ''}`}
-          >
-            <img
-              src={logo.src}
-              alt={logo.name}
-              loading="lazy"
-              className={`${isLegacy(logo.src) ? 'h-[96px] md:h-[132px] max-w-none' : 'max-h-[40px] md:max-h-[56px] max-w-full'} w-auto object-contain grayscale ${logo.className || ''}`}
-            />
+      {/* 固定表示：PCは4列×2段、スマホは2列×4段。ロゴの間の区切り線は引かず、余白で区切る */}
+      <ul className="grid grid-cols-2 md:grid-cols-4 px-[20px] md:px-[40px] py-[16px] md:py-[24px]">
+        {fixedLogos.map((logo) => (
+          <li key={logo.name} className="flex items-center justify-center h-[88px] md:h-[136px]">
+            <LogoImg logo={logo} area={9000} maxH={60} maxW={200} />
           </li>
         ))}
       </ul>
 
       {/* 流れる帯：マウスを乗せる・タップすると止まる */}
       <div className="clients-marquee overflow-hidden border-t border-[#2d2a24]" tabIndex={0} aria-label="そのほかの主な実績">
-        <ul className="clients-marquee-track flex w-max items-center gap-[40px] md:gap-[64px] h-[88px] md:h-[112px] px-[20px]">
+        <ul className="clients-marquee-track flex w-max items-center h-[80px] md:h-[112px]">
           {[...flowingLogos, ...flowingLogos].map((logo, i) => (
-            <li key={`${logo.name}-${i}`} className="shrink-0 flex items-center" aria-hidden={i >= flowingLogos.length}>
-              <img
-                src={logo.src}
-                alt={i < flowingLogos.length ? logo.name : ''}
-                loading="lazy"
-                className={`${isLegacy(logo.src) ? 'h-[72px] md:h-[96px] max-w-none -mx-[24px] md:-mx-[32px]' : 'h-[28px] md:h-[36px] max-w-[140px]'} w-auto object-contain grayscale ${logo.className || ''}`}
-              />
+            <li key={`${logo.name}-${i}`} className="shrink-0 flex items-center px-[20px] md:px-[32px]" aria-hidden={i >= flowingLogos.length}>
+              <LogoImg logo={logo} area={5200} maxH={44} maxW={190} alt={i < flowingLogos.length ? logo.name : ''} />
             </li>
           ))}
         </ul>

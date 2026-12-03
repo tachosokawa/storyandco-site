@@ -2,10 +2,10 @@ import { client } from '@/lib/microcms'
 import type { Metadata } from 'next'
 import ContactSection from '@/components/ContactSection'
 import RecruitSection from '@/components/RecruitSection'
-import AndStorySection from '@/components/AndStorySection'
 import TabsSection from '@/components/TabsSection'
 import Link from 'next/link'
 import CommonLink from '@/components/CommonLink'
+import { getTopContent } from '@/lib/top-content'
 
 
 export const metadata: Metadata = {
@@ -24,6 +24,8 @@ type CaseItem = {
   tags?: string[]
   issues?: string[]
   industries?: string[]
+  businesses?: string[] // 事業（複数選択）
+
   thumbnail?: {
     url: string
   }
@@ -45,12 +47,49 @@ async function getLatestCases(): Promise<CaseItem[]> {
   }
 }
 
-const tabs = [
-  { id: 'all', label: 'すべて', category: null, minWidth: '86.6px' },
-  { id: 'community', label: 'コミュニティ開発', category: 'コミュニティ開発', minWidth: '152px' },
-  { id: 'regional', label: '地域・イベントプロデュース', category: '地域・イベント', minWidth: '217px' },
-  { id: 'sdgs', label: 'SDGs推進支援', category: 'SDGs推進支援', minWidth: '134.5px' },
-]
+const tabs = [{ id: 'all', label: 'すべて', category: null, minWidth: '86.6px' }]
+
+// 事業の絞り込みの並び。事例に付いている事業の目印のうち、ここにないものは後ろに足す
+const BUSINESS_ORDER = ['PATCH&PLAY', 'NewMake', '地域・イベントプロデュース', 'AND STORY']
+
+const has = (list: string[] | undefined, v: string) => Array.isArray(list) && list.some((x) => String(x).trim() === v)
+
+type FilterKey = 'issue' | 'industry' | 'business'
+
+function filterHref(current: Record<FilterKey, string>, key: FilterKey, value: string) {
+  const next = { ...current, [key]: current[key] === value ? '' : value }
+  const q = (Object.keys(next) as FilterKey[]).filter((k) => next[k]).map((k) => `${k}=${encodeURIComponent(next[k])}`).join('&')
+  return q ? `/cases?${q}` : '/cases'
+}
+
+// 絞り込み：課題・業種・事業の3つ（2026/12 修正依頼 4）。1つの事例に複数の目印を付けられる
+function CaseFilters({ current, groups }: { current: Record<FilterKey, string>; groups: { key: FilterKey; label: string; options: string[] }[] }) {
+  return (
+    <div className="border-b border-[#2d2a24] px-[20px] md:px-[40px] py-[20px] md:py-[28px] space-y-3 md:space-y-4">
+      {groups.filter((g) => g.options.length > 0).map((g) => (
+        <div key={g.key} className="md:flex md:items-start md:gap-6">
+          <p className="font-sans font-medium text-[12px] md:text-[14px] leading-[2] tracking-[0.04em] text-[#333] md:w-[56px] shrink-0 md:pt-[3px]">{g.label}</p>
+          <ul className="mt-1 md:mt-0 flex flex-wrap gap-2 md:gap-3">
+            {g.options.map((o) => {
+              const active = current[g.key] === o
+              return (
+                <li key={o}>
+                  <Link
+                    href={filterHref(current, g.key, o)}
+                    scroll={false}
+                    className={`inline-block border border-[#2d2a24] rounded-lg font-sans font-medium text-[12px] md:text-[14px] leading-[100%] tracking-[0.04em] px-[10px] md:px-[14px] pt-[7px] pb-[9px] transition-colors ${active ? 'bg-[#18bed7] text-[#fff] border-[#18bed7]' : 'hover:bg-[#18bed7] hover:text-[#fff]'}`}
+                  >
+                    {o}
+                  </Link>
+                </li>
+              )
+            })}
+          </ul>
+        </div>
+      ))}
+    </div>
+  )
+}
 
 type SearchParams = Promise<{ [key: string]: string | string[] | undefined }>
 
@@ -60,16 +99,26 @@ function firstParam(v: string | string[] | undefined): string {
 
 export default async function CasesPage({ searchParams }: { searchParams: SearchParams }) {
   const params = await searchParams
-  const issue = firstParam(params.issue)
-  const industry = firstParam(params.industry)
-  const allCases = await getLatestCases()
-  // TOPの課題カード・「業種から探す」からの絞り込み
+  const current: Record<FilterKey, string> = {
+    issue: firstParam(params.issue),
+    industry: firstParam(params.industry),
+    business: firstParam(params.business),
+  }
+  const [allCases, top] = await Promise.all([getLatestCases(), getTopContent()])
   const cases = allCases.filter((c) => {
-    if (issue && !(Array.isArray(c.issues) && c.issues.some((v) => String(v).trim() === issue))) return false
-    if (industry && !(Array.isArray(c.industries) && c.industries.some((v) => String(v).trim() === industry))) return false
+    if (current.issue && !has(c.issues, current.issue)) return false
+    if (current.industry && !has(c.industries, current.industry)) return false
+    if (current.business && !has(c.businesses, current.business)) return false
     return true
   })
-  const filterLabel = issue ? `課題：${issue}` : industry ? `業種：${industry}` : ''
+  const usedBusinesses = Array.from(new Set(allCases.flatMap((c) => (Array.isArray(c.businesses) ? c.businesses.map((v) => String(v).trim()) : []))))
+  const groups = [
+    { key: 'issue' as const, label: '課題', options: top.issues.map((i) => i.name) },
+    // 業種の「その他」は事例の目印としてだけ使い、絞り込みには出さない
+    { key: 'industry' as const, label: '業種', options: top.industries.filter((i) => i.showOnTop).map((i) => i.name) },
+    { key: 'business' as const, label: '事業', options: [...BUSINESS_ORDER.filter((b) => usedBusinesses.includes(b)), ...usedBusinesses.filter((b) => !BUSINESS_ORDER.includes(b))] },
+  ]
+  const filterLabel = [current.issue && `課題：${current.issue}`, current.industry && `業種：${current.industry}`, current.business && `事業：${current.business}`].filter(Boolean).join('／')
 
   return (
     <>
@@ -83,6 +132,7 @@ export default async function CasesPage({ searchParams }: { searchParams: Search
         </h1>
         <p className="mt-5 text-[18px] sm:text-lg md:text-xl lg:text-[20px] font-sans font-bold text-[#2d2a24] leading-[2] tracking-[0.04em]">事例のご紹介</p>
       </div>
+      <CaseFilters current={current} groups={groups} />
       {filterLabel && (
         <div className="border-b border-[#2d2a24] px-[20px] md:px-[40px] pt-[12px] md:pt-[17px] pb-[16px] md:pb-[19px] flex flex-wrap items-center justify-between gap-2 font-sans text-[12px] md:text-[16px] font-medium leading-[2] tracking-[0.04em] text-[#333]">
           <p>{filterLabel}</p>
@@ -97,11 +147,10 @@ export default async function CasesPage({ searchParams }: { searchParams: Search
           <CommonLink linkText="お問い合わせ" href="/contact" className="border-t border-[#2d2a24] text-[14px] md:text-[16px]" />
         </div>
       ) : (
-        <TabsSection key={filterLabel || 'all'} items={cases} tabs={tabs} itemLink={"cases"} />
+        <TabsSection key={filterLabel || 'all'} items={cases} tabs={tabs} itemLink={"cases"} hideTabs />
       )}
       <ContactSection />
       <RecruitSection />
-      <AndStorySection />
     </>
   )
 }

@@ -6,7 +6,6 @@ import Image from "next/image";
 import SlideCardsSectionClient from '@/components/SlideCardsSectionClient'
 import ContactSection from '@/components/ContactSection'
 import RecruitSection from '@/components/RecruitSection'
-import AndStorySection from '@/components/AndStorySection'
 import { processBodyHTML } from '@/lib/html-processor'
 
 
@@ -181,10 +180,9 @@ export default async function NewsDetailPage({ params }: { params: Promise<{ id:
       <section className="w-full overflow-hidden">
         <h2 className="border-b border-[#2d2a24] px-[80px] pt-[38px] pb-[42px] font-sans font-bold text-[24px] leading-[2] tracking-[0.04em] text-[#2d2a24] text-center">関連記事</h2>
       </section>
-      <SlideCardsSectionClient slideCards={news} linkHref="news" linkText="すべての事例を見る" />
+      <SlideCardsSectionClient slideCards={news} linkHref="news" linkText="もっと見る" />
       <ContactSection />
       <RecruitSection />
-      <AndStorySection />
     </>
   )
 }

@@ -17,6 +17,7 @@ type DisplayItem = {
   publishDate?: string
   category?: string[]
   serviceCategory?: string[]
+  businesses?: string[]
   excerpt?: string
   tags?: string[]
   thumbnail?: {
@@ -43,6 +44,7 @@ type TabsSectionProps = {
   loadMoreText?: string
   itemsPerPage?: number
   itemLink?: string
+  hideTabs?: boolean // 事例一覧は上の絞り込み（課題・業種・事業）を使うので、タブを出さない
 }
 
 export default function TabsSection({ 
@@ -50,7 +52,8 @@ export default function TabsSection({
   items,
   loadMoreText = "もっと事例を見る",
   itemsPerPage = 9,
-  itemLink = "#"
+  itemLink = "#",
+  hideTabs = false
 }: TabsSectionProps) {
   const [activeTab, setActiveTab] = useState(tabs[0]?.id || '')
   const [visibleCount, setVisibleCount] = useState(itemsPerPage)
@@ -88,7 +91,7 @@ export default function TabsSection({
   
   return (
     <section className='w-full'>
-      <div className='flex flex-row flex-nowrap items-center justify-start md:justify-center border-b border-[#2d2a24] overflow-x-auto'>
+      {!hideTabs && <div className='flex flex-row flex-nowrap items-center justify-start md:justify-center border-b border-[#2d2a24] overflow-x-auto'>
         {tabs.map((tab, index) => {
           const isLast = index === tabs.length - 1
           const isActive = activeTab === tab.id
@@ -107,25 +110,17 @@ export default function TabsSection({
             </button>
           )
         })}
-      </div>
+      </div>}
       <div key={activeTab} className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3'>
         {visibleItems.map((item, index) => {
           const totalItems = visibleItems.length
-          const isLastRowMobile = index >= totalItems - (totalItems % 1 || 1)
-          const isLastRowTablet = index >= totalItems - (totalItems % 2 || 2)
-          const isLastRowDesktop = index >= totalItems - (totalItems % 3 || 3)
-
-          //console.log(item)
+          // 線は、隣・下にカードがあるときだけ引く（空いているマスに線が残らないように）
+          const hasBelow = (cols: number) => index + cols < totalItems
+          const hasRight = (cols: number) => index % cols !== cols - 1 && index + 1 < totalItems
           return (
             <div
               key={item.id}
-              className={`col-span-1 px-[20px] pt-[20px] pb-[28px] sm:p-6 md:p-8 lg:p-[40px] hover:bg-[#f2f0ea] border-r border-[#2d2a24] ${
-                isLastRowMobile ? '' : 'border-b'
-              } ${
-                isLastRowTablet? 'sm:border-b-0' : 'sm:border-b'
-              } ${
-                isLastRowDesktop? 'lg:border-b-0' : 'lg:border-b'
-              }`}
+              className={`col-span-1 px-[20px] pt-[20px] pb-[28px] sm:p-6 md:p-8 lg:p-[40px] hover:bg-[#f2f0ea] border-[#2d2a24] ${hasBelow(1) ? 'border-b' : ''} ${hasBelow(2) ? 'md:border-b' : 'md:border-b-0'} ${hasBelow(3) ? 'lg:border-b' : 'lg:border-b-0'} ${hasRight(2) ? 'md:border-r' : 'md:border-r-0'} ${hasRight(3) ? 'lg:border-r' : 'lg:border-r-0'}`}
             >
               <Link href={`${itemLink === 'cases' ? '/cases' : '/news'}/${item.id}`} target="_blank" rel="noopener noreferrer" className="font-bold text-[14px] hover:text-[#18bed7]">
                 {item.thumbnail && (
@@ -142,7 +137,7 @@ export default function TabsSection({
                 )}
                 <p className={`${item.publishDate ? 'mt-2' : 'mt-5 sm:mt-5 md:mt-8 lg:mt-8'} font-bold text-[12px] sm:text-[12px] md:text-[14px] tracking-[0.08em] text-[#2d2a24]`}>
                   {(() => {
-                    const categories = itemLink === 'cases' ? item.serviceCategory : item.category
+                    const categories = itemLink === 'cases' ? (Array.isArray(item.businesses) && item.businesses.length > 0 ? item.businesses : item.serviceCategory) : item.category
                     return Array.isArray(categories) && categories.length > 0 ? categories.map(mapCategoryLabel).join(' | ') : ''
                   })()}
                 </p>

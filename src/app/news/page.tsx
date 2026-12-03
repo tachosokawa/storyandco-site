@@ -3,7 +3,6 @@ import { client } from '@/lib/microcms'
 import type { Metadata } from 'next'
 import ContactSection from '@/components/ContactSection'
 import RecruitSection from '@/components/RecruitSection'
-import AndStorySection from '@/components/AndStorySection'
 import TabsSection from '@/components/TabsSection'
 
 
@@ -55,7 +54,6 @@ export default async function NewsPage() {
       <TabsSection items={news} tabs={tabs} itemLink="/news" loadMoreText="もっと見る"/>
       <ContactSection />
       <RecruitSection />
-      <AndStorySection />
 
     </>
   )

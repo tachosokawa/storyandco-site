@@ -13,13 +13,14 @@ async function getLatestNews() {
     const { client } = await import('@/lib/microcms')
     const data = await client.get({
       endpoint: 'news',
-      // TOPページは最新4件のみ表示（全件表示でページが長くなる問題の修正）
-      queries: { limit: 4, orders: '-publishDate' },
+      // TOPページは最新4件のみ表示。英語版の記事を除くため、少し多めに取ってから絞る
+      queries: { limit: 12, orders: '-publishDate' },
       customRequestInit: {
         next: { revalidate: 86400 }
       }
     })
-    return data.contents
+    // 英語版の記事（タイトルに日本語を含まないもの）はTOPに出さない。日本語版と同じ内容が並ぶため（2026/12 修正依頼 TOPの7）
+    return (data.contents as NewsItem[]).filter((n) => /[\u3040-\u30ff\u4e00-\u9fff]/.test(n.title)).slice(0, 4)
   } catch {
     return []
   }

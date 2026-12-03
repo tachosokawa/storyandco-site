@@ -8,6 +8,7 @@ export type TopIssue = {
   description: string
   example?: string
   link?: string // 絞り込み一覧ではなく別ページへ送るときだけ指定（例：05）
+  illustration?: string // カードの線画（白黒）。未設定なら出さない
 }
 
 export type TopIndustry = {
@@ -34,7 +35,7 @@ export const DEFAULT_TOP_INDUSTRIES: TopIndustry[] = [
 ]
 
 type CompanyTopFields = {
-  topIssues?: { name?: string; description?: string; example?: string; link?: string }[]
+  topIssues?: { name?: string; description?: string; example?: string; link?: string; illustration?: { url?: string } | string }[]
   topIndustries?: { name?: string; showOnTop?: boolean }[]
 }
 
@@ -48,7 +49,7 @@ export async function getTopContent(): Promise<{ issues: TopIssue[]; industries:
     })) as CompanyTopFields
     const issues = (data.topIssues || [])
       .filter((i) => i.name)
-      .map((i) => ({ name: i.name!.trim(), description: i.description || '', example: i.example || undefined, link: i.link || undefined }))
+      .map((i) => ({ name: i.name!.trim(), description: i.description || '', example: i.example || undefined, link: i.link || undefined, illustration: (typeof i.illustration === 'string' ? i.illustration : i.illustration?.url) || undefined }))
     const industries = (data.topIndustries || [])
       .filter((i) => i.name)
       .map((i) => ({ name: i.name!.trim(), showOnTop: i.showOnTop !== false }))
