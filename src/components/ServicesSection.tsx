@@ -10,7 +10,7 @@ const businesses = [
   {
     label: 'PATCH&PLAY',
     logo: { src: 'https://images.microcms-assets.io/assets/b7173caec40641b9b66105a1a9e7dc30/6d4125664d4942dea31391f598898daf/P%26P_emblem_rgb.png', width: 206, height: 227, className: 'w-[96px] md:w-[140px]' },
-    text: 'PATCH&PLAYは、"すき"の気持ちをきっかけに、身のまわりのモノを、もう一度遊ぶようにたのしむ「ワッペンとお直しのお店」です。',
+    text: 'PATCH&PLAYは、"すき"の気持ちをきっかけに、身のまわりのモノを、もう一度遊ぶようにたのしむ「刺繍とお直しのお店」です。',
     href: '/service/patchandplay',
   },
   {
@@ -57,19 +57,26 @@ export default function ServicesSection() {
             const external = b.href.startsWith('http')
             const inner = (
               <>
-                <div className="min-w-0">
-                  {b.logo ? (
-                    <Image className={`${b.logo.className} h-auto`} src={b.logo.src} alt={b.label} width={b.logo.width} height={b.logo.height} />
+                <div className="min-w-0 flex-1">
+                  {/* ロゴ・見出しは同じ高さの枠に置き、上からの位置と紹介文の上の位置をそろえる。PATCH&PLAYだけ丸いロゴの大きさを保つ */}
+                  {b.label === 'PATCH&PLAY' ? (
+                    <Image className={`${b.logo!.className} h-auto`} src={b.logo!.src} alt={b.label} width={b.logo!.width} height={b.logo!.height} />
                   ) : (
-                    <p className="font-sans text-[18px] md:text-xl lg:text-[24px] font-bold text-[#333]" style={{ lineHeight: '2' }}>{b.label}</p>
+                    <div className="flex items-center h-[40px] md:h-[48px] lg:h-[58px]">
+                      {b.logo ? (
+                        <Image className={`${b.logo.className} h-auto`} src={b.logo.src} alt={b.label} width={b.logo.width} height={b.logo.height} />
+                      ) : (
+                        <p className="font-sans text-[18px] md:text-xl lg:text-[24px] font-bold text-[#333] leading-[1.4]">{b.label}</p>
+                      )}
+                    </div>
                   )}
-                  <p className="pt-5 md:pt-6 font-sans text-[13px] md:text-base lg:text-[18px] font-medium text-[#333]" style={{ lineHeight: '2' }}>{b.text}</p>
+                  <p className={`${b.label === 'PATCH&PLAY' ? 'pt-3 md:pt-4' : 'pt-4 md:pt-5 min-h-[94px] md:min-h-[84px] lg:min-h-[92px]'} font-sans text-[13px] md:text-base lg:text-[18px] font-medium text-[#333]`} style={{ lineHeight: '2' }}>{b.text}</p>
                 </div>
-                {/* スマホはマウスを重ねられないので、押せると分かるよう右端に小さな矢印を残す */}
-                <img src="/images/clients/arrow-long-right.svg" alt="" aria-hidden="true" className="md:hidden w-[16px] shrink-0 self-center" width={20} height={12} />
+                {/* 押せる欄には右端に矢印（PC・スマホ共通） */}
+                <img src="/images/clients/arrow-long-right.svg" alt="" aria-hidden="true" className="w-[16px] md:w-[20px] shrink-0 self-center" width={20} height={12} />
               </>
             )
-            const cls = 'flex items-start justify-between gap-4 pt-[32px] pb-[40px] px-[20px] md:px-12 lg:px-[80px] md:pt-10 md:pb-10 hover:bg-[#f2f0ea] transition-colors'
+            const cls = `flex items-start justify-between gap-4 px-[20px] md:px-12 lg:px-[80px] hover:bg-[#f2f0ea] transition-colors ${b.label === 'PATCH&PLAY' ? 'pt-[24px] pb-[28px] md:pt-7 md:pb-7' : 'pt-[32px] pb-[36px] md:pt-10 md:pb-10'}`
             return (
               <li key={b.label} className={`border-[#2d2a24] ${i < businesses.length - 1 ? 'border-b' : ''}`}>
                 {external ? (

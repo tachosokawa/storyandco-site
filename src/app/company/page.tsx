@@ -4,10 +4,10 @@ import RecruitSection from '@/components/RecruitSection'
 import SectionHeading from '@/components/SectionHeading'
 import { DIAGRAM_PC, DIAGRAM_SP } from '@/lib/business-diagram'
 
-// 事業の欄の本文（2026/12 修正依頼 3-2）。約1,600名は公開時点で確認する
+// 事業の欄の本文（2026/12 修正依頼 3-2）。1,600名以上（TOPの最初の画面の一言にそろえる）
 const BUSINESS_TEXT = [
   '私たちは、人が手を動かし、人とつながり、自分らしさを表現できる「体験」を企画し、形にしています。',
-  '原宿と新宿で刺繍とお直しの店「PATCH&PLAY」を、約1,600名が参加するクリエイターコミュニティ「NewMake」を、自社で運営しています。店とコミュニティで日々生まれる体験と、そこで得た手応えを活かして、企業・自治体が伝えたいことを、生活者が主役になる体験に変え、企画から運営・発信まで一貫して担います。',
+  '原宿と新宿で刺繍とお直しの店「PATCH&PLAY」を、1,600名以上が参加するクリエイターコミュニティ「NewMake」を、自社で運営しています。店とコミュニティで日々生まれる体験と、そこで得た手応えを活かして、企業・自治体が伝えたいことを、生活者が主役になる体験に変え、企画から運営・発信まで一貫して担います。',
   '新しいファンを増やしたい。訪れた人の思い出に残る体験をつくりたい。廃材や在庫を活かしたい。社員の学びや交流の機会をつくりたい。私たちのもとには、こうしたご相談が寄せられています。',
   '1社だけでは届かないことも、企業・自治体・地域のつくり手を巻き込みながら形にしてきました。2016年の創業から、切り口は時代とともに変わっても、届けてきたのは「手触り」「つながり」「自己表現」のある体験です。',
 ]
@@ -95,7 +95,7 @@ export default async function CompanyPage() {
     <>
       {/* Page header */}
       <div className="pt-[180px] pb-[120px] sm:pt-24 md:pt-32 lg:pt-[200px] xl:pt-[296px] sm:pb-16 md:pb-24 lg:pb-[150px] xl:pb-[200px] text-center border-b border-[#2d2a24] px-[20px] sm:px-6 md:px-8 lg:px-[40px]">
-        <h1 className="font-poppins text-[56px] sm:text-6xl md:text-8xl lg:text-[120px] xl:text-[160px] [-webkit-text-stroke:1px_#2d2a24] md:[-webkit-text-stroke:2px_#2d2a24] font-semibold leading-[100%] text-center">
+        <h1 className="font-poppins text-[72px] sm:text-[80px] md:text-8xl lg:text-[120px] xl:text-[160px] [-webkit-text-stroke:1px_#2d2a24] md:[-webkit-text-stroke:2px_#2d2a24] font-semibold leading-[100%] text-center">
           <span id="mv-colorful1" className="tracking-[-0.06em]">C</span>
           <span id="mv-colorful2" className="tracking-[-0.06em]">o</span>
           <span id="mv-colorful3" className="tracking-[-0.08em]">m</span>

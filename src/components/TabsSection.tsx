@@ -18,6 +18,7 @@ type DisplayItem = {
   category?: string[]
   serviceCategory?: string[]
   businesses?: string[]
+  summary?: string
   excerpt?: string
   tags?: string[]
   thumbnail?: {
@@ -135,16 +136,28 @@ export default function TabsSection({
                     {formatDate(item.publishDate)}
                   </p>
                 )}
+                {/* 事例のカードは日付の下の分類の行を出さない（2026/12/4 修正依頼②）。インフォメーションはそのまま */}
+                {itemLink !== 'cases' && (
                 <p className={`${item.publishDate ? 'mt-2' : 'mt-5 sm:mt-5 md:mt-8 lg:mt-8'} font-bold text-[12px] sm:text-[12px] md:text-[14px] tracking-[0.08em] text-[#2d2a24]`}>
-                  {(() => {
-                    const categories = itemLink === 'cases' ? (Array.isArray(item.businesses) && item.businesses.length > 0 ? item.businesses : item.serviceCategory) : item.category
-                    return Array.isArray(categories) && categories.length > 0 ? categories.map(mapCategoryLabel).join(' | ') : ''
-                  })()}
+                  {Array.isArray(item.category) && item.category.length > 0 ? item.category.map(mapCategoryLabel).join(' | ') : ''}
                 </p>
-                <h3 className="mt-1 sm:mt-4 md:mt-4 font-bold text-[16px] md:text-[24px] leading-[2] tracking-[0.04em] line-clamp-2 text-[#2d2a24]">{item.title}</h3>
-                <p className="mt-3 sm:mt-4 md:mt-4 font-medium text-[14px] md:text-[16px] leading-[2] tracking-[0.08em] line-clamp-3 text-[#2d2a24]">{item.excerpt}</p>
+                )}
+                <h3 className={`${itemLink === 'cases' ? 'mt-2' : 'mt-1 sm:mt-4 md:mt-4'} font-bold text-[16px] md:text-[24px] leading-[2] tracking-[0.04em] line-clamp-2 text-[#2d2a24]`}>{item.title}</h3>
+                {(item.excerpt || item.summary) && (
+                  <p className="mt-3 sm:mt-4 md:mt-4 font-medium text-[14px] md:text-[16px] leading-[2] tracking-[0.08em] line-clamp-3 text-[#2d2a24]">{item.excerpt || item.summary}</p>
+                )}
               </Link>
-              {item.tags && item.tags.length > 0 && item.tags.map((tag, tagIndex) => (
+              {/* 事例のカードの一番下は事業の目印（複数可）。押すとその事業で絞り込んだ一覧へ */}
+              {itemLink === 'cases' && Array.isArray(item.businesses) && item.businesses.map((b) => (
+                <Link
+                  key={b}
+                  href={`/cases?business=${encodeURIComponent(b)}`}
+                  className='inline-block mt-6 md:mt-6 md:pt-[5px] md:pb-[7px] mr-[10px] md:px-[12px] border border-[#2d2a24] rounded-lg font-sans font-medium text-[12px] pt-[4px] pb-[6px] px-[8px] md:text-[12px] leading-[100%] tracking-[0.08em] hover:bg-[#18bed7] hover:text-[#FFF] transition-colors'
+                >
+                  {b}
+                </Link>
+              ))}
+              {itemLink !== 'cases' && item.tags && item.tags.length > 0 && item.tags.map((tag, tagIndex) => (
                 <Link 
                   key={tagIndex}
                   href={`${itemLink === 'cases' ? '/cases' : '/news'}/category/${tag==="NewMake" ? "newmake" : tag ==="STORY&Co" ? "story" : tag==="PATCH&PLAY" ? "patchandplay" : tag==="CRAFC" ? "crafc" : tag==="AND STORY" ? "andstory" : tag}`} 

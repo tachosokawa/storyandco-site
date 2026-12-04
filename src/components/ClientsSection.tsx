@@ -9,18 +9,19 @@ type Logo = {
   src: string // 余白を切り落とした画像（public/images/clients/trim）
   ratio: number // 横÷縦
   className?: string // 白黒にしたときの濃さの個別調整
+  scale?: number // 見た目の重さをそろえるための大きさの補正（1＝そのまま）
 }
 
 // 固定表示の8社（2026/10/20決定の並び順）
 const fixedLogos: Logo[] = [
   { name: '経済産業省', src: '/images/clients/trim/meti.png', ratio: 3.821 },
   { name: '東京都', src: '/images/clients/trim/tokyo.svg', ratio: 3.887, className: 'brightness-[0.55] contrast-[1.4]' },
-  { name: '東急不動産', src: '/images/clients/trim/tokyu.svg', ratio: 1.362 },
+  { name: '東急不動産', src: '/images/clients/trim/tokyu.svg', ratio: 1.362, scale: 1.3, className: 'brightness-[0.6] contrast-[1.3]' },
   { name: 'ブラザー販売', src: '/images/clients/trim/brother.svg', ratio: 2.636 },
   { name: 'タカラトミー', src: '/images/clients/trim/takaratomy.png', ratio: 1.825 },
-  { name: 'メルカリ', src: '/images/clients/trim/mercari.svg', ratio: 4.964 },
-  { name: '東急ステイ（東急リゾーツ＆ステイ）', src: '/images/clients/trim/tokyustay.svg', ratio: 5.338 },
-  { name: 'MINI（ビー・エム・ダブリュー）', src: '/images/clients/trim/mini.png', ratio: 2.279 },
+  { name: 'メルカリ', src: '/images/clients/trim/mercari.svg', ratio: 4.964, className: 'opacity-75' },
+  { name: '東急ステイ（東急リゾーツ＆ステイ）', src: '/images/clients/trim/tokyustay.svg', ratio: 5.338, scale: 1.1, className: 'brightness-[0.55] contrast-[1.4]' },
+  { name: 'MINI（ビー・エム・ダブリュー）', src: '/images/clients/trim/mini.png', ratio: 2.279, className: 'opacity-75' },
 ]
 
 // 流れる帯（「取引先ロゴ 掲載・許可管理」で継続掲載の会社）
@@ -69,7 +70,8 @@ function logoSize(ratio: number, area: number, maxH: number, maxW: number) {
 }
 
 function LogoImg({ logo, area, maxH, maxW, alt }: { logo: Logo; area: number; maxH: number; maxW: number; alt?: string }) {
-  const pc = logoSize(logo.ratio, area, maxH, maxW)
+  const k = logo.scale ?? 1
+  const pc = logoSize(logo.ratio, area * k * k, maxH * k, maxW)
   return (
     <img
       src={logo.src}

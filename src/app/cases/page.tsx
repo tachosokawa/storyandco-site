@@ -4,13 +4,13 @@ import ContactSection from '@/components/ContactSection'
 import RecruitSection from '@/components/RecruitSection'
 import TabsSection from '@/components/TabsSection'
 import Link from 'next/link'
-import CommonLink from '@/components/CommonLink'
+import CaseSelectFilters from '@/components/CaseSelectFilters'
 import { getTopContent } from '@/lib/top-content'
 
 
 export const metadata: Metadata = {
   title: '事例のご紹介',
-  description: 'STORY&Co.の事例紹介。コミュニティ開発・地域イベントプロデュース・SDGs推進支援などの実績をご紹介します。',
+  description: 'STORY&Co.の事例紹介。PATCH&PLAY・NewMake・地域・イベントプロデュースの実績を、課題・業種から探せます。',
   alternates: { canonical: '/cases' },
   openGraph: { type: 'website', siteName: 'STORY & Co.', url: '/cases' },
 }
@@ -49,44 +49,37 @@ async function getLatestCases(): Promise<CaseItem[]> {
 
 const tabs = [{ id: 'all', label: 'すべて', category: null, minWidth: '86.6px' }]
 
-// 事業の絞り込みの並び。事例に付いている事業の目印のうち、ここにないものは後ろに足す
-const BUSINESS_ORDER = ['PATCH&PLAY', 'NewMake', '地域・イベントプロデュース', 'AND STORY']
+// 事業の目印（2026/12/4 修正依頼②で3つに整理）。AND STORY・STORY&Co.・Crafcoの目印は使わない
+const CASE_BUSINESSES = ['PATCH&PLAY', 'NewMake', '地域・イベントプロデュース']
 
 const has = (list: string[] | undefined, v: string) => Array.isArray(list) && list.some((x) => String(x).trim() === v)
 
 type FilterKey = 'issue' | 'industry' | 'business'
 
-function filterHref(current: Record<FilterKey, string>, key: FilterKey, value: string) {
-  const next = { ...current, [key]: current[key] === value ? '' : value }
-  const q = (Object.keys(next) as FilterKey[]).filter((k) => next[k]).map((k) => `${k}=${encodeURIComponent(next[k])}`).join('&')
+function tabHref(current: Record<FilterKey, string>, business: string) {
+  const next = { ...current, business }
+  const q = (['business', 'issue', 'industry'] as FilterKey[]).filter((k) => next[k]).map((k) => `${k}=${encodeURIComponent(next[k])}`).join('&')
   return q ? `/cases?${q}` : '/cases'
 }
 
-// 絞り込み：課題・業種・事業の3つ（2026/12 修正依頼 4）。1つの事例に複数の目印を付けられる
-function CaseFilters({ current, groups }: { current: Record<FilterKey, string>; groups: { key: FilterKey; label: string; options: string[] }[] }) {
+// 事業のタブ。本番の今のタブの見た目（すべて＋事業の横一列）。スマホは2列×2段
+function BusinessTabs({ current }: { current: Record<FilterKey, string> }) {
+  const items = [{ label: 'すべて', value: '' }, ...CASE_BUSINESSES.map((b) => ({ label: b, value: b }))]
   return (
-    <div className="border-b border-[#2d2a24] px-[20px] md:px-[40px] py-[20px] md:py-[28px] space-y-3 md:space-y-4">
-      {groups.filter((g) => g.options.length > 0).map((g) => (
-        <div key={g.key} className="md:flex md:items-start md:gap-6">
-          <p className="font-sans font-medium text-[12px] md:text-[14px] leading-[2] tracking-[0.04em] text-[#333] md:w-[56px] shrink-0 md:pt-[3px]">{g.label}</p>
-          <ul className="mt-1 md:mt-0 flex flex-wrap gap-2 md:gap-3">
-            {g.options.map((o) => {
-              const active = current[g.key] === o
-              return (
-                <li key={o}>
-                  <Link
-                    href={filterHref(current, g.key, o)}
-                    scroll={false}
-                    className={`inline-block border border-[#2d2a24] rounded-lg font-sans font-medium text-[12px] md:text-[14px] leading-[100%] tracking-[0.04em] px-[10px] md:px-[14px] pt-[7px] pb-[9px] transition-colors ${active ? 'bg-[#18bed7] text-[#fff] border-[#18bed7]' : 'hover:bg-[#18bed7] hover:text-[#fff]'}`}
-                  >
-                    {o}
-                  </Link>
-                </li>
-              )
-            })}
-          </ul>
-        </div>
-      ))}
+    <div className="grid grid-cols-2 md:flex border-b border-[#2d2a24]">
+      {items.map((t, i) => {
+        const active = current.business === t.value
+        return (
+          <Link
+            key={t.label}
+            href={tabHref(current, t.value)}
+            scroll={false}
+            className={`md:flex-1 flex items-center justify-center text-center text-[13px] sm:text-sm md:text-base lg:text-[16px] font-sans font-medium leading-[1.6] tracking-[0.04em] pt-[15px] pb-[17px] px-[8px] md:px-6 lg:px-[24px] md:pt-[18px] md:pb-[22px] hover:bg-[#18bed7] hover:text-[#FFF] transition-colors border-[#2d2a24] ${active ? 'bg-[#18bed7] text-[#FFF]' : 'text-[#333]'} ${i % 2 === 0 ? 'border-r' : ''} ${i < 2 ? 'border-b md:border-b-0' : ''} ${i < items.length - 1 ? 'md:border-r' : 'md:border-r-0'}`}
+          >
+            {t.label}
+          </Link>
+        )
+      })}
     </div>
   )
 }
@@ -111,19 +104,15 @@ export default async function CasesPage({ searchParams }: { searchParams: Search
     if (current.business && !has(c.businesses, current.business)) return false
     return true
   })
-  const usedBusinesses = Array.from(new Set(allCases.flatMap((c) => (Array.isArray(c.businesses) ? c.businesses.map((v) => String(v).trim()) : []))))
-  const groups = [
-    { key: 'issue' as const, label: '課題', options: top.issues.map((i) => i.name) },
-    // 業種の「その他」は事例の目印としてだけ使い、絞り込みには出さない
-    { key: 'industry' as const, label: '業種', options: top.industries.filter((i) => i.showOnTop).map((i) => i.name) },
-    { key: 'business' as const, label: '事業', options: [...BUSINESS_ORDER.filter((b) => usedBusinesses.includes(b)), ...usedBusinesses.filter((b) => !BUSINESS_ORDER.includes(b))] },
-  ]
-  const filterLabel = [current.issue && `課題：${current.issue}`, current.industry && `業種：${current.industry}`, current.business && `事業：${current.business}`].filter(Boolean).join('／')
+  const issueOptions = top.issues.map((i) => i.name)
+  // 業種の「その他」は事例の目印としてだけ使い、絞り込みには出さない
+  const industryOptions = top.industries.filter((i) => i.showOnTop).map((i) => i.name)
+  const hasCondition = Boolean(current.issue || current.industry || current.business)
 
   return (
     <>
       <div className="pt-[180px] pb-[120px] sm:pt-24 md:pt-32 lg:pt-[200px] xl:pt-[296px] sm:pb-16 md:pb-24 lg:pb-[150px] xl:pb-[200px] text-center border-b border-[#2d2a24] px-[20px] sm:px-6 md:px-8 lg:px-[40px]">
-        <h1 className="font-poppins text-[56px] sm:text-6xl md:text-8xl lg:text-[120px] xl:text-[160px] [-webkit-text-stroke:1px_#2d2a24] md:[-webkit-text-stroke:2px_#2d2a24] font-semibold leading-[100%] text-center">
+        <h1 className="font-poppins text-[72px] sm:text-[80px] md:text-8xl lg:text-[120px] xl:text-[160px] [-webkit-text-stroke:1px_#2d2a24] md:[-webkit-text-stroke:2px_#2d2a24] font-semibold leading-[100%] text-center">
           <span id="mv-colorful1" className="tracking-[-0.04em]">C</span>
           <span id="mv-colorful2" className="tracking-[-0.03em]">a</span>
           <span id="mv-colorful3" className="tracking-[-0.04em]">s</span>
@@ -132,22 +121,15 @@ export default async function CasesPage({ searchParams }: { searchParams: Search
         </h1>
         <p className="mt-5 text-[18px] sm:text-lg md:text-xl lg:text-[20px] font-sans font-bold text-[#2d2a24] leading-[2] tracking-[0.04em]">事例のご紹介</p>
       </div>
-      <CaseFilters current={current} groups={groups} />
-      {filterLabel && (
-        <div className="border-b border-[#2d2a24] px-[20px] md:px-[40px] pt-[12px] md:pt-[17px] pb-[16px] md:pb-[19px] flex flex-wrap items-center justify-between gap-2 font-sans text-[12px] md:text-[16px] font-medium leading-[2] tracking-[0.04em] text-[#333]">
-          <p>{filterLabel}</p>
-          <Link href="/cases" className="underline underline-offset-4 hover:text-[#18bed7]">すべての事例を見る</Link>
-        </div>
-      )}
-      {filterLabel && cases.length === 0 ? (
-        <div>
-          <p className="px-[20px] md:px-[40px] py-[64px] md:py-[96px] text-center font-sans font-bold text-[14px] md:text-[18px] leading-[2] tracking-[0.04em] text-[#333]">
-            事例を準備中です。お気軽にご相談ください。
-          </p>
-          <CommonLink linkText="お問い合わせ" href="/contact" className="border-t border-[#2d2a24] text-[14px] md:text-[16px]" />
-        </div>
+      <BusinessTabs current={current} />
+      <CaseSelectFilters current={current} issues={issueOptions} industries={industryOptions} />
+      {hasCondition && cases.length === 0 ? (
+        <p className="border-b border-[#2d2a24] px-[20px] md:px-[40px] py-[40px] md:py-[56px] font-sans font-medium text-[14px] md:text-[16px] leading-[2] tracking-[0.04em] text-[#333]">
+          条件に合う事例はまだありません。
+          <Link href="/cases" scroll={false} className="ml-3 underline underline-offset-4 hover:text-[#18bed7]">条件をクリア</Link>
+        </p>
       ) : (
-        <TabsSection key={filterLabel || 'all'} items={cases} tabs={tabs} itemLink={"cases"} hideTabs />
+        <TabsSection key={`${current.business}|${current.issue}|${current.industry}`} items={cases} tabs={tabs} itemLink={"cases"} hideTabs />
       )}
       <ContactSection />
       <RecruitSection />

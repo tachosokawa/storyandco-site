@@ -23,6 +23,8 @@ const nextConfig = {
     return [
       // 2026-12 TOP改修：事業の一覧ページと採用ページを廃止
       { source: '/service', destination: '/#business', permanent: true },
+      // SDGs推進支援のページは廃止し、NewMakeへ（2026/12/4 修正依頼②）
+      { source: '/service/sdgs', destination: '/service/newmake', permanent: true },
       { source: '/recruit', destination: 'https://www.wantedly.com/companies/storyandco', permanent: true },
       // Old STUDIO URLs → New Next.js URLs (301 permanent redirects)
       { source: '/home', destination: '/', permanent: true },

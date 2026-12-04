@@ -6,6 +6,10 @@ import SlideCardsSectionClient from '@/components/SlideCardsSectionClient'
 import ContactSection from '@/components/ContactSection'
 import RecruitSection from '@/components/RecruitSection'
 import { processBodyHTML } from '@/lib/html-processor'
+import PatchAndPlayService from '@/components/service/PatchAndPlayService'
+import NewMakeService from '@/components/service/NewMakeService'
+import EventService from '@/components/service/EventService'
+import { getCasesByBusiness } from '@/components/service/ServiceParts'
 
 type CaseItem = {
   id: string | number
@@ -81,6 +85,13 @@ export default async function ServiceDetailPage({ params }: { params: Promise<{ 
   }
 
   const relatedCases = await getRelatedCases(serviceData.tags)
+  // 事業ページの事例欄：事例一覧でその事業の目印が付いた事例。NewMakeはリカちゃんの導入事例を出さない（リカちゃんの欄から見られるため）
+  const businessCases =
+    slug === 'newmake'
+      ? await getCasesByBusiness('NewMake', 'リカちゃんのアップサイクルアトリエ')
+      : slug === 'event'
+      ? await getCasesByBusiness('地域・イベントプロデュース')
+      : []
 
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.storyandco.co'
   const breadcrumbJsonLd = {
@@ -88,7 +99,7 @@ export default async function ServiceDetailPage({ params }: { params: Promise<{ 
     '@type': 'BreadcrumbList',
     itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'トップ', item: siteUrl },
-      { '@type': 'ListItem', position: 2, name: '事業のこと', item: `${siteUrl}/service` },
+      { '@type': 'ListItem', position: 2, name: '事業のこと', item: `${siteUrl}/#business` },
       { '@type': 'ListItem', position: 3, name: serviceData.title, item: `${siteUrl}/service/${slug}` },
     ],
   }
@@ -220,49 +231,9 @@ export default async function ServiceDetailPage({ params }: { params: Promise<{ 
         }
       : null
 
-  return (
-    <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
-      />
-      {patchandplayJsonLd && (
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(patchandplayJsonLd) }}
-        />
-      )}
-      {patchandplayFaqJsonLd && (
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(patchandplayFaqJsonLd) }}
-        />
-      )}
-      {/* Hero: left info + right main visual */}
-      <section className="w-full mt-[96px] sm:mt-[80px] md:mt-[96px]">
-        <div className="grid grid-cols-1 md:grid-cols-2 border-b border-[#2d2a24]">
-          {/* Left column: category → logo/title → description → SNS */}
-          <div className="md:border-r border-b md:border-b-0 border-[#2d2a24] px-[20px] py-[40px] sm:px-6 md:px-[80px] md:py-[80px] font-sans flex flex-col justify-center">
-            <p className="font-sans text-[12px] md:text-[14px] text-[#333] font-bold tracking-[0.08em] leading-[2]">
-              {serviceData.category || ''}
-            </p>
-            {serviceData.logo ? (
-              <img
-                src={serviceData.logo.url}
-                alt={serviceData.title}
-                className="mt-6 md:mt-[40px] max-w-[200px] md:max-w-[300px] h-auto"
-              />
-            ) : (
-              <h2 className="font-sans font-bold text-[30px] md:text-[48px] text-[#2d2a24] leading-[1.4] tracking-[0.04em] mt-6 md:mt-[40px]">{serviceData.title}</h2>
-            )}
-            {serviceData.description && (
-              <p className="font-sans text-[12px] md:text-[16px] font-medium text-[#333] leading-[2] tracking-[0.08em] mt-6 md:mt-[40px]">{serviceData.description}</p>
-            )}
-            {serviceData.catchcopy && (
-              <p className="font-sans text-[12px] md:text-[16px] font-medium text-[#333] leading-[2] tracking-[0.08em] mt-4 md:mt-[20px]">{serviceData.catchcopy}</p>
-            )}
-            {(slug === 'patchandplay' || slug === 'newmake') && (
-              <div className="mt-8 md:mt-[60px]">
+  // 公式SNS（PATCH&PLAY・NewMake）
+  const snsBlock = (slug === 'patchandplay' || slug === 'newmake') ? (
+<div className="mt-8 md:mt-[60px]">
                 <p className="font-sans text-[12px] md:text-[14px] text-[#2d2a24] font-bold tracking-[0.08em] leading-[2]">公式SNS</p>
                 <div className="flex items-center gap-4 mt-2">
                   {slug === 'patchandplay' && (
@@ -288,7 +259,60 @@ export default async function ServiceDetailPage({ params }: { params: Promise<{ 
                   )}
                 </div>
               </div>
+  ) : null
+
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
+      {patchandplayJsonLd && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(patchandplayJsonLd) }}
+        />
+      )}
+      {patchandplayFaqJsonLd && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(patchandplayFaqJsonLd) }}
+        />
+      )}
+      {slug === 'patchandplay' || slug === 'newmake' || slug === 'event' ? (
+        <>
+          {slug === 'patchandplay' && <PatchAndPlayService service={serviceData} sns={snsBlock} />}
+          {slug === 'newmake' && <NewMakeService service={serviceData} cases={businessCases} sns={snsBlock} />}
+          {slug === 'event' && <EventService service={serviceData} cases={businessCases} />}
+          <ContactSection />
+          <RecruitSection />
+        </>
+      ) : (
+      <>
+      {/* Hero: left info + right main visual */}
+      <section className="w-full mt-[96px] sm:mt-[80px] md:mt-[96px]">
+        <div className="grid grid-cols-1 md:grid-cols-2 border-b border-[#2d2a24]">
+          {/* Left column: category → logo/title → description → SNS */}
+          <div className="md:border-r border-b md:border-b-0 border-[#2d2a24] px-[20px] py-[40px] sm:px-6 md:px-[80px] md:py-[80px] font-sans flex flex-col justify-center">
+            <p className="font-sans text-[12px] md:text-[14px] text-[#333] font-bold tracking-[0.08em] leading-[2]">
+              {serviceData.category || ''}
+            </p>
+            {serviceData.logo ? (
+              <img
+                src={serviceData.logo.url}
+                alt={serviceData.title}
+                className="mt-6 md:mt-[40px] max-w-[200px] md:max-w-[300px] h-auto"
+              />
+            ) : (
+              <h2 className="font-sans font-bold text-[30px] md:text-[48px] text-[#2d2a24] leading-[1.4] tracking-[0.04em] mt-6 md:mt-[40px]">{serviceData.title}</h2>
             )}
+            {serviceData.description && (
+              <p className="font-sans text-[12px] md:text-[16px] font-medium text-[#333] leading-[2] tracking-[0.08em] mt-6 md:mt-[40px]">{serviceData.description}</p>
+            )}
+            {serviceData.catchcopy && (
+              <p className="font-sans text-[12px] md:text-[16px] font-medium text-[#333] leading-[2] tracking-[0.08em] mt-4 md:mt-[20px]">{serviceData.catchcopy}</p>
+            )}
+            {snsBlock}
             {serviceData.externalUrl && (
               <a
                 href={serviceData.externalUrl}
@@ -754,6 +778,8 @@ export default async function ServiceDetailPage({ params }: { params: Promise<{ 
 
       <ContactSection />
       <RecruitSection />
+      </>
+      )}
     </>
   )
 }

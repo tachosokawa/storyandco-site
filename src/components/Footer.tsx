@@ -5,7 +5,6 @@ const footerLinks = {
   main: [
     { label: 'トップページ', href: '/' },
     { label: '会社のこと', href: '/company' },
-    { label: '事業のこと', href: '/#business' },
     { label: '事例のご紹介', href: '/cases' },
     { label: 'インフォメーション', href: '/news' },
     { label: '採用情報', href: 'https://www.wantedly.com/companies/storyandco' },
@@ -25,7 +24,7 @@ export function Footer() {
       <div className='grid grid-cols-2'>
         {/* Logo */}
         <div className='col-span-2 md:col-span-1 border-b md:border-b-0 md:border-r border-[#2d2a24] py-[40px] md:py-[80px] px-[20px] md:px-[40px]'>
-          <Image src="/images/clients/footer-logo.svg" alt="STORY&Co." width={352} height={40} className='w-[352px] md:w-[68%] h-auto'/>
+          <Image src="/images/clients/footer-logo.svg" alt="STORY&Co." width={352} height={40} className='w-[176px] md:w-[68%] h-auto'/>
         </div>
         <div className='col-span-2 md:col-span-1 grid grid-cols-2  py-[40px] md:py-[80px] px-[20px] md:px-[40px]'>
           {/* Main links */}
