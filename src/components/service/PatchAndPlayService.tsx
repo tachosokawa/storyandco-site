@@ -59,7 +59,9 @@ export default function PatchAndPlayService({ service, sns }: { service: any; sn
   // 「元通りより、あなた通りに。」は冒頭のキャッチの1回だけにする
   menu = menu.replace(/“あなた通り”に仕立て直す/g, '自分らしく仕立て直す').replace(/"あなた通り"に仕立て直す/g, '自分らしく仕立て直す')
   menu = menu.replace('原宿のお店でお預かりします', '原宿・新宿のお店でお預かりします')
-  const faq = find('よくあるご質問')?.html || ''
+  // ダッシュは1本にする（「——」→「—」）
+  menu = menu.replace(/——|ーー|――/g, '—')
+  const faq = (find('よくあるご質問')?.html || '').replace(/——|ーー|――/g, '—')
 
   return (
     <>
@@ -145,9 +147,8 @@ export default function PatchAndPlayService({ service, sns }: { service: any; sn
           <div className="grid grid-cols-1 md:grid-cols-2">
             {[service.image1, service.image2].filter(Boolean).map((img: any, i: number) => (
               <div key={i} className={`p-6 md:p-12 bg-[#FAF9F5] border-[#2d2a24] ${i === 0 ? 'border-b md:border-b-0 md:border-r' : ''}`}>
-                <div className="relative aspect-square">
-                  <Image src={`${img.url}?w=1200&q=85`} alt={img.alt || service.title} fill sizes="(max-width: 768px) 100vw, 50vw" className="object-cover" />
-                </div>
+                {/* 画像の中の文字が切れないよう、元の比率のまま表示する */}
+                <img src={`${img.url}?w=1200&q=85`} alt={img.alt || service.title} className="w-full h-auto" loading="lazy" />
               </div>
             ))}
           </div>
