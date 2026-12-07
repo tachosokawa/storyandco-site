@@ -7,17 +7,17 @@ import { CARD, CARD_HOVER } from '@/lib/ui'
 
 // TOP「B. 私たちの事業」。事業の一覧ページ（/service）は廃止し、ここを事業の入口にする。
 
-// ロゴは高さをそろえて置く（PATCH&PLAYは顔のマーク＋文字を横に並べたロゴ。2026/12 修正依頼③ TOP4）
+// ロゴは見た目の高さがそろうよう、ファイルごとの余白に合わせて高さを決める（PATCH&PLAYは顔のマーク＋文字を横に並べたロゴ。2026/12 修正依頼③ TOP4）
 const businesses = [
   {
     label: 'PATCH&PLAY',
-    logo: { src: '/images/service/pp-logo-horizontal.png', width: 800, height: 149 },
+    logo: { src: '/images/service/pp-logo-horizontal.png', width: 800, height: 149, className: 'h-[24px] md:h-[30px]' },
     text: 'PATCH&PLAYは、"すき"の気持ちをきっかけに、身のまわりのモノを、もう一度遊ぶようにたのしむ「刺繍とお直しのお店」です。',
     href: '/service/patchandplay',
   },
   {
     label: 'NewMake',
-    logo: { src: '/images/clients/newmake.svg', width: 300, height: 72 },
+    logo: { src: '/images/clients/newmake.svg', width: 300, height: 72, className: 'h-[22px] md:h-[27px]' },
     text: 'NewMakeは、企業に眠る資産を、1,600名以上のクリエイターと共に、商品・イベント・PRに変える仕組みです。',
     href: '/service/newmake',
   },
@@ -28,7 +28,7 @@ const businesses = [
   },
   {
     label: 'AND STORY',
-    logo: { src: '/images/clients/and_story.webp', width: 300, height: 72 },
+    logo: { src: '/images/clients/and_story.webp', width: 300, height: 72, className: 'h-[34px] md:h-[42px]' },
     text: '目には見えないけれど価値がある「体験」や「コミュニティ」と出会えるWebプラットフォームです。',
     href: 'https://www.andstory.co/',
   },
@@ -61,7 +61,7 @@ export default function ServicesSection() {
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center h-[36px] md:h-[44px]">
                     {b.logo ? (
-                      <Image className="h-[26px] md:h-[32px] w-auto" src={b.logo.src} alt={b.label} width={b.logo.width} height={b.logo.height} />
+                      <Image className={`${b.logo.className} w-auto`} src={b.logo.src} alt={b.label} width={b.logo.width} height={b.logo.height} />
                     ) : (
                       <p className="font-sans text-[18px] md:text-[20px] lg:text-[22px] font-bold text-[#333] leading-[1.4]">{b.label}</p>
                     )}
