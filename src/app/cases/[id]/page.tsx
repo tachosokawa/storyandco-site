@@ -144,7 +144,7 @@ export default async function CaseDetailPage({ params }: { params: Promise<{ id:
                   <p className="font-sans text-[12px] md:text-[14px] text-[#2d2a24] font-medium leading-[1]">
                     {(() => { const d = new Date(caseData.publishDate); return `${d.getUTCFullYear()}.${String(d.getUTCMonth()+1).padStart(2,'0')}.${String(d.getUTCDate()).padStart(2,'0')}`; })()}
                   </p>
-                  <span className="inline">&nbsp;&nbsp;|&nbsp;&nbsp;</span>
+                  {caseData.tags && caseData.tags.length > 0 && <span className="inline">&nbsp;&nbsp;|&nbsp;&nbsp;</span>}
                   {(caseData.tags && caseData.tags.length > 0 && caseData.tags.map((tag: string, tagIndex: number) => (
                     <Link 
                       key={tagIndex}
