@@ -36,9 +36,9 @@ async function getLatestCases(): Promise<CaseItem[]> {
     const { client } = await import('@/lib/microcms')
     const data = await client.getList({
       endpoint: 'cases',
-      queries: { limit: 100, orders: '-publishDate' },
+      queries: { limit: 100, orders: '-publishDate', depth: 1 },
       customRequestInit: {
-        next: { revalidate: 86400 }
+        next: { revalidate: 3600 }
       }
     })
     return data.contents

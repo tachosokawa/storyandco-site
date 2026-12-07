@@ -17,8 +17,9 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
     const data = await client.get({ 
       endpoint: 'cases', 
       contentId: id,
+      queries: { depth: 1 },
       customRequestInit: {
-        next: { revalidate: 86400 }
+        next: { revalidate: 3600 }
       }
     })
     const description = data.summary
@@ -60,9 +61,9 @@ async function getLatestCases(): Promise<CaseItem[]> {
     const { client } = await import('@/lib/microcms')
     const data = await client.get({
       endpoint: 'cases',
-      queries: { limit: 20, orders: '-publishDate' },
+      queries: { limit: 20, orders: '-publishDate', depth: 1 },
       customRequestInit: {
-        next: { revalidate: 86400 }
+        next: { revalidate: 3600 }
       }
     })
     return data.contents
@@ -80,8 +81,9 @@ export default async function CaseDetailPage({ params }: { params: Promise<{ id:
     caseData = await client.get({ 
       endpoint: 'cases', 
       contentId: id,
+      queries: { depth: 1 },
       customRequestInit: {
-        next: { revalidate: 86400 }
+        next: { revalidate: 3600 }
       }
     })
   } catch {

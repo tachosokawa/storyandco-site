@@ -21,8 +21,8 @@ export async function getCasesByBusiness(business: string, excludeTitle?: string
   try {
     const data = await client.getList({
       endpoint: 'cases',
-      queries: { limit: 100, orders: '-publishDate' },
-      customRequestInit: { next: { revalidate: 86400 } },
+      queries: { limit: 100, orders: '-publishDate', depth: 1 },
+      customRequestInit: { next: { revalidate: 3600 } },
     })
     return (data.contents as ServiceCase[]).filter(
       (c) =>
