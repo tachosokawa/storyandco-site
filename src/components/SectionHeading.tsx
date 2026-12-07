@@ -9,10 +9,25 @@ type Props = {
   ja: string
   className?: string
   as?: 'h2' | 'h3'
+  // plain：見出しの下に線を引かない形（2026/12 レギュレーション変更。全幅の線は欄の切れ目だけにする）
+  variant?: 'rule' | 'plain'
 }
 
-export default function SectionHeading({ en, ja, className = '', as = 'h2' }: Props) {
+export default function SectionHeading({ en, ja, className = '', as = 'h2', variant = 'rule' }: Props) {
   const Tag = as
+  if (variant === 'plain') {
+    // PC：英語のすぐ右に日本語（下端そろえ）／スマホ：英語の下に日本語。英語の大きさは保つ
+    return (
+      <div className={`md:flex md:items-baseline md:gap-4 lg:gap-5 mb-[24px] md:mb-[32px] ${className}`}>
+        <Tag className="font-poppins font-semibold text-[48px] md:text-6xl lg:text-[80px] leading-[100%] tracking-[-0.04em] text-[#333]">
+          {en}
+        </Tag>
+        <p className="mt-[8px] md:mt-0 font-sans font-medium text-[12px] md:text-[14px] leading-[2] tracking-[0.04em] text-[#333] shrink-0">
+          {ja}
+        </p>
+      </div>
+    )
+  }
   return (
     <div
       className={`border-b border-[#2d2a24] px-[20px] md:px-[40px] pt-[28px] md:pt-8 lg:pt-[44px] pb-[16px] md:pb-6 lg:pb-[36px] md:flex md:items-end md:justify-between md:gap-6 ${className}`}
