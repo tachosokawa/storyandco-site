@@ -1,8 +1,8 @@
 import { client } from '@/lib/microcms'
 import type { Metadata } from 'next'
 import ContactSection from '@/components/ContactSection'
-import RecruitSection from '@/components/RecruitSection'
-import TabsSection from '@/components/TabsSection'
+import CaseCards from '@/components/CaseCards'
+import Section from '@/components/Section'
 import Link from 'next/link'
 import CaseSelectFilters from '@/components/CaseSelectFilters'
 import { getTopContent } from '@/lib/top-content'
@@ -47,8 +47,6 @@ async function getLatestCases(): Promise<CaseItem[]> {
   }
 }
 
-const tabs = [{ id: 'all', label: 'すべて', category: null, minWidth: '86.6px' }]
-
 // 事業の目印（2026/12/4 修正依頼②で3つに整理）。AND STORY・STORY&Co.・Crafcoの目印は使わない
 const CASE_BUSINESSES = ['PATCH&PLAY', 'NewMake', '地域・イベントプロデュース']
 
@@ -62,19 +60,19 @@ function tabHref(current: Record<FilterKey, string>, business: string) {
   return q ? `/cases?${q}` : '/cases'
 }
 
-// 事業のタブ。本番の今のタブの見た目（すべて＋事業の横一列）。スマホは2列×2段
+// 事業のタブ。左右に余白をとった幅に収め、角丸の枠で囲む（2026/12 修正依頼③）。スマホは2列×2段
 function BusinessTabs({ current }: { current: Record<FilterKey, string> }) {
   const items = [{ label: 'すべて', value: '' }, ...CASE_BUSINESSES.map((b) => ({ label: b, value: b }))]
   return (
-    <div className="grid grid-cols-2 md:flex border-b border-[#2d2a24]">
-      {items.map((t, i) => {
+    <div className="grid grid-cols-2 md:grid-cols-4 gap-[8px]">
+      {items.map((t) => {
         const active = current.business === t.value
         return (
           <Link
             key={t.label}
             href={tabHref(current, t.value)}
             scroll={false}
-            className={`md:flex-1 flex items-center justify-center text-center text-[13px] sm:text-sm md:text-base lg:text-[16px] font-sans font-medium leading-[1.6] tracking-[0.04em] pt-[15px] pb-[17px] px-[8px] md:px-6 lg:px-[24px] md:pt-[18px] md:pb-[22px] hover:bg-[#18bed7] hover:text-[#FFF] transition-colors border-[#2d2a24] ${active ? 'bg-[#18bed7] text-[#FFF]' : 'text-[#333]'} ${i % 2 === 0 ? 'border-r' : ''} ${i < 2 ? 'border-b md:border-b-0' : ''} ${i < items.length - 1 ? 'md:border-r' : 'md:border-r-0'}`}
+            className={`flex items-center justify-center text-center min-h-[48px] md:min-h-[56px] px-[8px] rounded-lg border text-[13px] md:text-[15px] font-sans font-medium leading-[1.5] tracking-[0.04em] transition-colors ${active ? 'bg-[#18bed7] border-[#18bed7] text-white' : 'border-[#2d2a24] text-[#333] hover:bg-[#f2f0ea]'}`}
           >
             {t.label}
           </Link>
@@ -111,7 +109,7 @@ export default async function CasesPage({ searchParams }: { searchParams: Search
 
   return (
     <>
-      <div className="pt-[180px] pb-[120px] sm:pt-24 md:pt-32 lg:pt-[200px] xl:pt-[296px] sm:pb-16 md:pb-24 lg:pb-[150px] xl:pb-[200px] text-center border-b border-[#2d2a24] px-[20px] sm:px-6 md:px-8 lg:px-[40px]">
+      <div className="pt-[180px] pb-[120px] sm:pt-24 md:pt-32 lg:pt-[200px] xl:pt-[296px] sm:pb-16 md:pb-24 lg:pb-[150px] xl:pb-[200px] text-center border-b-2 border-[#2d2a24] px-[20px] sm:px-6 md:px-8 lg:px-[40px]">
         <h1 className="font-poppins text-[72px] sm:text-[80px] md:text-8xl lg:text-[120px] xl:text-[160px] [-webkit-text-stroke:1px_#2d2a24] md:[-webkit-text-stroke:2px_#2d2a24] font-semibold leading-[100%] text-center">
           <span id="mv-colorful1" className="tracking-[-0.04em]">C</span>
           <span id="mv-colorful2" className="tracking-[-0.03em]">a</span>
@@ -121,18 +119,19 @@ export default async function CasesPage({ searchParams }: { searchParams: Search
         </h1>
         <p className="mt-5 text-[18px] sm:text-lg md:text-xl lg:text-[20px] font-sans font-bold text-[#2d2a24] leading-[2] tracking-[0.04em]">事例のご紹介</p>
       </div>
-      <BusinessTabs current={current} />
-      <CaseSelectFilters current={current} issues={issueOptions} industries={industryOptions} />
-      {hasCondition && cases.length === 0 ? (
-        <p className="border-b border-[#2d2a24] px-[20px] md:px-[40px] py-[40px] md:py-[56px] font-sans font-medium text-[14px] md:text-[16px] leading-[2] tracking-[0.04em] text-[#333]">
-          条件に合う事例はまだありません。
-          <Link href="/cases" scroll={false} className="ml-3 underline underline-offset-4 hover:text-[#18bed7]">条件をクリア</Link>
-        </p>
-      ) : (
-        <TabsSection key={`${current.business}|${current.issue}|${current.industry}`} items={cases} tabs={tabs} itemLink={"cases"} hideTabs />
-      )}
+      <Section>
+        <BusinessTabs current={current} />
+        <CaseSelectFilters current={current} issues={issueOptions} industries={industryOptions} />
+        {hasCondition && cases.length === 0 ? (
+          <p className="py-[24px] font-sans font-medium text-[14px] md:text-[16px] leading-[2] tracking-[0.04em] text-[#333]">
+            条件に合う事例はまだありません。
+            <Link href="/cases" scroll={false} className="ml-3 underline underline-offset-4 hover:text-[#18bed7]">条件をクリア</Link>
+          </p>
+        ) : (
+          <CaseCards key={`${current.business}|${current.issue}|${current.industry}`} items={cases} />
+        )}
+      </Section>
       <ContactSection />
-      <RecruitSection />
     </>
   )
 }

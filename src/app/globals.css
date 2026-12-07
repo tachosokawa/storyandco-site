@@ -57,14 +57,16 @@ body {
   animation: marquee 30s linear infinite;
 }
 
-/* TOP「主な実績」の流れる帯（マウスを乗せる・タップで止まる） */
+/* TOP「主な実績」の流れる帯（3段。2段目だけ逆向き。マウスを重ねた段は止まる。止めるボタンで3段とも止まる） */
 .clients-marquee-track {
-  animation: marquee 60s linear infinite;
+  animation: marquee var(--marquee-duration, 80s) linear infinite;
+}
+.clients-marquee-track.is-reverse {
+  animation-direction: reverse;
 }
 .clients-marquee:hover .clients-marquee-track,
-.clients-marquee:focus .clients-marquee-track,
 .clients-marquee:focus-within .clients-marquee-track,
-.clients-marquee:active .clients-marquee-track {
+.clients-marquees.is-paused .clients-marquee-track {
   animation-play-state: paused;
 }
 

@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import ContactSection from '@/components/ContactSection'
-import RecruitSection from '@/components/RecruitSection'
-import SectionHeading from '@/components/SectionHeading'
+import Section from '@/components/Section'
+import { CARD, ROW_RULE } from '@/lib/ui'
 import { DIAGRAM_PC, DIAGRAM_SP } from '@/lib/business-diagram'
 
 // 事業の欄の本文（2026/12 修正依頼 3-2）。1,600名以上（TOPの最初の画面の一言にそろえる）
@@ -34,6 +34,10 @@ type MemberItem = {
   revisedAt: string,
 }
 
+// 退職済みのメンバーは出さない（2026/12 修正依頼③ 11）
+const RETIRED_MEMBERS = ['大和田洋子', '滝本かれん', '瀧本かれん']
+const isRetired = (name: string) => RETIRED_MEMBERS.includes(String(name || '').replace(/[\s　]/g, ''))
+
 async function getMembers(): Promise<MemberItem[]> {
   try {
     const { client } = await import('@/lib/microcms')
@@ -44,7 +48,7 @@ async function getMembers(): Promise<MemberItem[]> {
         cache: 'no-store'
       }
     })
-    return data.contents
+    return (data.contents as MemberItem[]).filter((m) => !isRetired(m.name))
   } catch {
     return []
   }
@@ -94,7 +98,7 @@ export default async function CompanyPage() {
   return (
     <>
       {/* Page header */}
-      <div className="pt-[180px] pb-[120px] sm:pt-24 md:pt-32 lg:pt-[200px] xl:pt-[296px] sm:pb-16 md:pb-24 lg:pb-[150px] xl:pb-[200px] text-center border-b border-[#2d2a24] px-[20px] sm:px-6 md:px-8 lg:px-[40px]">
+      <div className="pt-[180px] pb-[120px] sm:pt-24 md:pt-32 lg:pt-[200px] xl:pt-[296px] sm:pb-16 md:pb-24 lg:pb-[150px] xl:pb-[200px] text-center border-b-2 border-[#2d2a24] px-[20px] sm:px-6 md:px-8 lg:px-[40px]">
         <h1 className="font-poppins text-[72px] sm:text-[80px] md:text-8xl lg:text-[120px] xl:text-[160px] [-webkit-text-stroke:1px_#2d2a24] md:[-webkit-text-stroke:2px_#2d2a24] font-semibold leading-[100%] text-center">
           <span id="mv-colorful1" className="tracking-[-0.06em]">C</span>
           <span id="mv-colorful2" className="tracking-[-0.06em]">o</span>
@@ -107,13 +111,13 @@ export default async function CompanyPage() {
         <p className="mt-5 text-[18px] sm:text-lg md:text-xl lg:text-[20px] font-sans font-bold text-[#2d2a24] tracking-[0.04em]" style={{ lineHeight: '2' }}>会社のこと</p>
       </div>
 
-      {/* はじめに物語あり */}
-      <section className="w-full">
-        <div className="grid grid-cols-1 md:grid-cols-9">
-          <div className='border-b md:border-b-0 md:border-r border-[#2d2a24] col-span-1 md:col-span-4 p-6 sm:p-8 md:p-12 lg:p-16 xl:p-[120px] px-[20px] pt-[28px] pb-[32px]'>
-            <h2 className="font-sans font-bold text-[#2d2a24] tracking-[0.04em] text-[22px] sm:text-2xl md:text-3xl lg:text-[32px] md:text-center" style={{ lineHeight: '2' }}>はじめに物語あり</h2>
+      {/* はじめに物語あり（文章だけの欄。線で囲まず余白で区切る） */}
+      <Section>
+        <div className="grid grid-cols-1 md:grid-cols-9 gap-[24px] md:gap-[48px]">
+          <div className="md:col-span-4 md:flex md:justify-center">
+            <h2 className="font-sans font-bold text-[#2d2a24] tracking-[0.04em] text-[22px] md:text-[28px] lg:text-[32px] leading-[2]">はじめに物語あり</h2>
           </div>
-          <div className="col-span-1 md:col-span-5 py-[56px] px-[20px] sm:p-8 md:p-12 lg:p-16 xl:p-[120px] font-sans text-[14px] sm:text-lg md:text-xl lg:text-[20px] tracking-[0.04em] font-medium text-[#2d2a24]" style={{ lineHeight: '2' }}>
+          <div className="md:col-span-5 font-sans text-[14px] md:text-[18px] lg:text-[20px] tracking-[0.04em] font-medium text-[#2d2a24] leading-[2]">
             <p>どこに行けば良いとか、</p>
             <p>何をすれば良いとか、</p>
             <p>どんな風になれば良いとか、</p>
@@ -139,150 +143,103 @@ export default async function CompanyPage() {
             <p>STORY&Co.</p>
           </div>
         </div>
-      </section>
+      </Section>
 
-      {/* Mission / Vision / Value */}
-      <section className="border-y border-[#2d2a24]">
-        <div className="grid grid-cols-1 md:grid-cols-3">
+      {/* Mission / Vision / Value（3列の文章の欄。線で囲まない） */}
+      <Section>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-[40px] md:gap-[40px] lg:gap-[56px]">
           {[
-            {
-              label: 'Mission',
-              sub: 'ミッション',
-              text: '出会いと変化の物語を生み出し、暮らしを豊かにする',
-            },
-            {
-              label: 'Vision',
-              sub: 'ビジョン',
-              text: [
-                '体験を通じて、人と人とが共感で繋がれる機会を紡ぐ',
-                '個人がより幸せに、自己実現を図れる機会を提供する'
-              ],
-            },
-            {
-              label: 'Value',
-              sub: 'バリュー',
-              text: 'その一歩を、より良いものにするためにわたしたちは挑戦しつづける。',
-            }
-          ].map((item, index) => (
-            <div key={item.label} className={`col-span-1 ${index < 2 ? 'border-b md:border-b-0 md:border-r border-[#2d2a24]' : ''}`}>
-              <div className='py-[28px] px-[20px] sm:p-6 md:p-8 lg:p-[40px]'>
-                <p className="font-poppins font-semibold text-[#2d2a24] leading-[1] text-[36px] sm:text-3xl md:text-4xl lg:text-[40px] text-left">{item.label}</p>
-              </div>
-              <div className='border-y border-[#2d2a24] md:pt-[17px] md:pb-[19px] pt-[12px] pb-[16px] px-[20px] sm:px-6 md:px-8 lg:px-[40px]'>
-                <p className="font-sans font-medium text-[#2d2a24] tracking-[0.04em] text-[12px] sm:text-base lg:text-[16px] text-left" style={{ lineHeight: '2' }}>{item.sub}</p>
-              </div>
-              <div className='py-[56px] sm:py-12 md:py-16 lg:py-[80px] px-[20px] sm:px-6 md:px-8 lg:px-[40px]'>
-                <ul className="list-disc pl-4 sm:pl-5 md:pl-6">
-                {Array.isArray(item.text) ? (
-                  item.text.map((textItem, textIndex) => (
-                    <li key={textIndex} className="font-sans font-medium text-[#2d2a24] tracking-[0.04em] text-[14px] sm:text-base lg:text-[16px] text-left" style={{ lineHeight: '2' }}>{textItem}</li>
-                  ))
-                ) : (
-                  <li className="font-sans font-medium text-[#2d2a24] tracking-[0.04em] text-sm sm:text-base lg:text-[16px] text-left" style={{ lineHeight: '2' }}>{item.text}</li>
-                )}
-                </ul>
+            { label: 'Mission', sub: 'ミッション', text: ['出会いと変化の物語を生み出し、暮らしを豊かにする'] },
+            { label: 'Vision', sub: 'ビジョン', text: ['体験を通じて、人と人とが共感で繋がれる機会を紡ぐ', '個人がより幸せに、自己実現を図れる機会を提供する'] },
+            { label: 'Value', sub: 'バリュー', text: ['その一歩を、より良いものにするためにわたしたちは挑戦しつづける。'] },
+          ].map((item) => (
+            <div key={item.label}>
+              <p className="font-poppins font-semibold text-[#2d2a24] leading-[1] text-[34px] md:text-[40px]">{item.label}</p>
+              <p className="mt-2 font-sans font-medium text-[#2d2a24] text-[12px] md:text-[14px] leading-[2] tracking-[0.04em]">{item.sub}</p>
+              <div className="mt-5 md:mt-6 space-y-3">
+                {item.text.map((t) => (
+                  <p key={t} className="font-sans font-medium text-[#2d2a24] text-[15px] md:text-[16px] leading-[2]">{t}</p>
+                ))}
               </div>
             </div>
           ))}
         </div>
-      </section>
+      </Section>
 
-      {/* About section */}
-      <section className="w-full">
-        <div className='border-b border-[#2d2a24] grid grid-cols-1 lg:grid-cols-9'>
-          <div className='border-r-0 border-b md:border-b-0 lg:border-r border-[#2d2a24] col-span-1 lg:col-span-4'>
-            <div className='border-b border-[#2d2a24] py-[28px] px-[20px] md:p-6 lg:p-[40px]'>
-              <h2 className="text-[20px] md:text-[28px] lg:text-[22px] xl:text-[28px] font-bold text-[#333] font-sans tracking-[-0.02em]" style={{ lineHeight: 2 }}>手にした体験は、熱になる。<br />その熱が、次の誰かを動かす。<br />私たちは、そのバトンを生む会社です。</h2>
-            </div>
-            <div className='py-[56px] md:py-12 lg:py-[80px] px-[20px] md:px-6 lg:px-[40px] text-[#333]'>
+      {/* 事業の考え方＋全体図 */}
+      <Section>
+        <div className="grid grid-cols-1 lg:grid-cols-9 gap-[40px] lg:gap-[56px] items-center">
+          <div className="lg:col-span-4">
+            <h2 className="text-[20px] md:text-[26px] font-bold text-[#333] font-sans leading-[2]">手にした体験は、熱になる。<br />その熱が、次の誰かを動かす。<br />私たちは、そのバトンを生む会社です。</h2>
+            <div className="mt-6 md:mt-8">
               {BUSINESS_TEXT.map((t, i) => (
-                <p key={i} className={`${i > 0 ? 'mt-6' : ''} text-[14px] md:text-base lg:text-[16px] font-medium text-[#333] tracking-[0.04em] font-sans`} style={{ lineHeight: 2 }}>{t}</p>
+                <p key={i} className={`${i > 0 ? 'mt-6' : ''} text-[14px] md:text-[16px] font-medium text-[#333] font-sans leading-[2]`}>{t}</p>
               ))}
             </div>
           </div>
-          <div className="flex items-center justify-center p-[20px] md:p-6 lg:p-[40px] col-span-1 lg:col-span-5">
+          <div className="lg:col-span-5">
             <div className="business-diagram w-full max-w-[640px] mx-auto">
               <div className="hidden md:block" dangerouslySetInnerHTML={{ __html: DIAGRAM_PC }} />
               <div className="md:hidden max-w-[360px] mx-auto" dangerouslySetInnerHTML={{ __html: DIAGRAM_SP }} />
             </div>
           </div>
         </div>
-      </section>
+      </Section>
 
-      {/* CEO message */}
-      <section className="w-full">
-        <div className='border-b border-[#2d2a24] grid grid-cols-1 lg:grid-cols-9'>
-          <div className='border-r-0 lg:border-r border-[#2d2a24] col-span-1 lg:col-span-4 order-2 md:order-1'>
-            <div className='p-[20px] md:p-6 lg:p-[40px]'>
-              <img src={company?.presidentPhoto?.url} alt="代表取締役 細川拓" />
-            </div>
+      {/* 代表メッセージ（左に写真、右に文） */}
+      <Section>
+        <div className="grid grid-cols-1 lg:grid-cols-9 gap-[32px] lg:gap-[56px]">
+          <div className="lg:col-span-4 order-2 lg:order-1">
+            <img src={company?.presidentPhoto?.url} alt="代表取締役 細川拓" className="w-full h-auto rounded-lg" />
           </div>
-          <div className="col-span-1 lg:col-span-5 order-1 md:order-2 border-b md:border-b-0 border-[#2d2a24]">
-            <div className='border-b border-[#2d2a24] py-[28px] px-[20px] md:p-6 lg:p-[40px]'>
-              <h2 className="text-[22px] md:text-6xl lg:text-[32px] font-bold text-[#333] font-sans tracking-[-0.04em]" style={{ lineHeight: 2 }}>代表メッセージ</h2>
-            </div>
-            <div className='py-[56px] md:py-12 lg:py-[80px] px-[20px] md:px-6 lg:px-[40px] text-[#2d2a24]'>
+          <div className="lg:col-span-5 order-1 lg:order-2 text-[#2d2a24]">
+            <h2 className="text-[22px] md:text-[28px] lg:text-[32px] font-bold text-[#333] font-sans leading-[2]">代表メッセージ</h2>
+            <div className="mt-5 md:mt-8">
               {company?.presidentMessage ? company.presidentMessage.replace(/初めに物語あり/g, 'はじめに物語あり').replace(/\n\n/g, '\n\u00A0\n').split('\n').map((line, index) => (
-                <p key={index} className="text-[14px] md:text-base lg:text-[16px] font-medium tracking-[0.04em] flex justify-start font-sans" style={{ lineHeight: 2 }}>
-                  {line}
-                </p>
+                <p key={index} className="text-[14px] md:text-[16px] font-medium font-sans leading-[2]">{line}</p>
               )) : null}
-              <p className="mt-8 text-sm md:text-base lg:text-[16px] font-medium tracking-[0.04em] flex justify-end font-sans" style={{ lineHeight: 2 }}>
-              株式会社ストーリーアンドカンパニー</p>
-              <p className="text-sm md:text-base lg:text-[16px] font-medium tracking-[0.04em] flex justify-end font-sans" style={{ lineHeight: 2 }}>
-              代表取締役</p>
-              <p className="text-sm md:text-base lg:text-[16px] font-medium tracking-[0.04em] flex justify-end font-sans" style={{ lineHeight: 2 }}>
-              細川 拓</p>
+              <div className="mt-8 text-right text-[14px] md:text-[16px] font-medium font-sans leading-[2]">
+                <p>株式会社ストーリーアンドカンパニー</p>
+                <p>代表取締役</p>
+                <p>細川 拓</p>
+              </div>
             </div>
           </div>
         </div>
-      </section>
+      </Section>
 
-      {/* Members */}
-      <section className="w-full border-b border-[#2d2a24]">
-        <SectionHeading en="Members" ja="メンバー紹介" />
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
-          {members.map((m, index) => {
-            const totalItems = members.length
-            // 線は、隣・下にメンバーがいるときだけ引く（空いているマスに線が残らないように）
-            const hasBelow = (cols: number) => index + cols < totalItems
-            const hasRight = (cols: number) => index % cols !== cols - 1 && index + 1 < totalItems
-            return (
-            <div key={m.name} className={`flex flex-col items-center text-left p-[20px] sm:p-6 md:p-8 lg:p-[40px] border-[#2d2a24] ${hasBelow(1) ? 'border-b' : ''} ${hasBelow(2) ? 'sm:border-b' : 'sm:border-b-0'} ${hasBelow(4) ? 'lg:border-b' : 'lg:border-b-0'} ${hasRight(2) ? 'sm:border-r' : 'sm:border-r-0'} ${hasRight(4) ? 'lg:border-r' : 'lg:border-r-0'}`}>
-              <div className="w-full">
-                <img src={m.photo?.url} alt={m.name} className="w-full h-auto"/>
-              </div>
-              <div className="mt-6 sm:mt-6 md:mt-[27px]">
-                <p className="font-sans font-bold text-[16px] sm:text-lg md:text-xl lg:text-[20px] tracking-[0.04em] text-[#2d2a24]" style={{ lineHeight: '2' }}>{m.name}</p>
-                <p className="font-sans font-bold text-[12px] sm:text-sm md:text-[14px] tracking-[0.04em] text-[#2d2a24] mt-0" style={{ lineHeight: '2' }}>{m.position}</p>
-                <p className="mt-2 sm:mt-3 md:mt-[25px] font-sans font-medium text-[14px] sm:text-base lg:text-[16px] tracking-[0.04em] text-[#2d2a24]" style={{ lineHeight: '2' }}>{m.profile}</p>
-              </div>
-            </div>
-            )
-          })}
-        </div>
-      </section>
+      {/* メンバー（カード。人数が変わっても崩れない） */}
+      <Section en="Members" ja="メンバー紹介">
+        <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-[12px] md:gap-[16px]">
+          {members.map((m) => (
+            <li key={m.name} className={`${CARD} p-[16px] md:p-[20px]`}>
+              <img src={m.photo?.url} alt={m.name} className="w-full h-auto rounded-md" loading="lazy" />
+              <p className="mt-4 font-sans font-bold text-[16px] md:text-[18px] text-[#2d2a24] leading-[1.8]">{m.name}</p>
+              <p className="font-sans font-bold text-[12px] md:text-[13px] text-[#555] leading-[1.8]">{m.position}</p>
+              <p className="mt-3 font-sans font-medium text-[13px] md:text-[14px] text-[#2d2a24] leading-[1.9]">{m.profile}</p>
+            </li>
+          ))}
+        </ul>
+      </Section>
 
-      {/* Company outline */}
-      <section className="w-full">
-        <SectionHeading en="Outline" ja="会社概要" />
-        <div className='w-full py-[40px] px-[20px] sm:py-12 md:py-16 lg:py-[80px]'>
+      {/* 会社概要（内側の線で区切る表） */}
+      <Section en="Outline" ja="会社概要">
+        <dl className="max-w-[760px]">
           {[
             { label: '企業名', value: '株式会社ストーリーアンドカンパニー' },
             { label: '設立', value: '2016年' },
             { label: '代表取締役', value: '細川 拓' },
             { label: '資本金', value: ['資本金3821万3586円', '資本準備金1515万1518円'] },
             { label: '本社', value: ['〒100-0005', '東京都千代田区丸の内一丁目1番3号', '日本生命丸の内ガーデンタワー3階'] },
-          ].map((row) => (
-            <div  key={row.label} className='grid grid-cols-1 sm:grid-cols-5 sm:px-6 md:px-8 lg:px-[40px] sm:py-6 md:py-8 lg:py-[32px] border-b border-[#2d2a24] md:max-w-[660px] mx-auto sm:gap-0 py-[24px]'>
-              <p className='col-span-1 sm:col-span-2 font-sans font-bold text-sm sm:text-base lg:text-[16px] tracking-[0.08em] text-[#2d2a24]' style={{ lineHeight: '2' }}>{row.label}</p>
-              <p className='col-span-1 sm:col-span-3 font-sans font-medium text-sm sm:text-base lg:text-[16px] tracking-[0.08em] text-[#2d2a24]' style={{ lineHeight: '2' }}>{Array.isArray(row.value) ? row.value.map((v, i) => <span key={i}>{v}<br /></span>) : row.value}</p>
+          ].map((row, i) => (
+            <div key={row.label} className={`grid grid-cols-1 sm:grid-cols-[180px_1fr] gap-1 sm:gap-6 py-[16px] md:py-[20px] ${i > 0 ? `border-t ${ROW_RULE}` : 'pt-0 md:pt-0'}`}>
+              <dt className="font-sans font-bold text-[14px] md:text-[16px] text-[#2d2a24] leading-[2]">{row.label}</dt>
+              <dd className="font-sans font-medium text-[14px] md:text-[16px] text-[#2d2a24] leading-[2]">{Array.isArray(row.value) ? row.value.map((v, j) => <span key={j}>{v}<br /></span>) : row.value}</dd>
             </div>
           ))}
-        </div>
-      </section>
+        </dl>
+      </Section>
       <ContactSection />
-      <RecruitSection />
     </>
   )
 }

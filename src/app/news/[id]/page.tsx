@@ -3,9 +3,11 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import type { Metadata } from 'next'
 import Image from "next/image";
-import SlideCardsSectionClient from '@/components/SlideCardsSectionClient'
+import Section from '@/components/Section'
+import NewsList from '@/components/NewsList'
+import MoreLink from '@/components/MoreLink'
+import { INNER_X, SECTION_RULE } from '@/lib/ui'
 import ContactSection from '@/components/ContactSection'
-import RecruitSection from '@/components/RecruitSection'
 import { processBodyHTML } from '@/lib/html-processor'
 
 
@@ -84,11 +86,11 @@ export default async function NewsDetailPage({ params }: { params: Promise<{ id:
 
   return (
     <>
-      <section className="w-full mt-[96px] sm:mt-[80px] md:mt-[96px]">
-        <div className="w-full">
-          <div className="flex flex-col md:grid md:grid-cols-3 border-b border-[#2d2a24] items-start">
+      <section className={`w-full mt-[63px] md:mt-[95px] ${SECTION_RULE}`}>
+        <div className={INNER_X}>
+          <div className="flex flex-col md:grid md:grid-cols-3 md:gap-[48px] lg:gap-[64px] items-start py-[32px] md:py-[64px]">
             {/* Main content */}
-            <div className="w-full md:col-span-2 md:border-r border-b md:border-b-0 border-[#2d2a24] px-[20px] py-[40px] sm:px-6 md:px-[80px] md:pt-[80px] md:pb-[260px] font-sans text-[#333] text-sm sm:text-base md:text-[16px] leading-[1.4] order-2 md:order-1">
+            <div className="w-full md:col-span-2 pt-[24px] md:pt-0 md:pb-[80px] font-sans text-[#333] text-sm sm:text-base md:text-[16px] leading-[1.4] order-2 md:order-1">
               {/* Hero image */}
               {newsData.thumbnail && (
                 <Image
@@ -115,8 +117,8 @@ export default async function NewsDetailPage({ params }: { params: Promise<{ id:
             </div>
 
             {/* Sidebar */}
-            <div className="w-full md:col-span-1 md:sticky md:top-[96px] self-start order-1 md:order-2">
-              <div className="w-full px-[20px] pt-[20px] sm:p-6 md:p-[80px] border-b border-[#2d2a24] md:border-b-0">
+            <div className="w-full md:col-span-1 md:sticky md:top-[128px] self-start order-1 md:order-2">
+              <div className="w-full">
                 <Link href="/news" className='font-sans text-xs sm:text-sm md:text-[14px] text-[#333] font-bold tracking-[0.08em] leading-[2] hover:text-[#18bed7]'>
                   {Array.isArray(newsData.category) && newsData.category.length > 0
                     ? newsData.category.map((c: string) => c === 'お知らせ' ? 'インフォメーション' : c).join(' | ')
@@ -177,12 +179,11 @@ export default async function NewsDetailPage({ params }: { params: Promise<{ id:
           </div>
         </div>
       </section>
-      <section className="w-full overflow-hidden">
-        <h2 className="border-b border-[#2d2a24] px-[80px] pt-[38px] pb-[42px] font-sans font-bold text-[24px] leading-[2] tracking-[0.04em] text-[#2d2a24] text-center">関連記事</h2>
-      </section>
-      <SlideCardsSectionClient slideCards={news} linkHref="news" linkText="もっと見る" />
+      <Section en="Related" ja="関連記事">
+        <NewsList items={news.filter((n: any) => String(n.id) !== String(id)).slice(0, 3)} />
+        <MoreLink linkText="お知らせをもっとみる" href="/news" />
+      </Section>
       <ContactSection />
-      <RecruitSection />
     </>
   )
 }

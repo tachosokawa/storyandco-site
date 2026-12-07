@@ -1,7 +1,7 @@
 import Link from 'next/link'
 import MoreLink from '@/components/MoreLink'
-import { CARD, SECTION_INNER } from '@/lib/ui'
-import SectionHeading from '@/components/SectionHeading'
+import { CARD, CARD_HOVER } from '@/lib/ui'
+import Section from '@/components/Section'
 import { casesFilterHref, type TopIndustry, type TopIssue } from '@/lib/top-content'
 
 // TOP「C. 課題×代表事例」。課題カード（タイトルだけ）と「業種から探す」。
@@ -9,16 +9,14 @@ import { casesFilterHref, type TopIndustry, type TopIssue } from '@/lib/top-cont
 export default function IssuesSection({ issues, industries }: { issues: TopIssue[]; industries: TopIndustry[] }) {
   const topIndustries = industries.filter((i) => i.showOnTop)
   return (
-    <section className="w-full">
-      <div className={SECTION_INNER}>
-        <SectionHeading variant="plain" en="Cases" ja="事例" />
+    <Section en="Cases" ja="事例">
         {/* 課題ごとに1枚のカード。PCは同じ段のカードの高さをそろえる */}
         <ul className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-[12px]">
           {issues.map((issue, i) => (
             <li key={issue.name}>
               <Link
                 href={issue.link || casesFilterHref('issue', issue.name)}
-                className={`group flex h-full items-end justify-between gap-3 px-[20px] py-[20px] md:px-[24px] md:py-[24px] text-[#2d2a24] ${CARD}`}
+                className={`group flex h-full items-end justify-between gap-3 px-[20px] py-[20px] md:px-[24px] md:py-[24px] text-[#2d2a24] ${CARD} ${CARD_HOVER}`}
               >
                 <div className="self-stretch">
                   {/* 番号は「Pass it on.」と同じ枠付きの文字。中は6枚とも同じ水色 */}
@@ -27,7 +25,7 @@ export default function IssuesSection({ issues, industries }: { issues: TopIssue
                   </p>
                   <h3 className="mt-[12px] font-sans font-bold text-[15px] md:text-[17px] leading-[1.7] tracking-[0.04em] group-hover:text-[#18bed7]">{issue.name}</h3>
                 </div>
-                <img src="/images/clients/arrow-long-right.svg" alt="" aria-hidden="true" className="w-[16px] md:w-[20px] shrink-0 mb-[8px] transition-transform group-hover:translate-x-1" width={20} height={12} />
+                <span aria-hidden="true" className="shrink-0 mb-[4px] text-[18px] text-[#333] transition-transform group-hover:translate-x-1">→</span>
               </Link>
             </li>
           ))}
@@ -52,7 +50,6 @@ export default function IssuesSection({ issues, industries }: { issues: TopIssue
           </div>
         )}
         <MoreLink linkText="事例をもっとみる" href="/cases" />
-      </div>
-    </section>
+    </Section>
   )
 }

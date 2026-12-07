@@ -1,4 +1,6 @@
 import SectionHeading from '@/components/SectionHeading'
+import ClientsMarquees from '@/components/ClientsMarquees'
+import { INNER_X } from '@/lib/ui'
 
 // TOP「A. 最初の画面＋主な実績ロゴ」のロゴ欄
 // ロゴはカラーのファイルのまま置き、表示のときに CSS の grayscale で白黒にする。
@@ -12,7 +14,7 @@ type Logo = {
   scale?: number // 見た目の重さをそろえるための大きさの補正（1＝そのまま）
 }
 
-// 固定表示の8社（2026/10/20決定の並び順）
+// 1段目：これまで固定表示だった8社（2026/10/20決定の並び順）。全社を同じ大きさで流す（2026/12 修正依頼③ TOP20）
 const fixedLogos: Logo[] = [
   { name: '経済産業省', src: '/images/clients/trim/meti.png', ratio: 3.821 },
   { name: '東京都', src: '/images/clients/trim/tokyo.svg', ratio: 3.887, className: 'brightness-[0.55] contrast-[1.4]' },
@@ -24,7 +26,7 @@ const fixedLogos: Logo[] = [
   { name: 'MINI（ビー・エム・ダブリュー）', src: '/images/clients/trim/mini.png', ratio: 2.279, className: 'opacity-75' },
 ]
 
-// 流れる帯（「取引先ロゴ 掲載・許可管理」で継続掲載の会社）
+// 2・3段目：「取引先ロゴ 掲載・許可管理」で継続掲載の残り32社（16社ずつ）
 const flowingLogos: Logo[] = [
   { name: 'ルミネエスト新宿', src: '/images/clients/trim/lumineest.png', ratio: 4.152, className: 'brightness-[0.7] contrast-[1.3]' },
   { name: '調布PARCO', src: '/images/clients/trim/chofuparco.svg', ratio: 3.788 },
@@ -85,30 +87,37 @@ function LogoImg({ logo, area, maxH, maxW, alt }: { logo: Logo; area: number; ma
   )
 }
 
-export default function ClientsSection() {
+// 1段を作る。帯の幅が画面より短いと継ぎ目が見えるので、少ない段は同じ並びを繰り返して長さを足す
+function Row({ logos, repeat, duration, reverse, label }: { logos: Logo[]; repeat: number; duration: number; reverse?: boolean; label: string }) {
+  const half = Array.from({ length: repeat }, () => logos).flat()
   return (
-    <section className="border-t border-b border-[#2d2a24]">
-      <SectionHeading en="Our clients" ja="主な実績" />
-
-      {/* 固定表示：PCは4列×2段、スマホは2列×4段。ロゴの間の区切り線は引かず、余白で区切る */}
-      <ul className="grid grid-cols-2 md:grid-cols-4 px-[20px] md:px-[40px] py-[16px] md:py-[24px]">
-        {fixedLogos.map((logo) => (
-          <li key={logo.name} className="flex items-center justify-center h-[88px] md:h-[136px]">
-            <LogoImg logo={logo} area={9000} maxH={60} maxW={200} />
+    <div className="clients-marquee overflow-hidden" tabIndex={0} aria-label={label}>
+      <ul
+        className={`clients-marquee-track flex w-max items-center h-[72px] md:h-[96px] ${reverse ? 'is-reverse' : ''}`}
+        style={{ ['--marquee-duration' as string]: `${duration}s` }}
+      >
+        {[...half, ...half].map((logo, i) => (
+          <li key={`${logo.name}-${i}`} className="shrink-0 flex items-center px-[20px] md:px-[32px]" aria-hidden={i >= logos.length}>
+            <LogoImg logo={logo} area={5200} maxH={44} maxW={190} alt={i < logos.length ? logo.name : ''} />
           </li>
         ))}
       </ul>
+    </div>
+  )
+}
 
-      {/* 流れる帯：マウスを乗せる・タップすると止まる */}
-      <div className="clients-marquee overflow-hidden border-t border-[#2d2a24]" tabIndex={0} aria-label="そのほかの主な実績">
-        <ul className="clients-marquee-track flex w-max items-center h-[80px] md:h-[112px]">
-          {[...flowingLogos, ...flowingLogos].map((logo, i) => (
-            <li key={`${logo.name}-${i}`} className="shrink-0 flex items-center px-[20px] md:px-[32px]" aria-hidden={i >= flowingLogos.length}>
-              <LogoImg logo={logo} area={5200} maxH={44} maxW={190} alt={i < flowingLogos.length ? logo.name : ''} />
-            </li>
-          ))}
-        </ul>
+// 「最初の画面＋ロゴの帯」で1つの欄。段の間に線は引かない
+export default function ClientsSection() {
+  return (
+    <section className="pb-[40px] md:pb-[56px]">
+      <div className={INNER_X}>
+        <SectionHeading en="Our clients" ja="主な実績" />
       </div>
+      <ClientsMarquees>
+        <Row logos={fixedLogos} repeat={3} duration={70} label="主な実績（1段目）" />
+        <Row logos={flowingLogos.slice(0, 16)} repeat={1} duration={90} reverse label="主な実績（2段目）" />
+        <Row logos={flowingLogos.slice(16)} repeat={1} duration={80} label="主な実績（3段目）" />
+      </ClientsMarquees>
     </section>
   )
 }

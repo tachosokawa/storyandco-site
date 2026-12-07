@@ -49,7 +49,7 @@ export function Header() {
           </Link>
 
         {/* Desktop Nav */}
-        <nav className="hidden h-[63px] ml-[20px] w-full menu:flex items-center gap-14 justify-end border-l border-r border-[#2d2a24] md:ml-[40px] mr-8 pr-10 md:h-[95px]">
+        <nav className="hidden h-[63px] ml-[20px] w-full menu:flex items-center gap-14 justify-end md:ml-[40px] mr-8 pr-10 md:h-[95px]">
           {navItems.map((item) => {
             const isActive = pathname === item.href || pathname.startsWith(item.href + '/')
             const isHovered = hoveredItem === item.href

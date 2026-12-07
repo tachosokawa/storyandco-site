@@ -4,7 +4,6 @@ import type { Metadata } from 'next'
 import Image from 'next/image'
 import SlideCardsSectionClient from '@/components/SlideCardsSectionClient'
 import ContactSection from '@/components/ContactSection'
-import RecruitSection from '@/components/RecruitSection'
 import { processBodyHTML } from '@/lib/html-processor'
 import PatchAndPlayService from '@/components/service/PatchAndPlayService'
 import NewMakeService from '@/components/service/NewMakeService'
@@ -285,7 +284,6 @@ export default async function ServiceDetailPage({ params }: { params: Promise<{ 
           {slug === 'newmake' && <NewMakeService service={serviceData} cases={businessCases} sns={snsBlock} />}
           {slug === 'event' && <EventService service={serviceData} cases={businessCases} />}
           <ContactSection />
-          <RecruitSection />
         </>
       ) : (
       <>
@@ -777,7 +775,6 @@ export default async function ServiceDetailPage({ params }: { params: Promise<{ 
       )}
 
       <ContactSection />
-      <RecruitSection />
       </>
       )}
     </>

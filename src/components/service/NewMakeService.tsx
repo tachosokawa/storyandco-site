@@ -2,12 +2,13 @@
 // 並び：冒頭（一文＋説明） → "参加"は、最強のブランド体験である → 事例 → リカちゃんのアップサイクルアトリエ → 法人・パートナーの方へ
 import Image from 'next/image'
 import Link from 'next/link'
-import SectionHeading from '@/components/SectionHeading'
+import Section from '@/components/Section'
 import { ServiceHero, ServiceCases, bodyText, type ServiceCase } from '@/components/service/ServiceParts'
 
 const CATCH = '企業の余剰と、つくる人の手が出会う場所。'
+// 一番上の説明文（TOPの紹介文とそろえる。2026/12 修正依頼③ 14）
 const DESCRIPTION =
-  'NewMakeは、企業の余剰在庫や廃材、眠っている資産と、クリエイター・生活者のクリエイティビティを掛け合わせ、一点物の作品や体験を生み出すコミュニティです。1,600名以上のコミュニティ会員とともに、ブランドとの共同制作やワークショップを企画・運営しています。'
+  'NewMakeは、企業に眠る資産を、1,600名以上のクリエイターと共に、商品・イベント・PRに変える仕組みです。余剰在庫や廃材、使われなくなった素材を、クリエイターや生活者の手で一点物の作品や体験に生まれ変わらせ、ブランドとの共同制作やワークショップを企画・運営しています。'
 
 const PARTICIPATION =
   'どれだけ美しい広告も、自分ごとにならなければ数日で忘れられます。一方、自分の手で素材に触れ、つくり、誰かと話した体験は、何年たっても記憶に残ります。NewMakeは、企業が伝えたいテーマを"遊び"に翻訳し、参加した人の手の中で完成させます。'
@@ -37,29 +38,24 @@ export default function NewMakeService({ service, cases, sns }: { service: any; 
         sns={sns}
       />
 
-      {/* "参加"は、最強のブランド体験である（考え方を語る文の見出しなので日本語のまま） */}
-      <section className="w-full border-b border-[#2d2a24]">
-        <div className="grid grid-cols-1 md:grid-cols-2">
-          <div className="md:border-r border-b md:border-b-0 border-[#2d2a24] px-[20px] py-[40px] sm:px-6 md:px-[80px] md:py-[64px] flex items-center">
-            <h2 className="font-sans font-bold text-[22px] md:text-[28px] lg:text-[32px] text-[#2d2a24] leading-[1.8] tracking-[0.04em]">
-              "参加"は、
-              <br />
-              最強のブランド体験である
-            </h2>
-          </div>
-          <div className="px-[20px] py-[40px] sm:px-6 md:px-[80px] md:py-[64px] flex items-center">
-            <p className={bodyText}>{PARTICIPATION}</p>
-          </div>
+      {/* "参加"は、最強のブランド体験である（1列：大きな文字の下に本文。線で囲まない文章の欄） */}
+      <Section>
+        <div className="max-w-[880px]">
+          <h2 className="font-sans font-bold text-[22px] md:text-[28px] lg:text-[32px] text-[#2d2a24] leading-[1.7] tracking-[0.04em]">
+            "参加"は、
+            <br />
+            最強のブランド体験である
+          </h2>
+          <p className={`${bodyText} mt-5 md:mt-6`}>{PARTICIPATION}</p>
         </div>
-      </section>
+      </Section>
 
       <ServiceCases business="NewMake" cases={cases} />
 
-      {/* リカちゃんのアップサイクルアトリエ（左に文、右に写真） */}
-      <section className="w-full border-b border-[#2d2a24]">
-        <SectionHeading en="Workshop Kit" ja="リカちゃんのアップサイクルアトリエ" />
-        <div className="grid grid-cols-1 md:grid-cols-2">
-          <div className="md:border-r border-b md:border-b-0 border-[#2d2a24] px-[20px] py-[40px] sm:px-6 md:px-[80px] md:py-[64px] flex flex-col justify-center">
+      {/* リカちゃんのアップサイクルアトリエ（左に文、右に写真。線で囲まない） */}
+      <Section en="Workshop Kit" ja="リカちゃんのアップサイクルアトリエ">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-[32px] md:gap-[56px] items-center">
+          <div>
             <p className="font-sans font-bold text-[16px] md:text-[20px] text-[#2d2a24] leading-[1.8] tracking-[0.04em]">
               ゼロから企画を立ち上げなくても、すぐに導入できるワークショップキットもご用意しています。
             </p>
@@ -72,23 +68,20 @@ export default function NewMakeService({ service, cases, sns }: { service: any; 
               <Link href="/cases/jdatk0z505" className="underline underline-offset-4 hover:text-[#18bed7]">中山学童保育なかよしの家</Link>／東京都環境局主催イベント）
             </p>
           </div>
-          <div className="px-[20px] py-[40px] sm:px-6 md:px-[80px] md:py-[64px] flex items-center justify-center">
+          <div className="flex items-center justify-center">
             {/* タカラトミー様に確認済みの写真（リリースで使用）だけを使う。文字と © TOMY が入っているので切り抜かない */}
-            <Image src="/images/service/licca-atelier.webp" alt="リカちゃんのアップサイクルアトリエ" width={1080} height={1350} className="w-full max-w-[360px] h-auto" />
+            <Image src="/images/service/licca-atelier.webp" alt="リカちゃんのアップサイクルアトリエ" width={1080} height={1350} className="w-full max-w-[360px] h-auto rounded-lg" />
           </div>
         </div>
-      </section>
+      </Section>
 
       {/* 法人・パートナーの方へ（左に写真、右に文。ボタンは置かず、下の共通のContactへつなげる） */}
-      <section className="w-full border-b border-[#2d2a24]">
-        <SectionHeading en="For Business" ja="法人・パートナーの方へ" />
-        <div className="flex flex-col-reverse md:grid md:grid-cols-2 items-stretch">
-          <div className="py-8 md:py-12 px-[20px] sm:px-6 md:px-[40px] md:border-r border-[#2d2a24]">
-            <div className="relative aspect-[16/9] md:aspect-auto md:h-full min-h-[240px] overflow-hidden rounded-lg">
-              <Image src="/newmake-collab.webp" alt="コラボレーション企業を募集中" fill sizes="(max-width: 768px) 100vw, 50vw" className="object-cover" />
-            </div>
+      <Section en="For Business" ja="法人・パートナーの方へ">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-[32px] md:gap-[56px] items-center">
+          <div className="relative aspect-[16/10] overflow-hidden rounded-lg">
+            <Image src="/newmake-collab.webp" alt="コラボレーション企業を募集中" fill sizes="(max-width: 768px) 100vw, 50vw" className="object-cover" />
           </div>
-          <div className="px-[20px] py-[40px] sm:px-6 md:px-[80px] md:py-[64px] flex flex-col justify-center border-b md:border-b-0 border-[#2d2a24]">
+          <div>
             <p className="font-sans font-bold text-[18px] md:text-[22px] text-[#2d2a24] leading-[1.8] tracking-[0.04em]">コラボレーション企業を募集中！</p>
             <p className={`${bodyText} mt-4`}>以下のような課題をお持ちの担当者様は、ぜひ一度ご相談ください。</p>
             <ul className="mt-3 list-disc pl-5 space-y-1">
@@ -99,7 +92,7 @@ export default function NewMakeService({ service, cases, sns }: { service: any; 
             <p className={`${bodyText} mt-5`}>{RECRUIT_TEXT}</p>
           </div>
         </div>
-      </section>
+      </Section>
     </>
   )
 }

@@ -2,8 +2,8 @@ import Link from 'next/link'
 import { client } from '@/lib/microcms'
 import type { Metadata } from 'next'
 import ContactSection from '@/components/ContactSection'
-import RecruitSection from '@/components/RecruitSection'
-import TabsSection from '@/components/TabsSection'
+import Section from '@/components/Section'
+import NewsIndexClient from '@/components/NewsIndexClient'
 
 
 export const metadata: Metadata = {
@@ -14,11 +14,11 @@ export const metadata: Metadata = {
 }
 
 const tabs = [
-  { id: 'all', label: 'すべて', category: null, minWidth: '86.6px' },
-  { id: 'informations', label: 'インフォメーション', category: 'お知らせ', minWidth: '166px' },
-  { id: 'reports', label: 'プレスリリース', category: 'プレスリリース', minWidth: '140px' },
-  { id: 'medias', label: 'メディア掲載', category: 'メディア掲載', minWidth: '126px' },
-  { id: 'events', label: 'イベント', category: 'イベント', minWidth: '100px' },
+  { id: 'all', label: 'すべて', category: null },
+  { id: 'informations', label: 'インフォメーション', category: 'お知らせ' },
+  { id: 'reports', label: 'プレスリリース', category: 'プレスリリース' },
+  { id: 'medias', label: 'メディア掲載', category: 'メディア掲載' },
+  { id: 'events', label: 'イベント', category: 'イベント' },
 ]
 
 async function getNews() {
@@ -42,7 +42,7 @@ export default async function NewsPage() {
 
   return (
     <>
-      <div className="pt-[180px] pb-[120px] sm:pt-24 md:pt-32 lg:pt-[200px] xl:pt-[296px] sm:pb-16 md:pb-24 lg:pb-[150px] xl:pb-[200px] text-center border-b border-[#2d2a24] px-[20px] sm:px-6 md:px-8 lg:px-[40px]">
+      <div className="pt-[180px] pb-[120px] sm:pt-24 md:pt-32 lg:pt-[200px] xl:pt-[296px] sm:pb-16 md:pb-24 lg:pb-[150px] xl:pb-[200px] text-center border-b-2 border-[#2d2a24] px-[20px] sm:px-6 md:px-8 lg:px-[40px]">
         <h1 className="font-poppins text-[72px] sm:text-[80px] md:text-8xl lg:text-[120px] xl:text-[160px] [-webkit-text-stroke:1px_#2d2a24] md:[-webkit-text-stroke:2px_#2d2a24] font-semibold leading-[100%] text-center">
           <span id="mv-colorful1" className="tracking-[-0.04em]">N</span>
           <span id="mv-colorful3" className="tracking-[-0.03em]">e</span>
@@ -51,9 +51,10 @@ export default async function NewsPage() {
         </h1>
         <p className="mt-5 text-[18px] sm:text-lg md:text-xl lg:text-[20px] font-sans font-bold text-[#2d2a24] leading-[2] tracking-[0.04em]">インフォメーション</p>
       </div>
-      <TabsSection items={news} tabs={tabs} itemLink="/news" loadMoreText="もっと見る"/>
+      <Section>
+        <NewsIndexClient tabs={tabs} items={news} />
+      </Section>
       <ContactSection />
-      <RecruitSection />
 
     </>
   )

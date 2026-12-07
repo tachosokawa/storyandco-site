@@ -59,7 +59,7 @@ export default function ContactPage() {
 
   return (
     <>
-      <div className="pt-[160px] pb-[96px] sm:pt-24 md:pt-32 lg:pt-[200px] xl:pt-[256px] sm:pb-16 md:pb-24 lg:pb-[150px] xl:pb-[200px] text-center border-b border-[#2d2a24] px-[20px] sm:px-6 md:px-8 lg:px-[40px]">
+      <div className="pt-[160px] pb-[96px] sm:pt-24 md:pt-32 lg:pt-[200px] xl:pt-[256px] sm:pb-16 md:pb-24 lg:pb-[150px] xl:pb-[200px] text-center border-b-2 border-[#2d2a24] px-[20px] sm:px-6 md:px-8 lg:px-[40px]">
         <h1 className="font-poppins text-[48px] sm:text-6xl md:text-8xl lg:text-[50px] xl:text-[96px] [-webkit-text-stroke:1px_#2d2a24] md:[-webkit-text-stroke:2px_#2d2a24] font-semibold leading-[100%] text-center">
           <span id="mv-colorful1" className="tracking-[-0.04em]">C</span>
           <span id="mv-colorful2" className="tracking-[-0.03em]">o</span>
@@ -180,7 +180,7 @@ export default function ContactPage() {
             <CommonButton
               buttonText={sending ? '送信中...' : '送信する'}
               type="submit"
-              className='px-[20px] pt-[26px] pb-[28px] md:px-[40px] md:pt-[28px] md:pb-[30px] border-y border-[#2d2a24] hover:bg-[#18bed7] text-[#333] hover:text-[#FFF] hover:cursor-pointer text-[14px] md:text-[16px]'
+              className='px-[20px] pt-[26px] pb-[28px] md:px-[40px] md:pt-[28px] md:pb-[30px] border border-[#2d2a24] rounded-lg hover:bg-[#18bed7] text-[#333] hover:text-[#FFF] hover:cursor-pointer text-[14px] md:text-[16px]'
             />
             <p className="font-sans font-medium text-[12px] md:text-base lg:text-[16px] leading-[2] tracking-[0.04em] text-[#2d2a24] md:mt-5 text-left md:px-0">確認画面は表示されません。上記内容にて送信されますのでご注意ください。</p>
           </form>

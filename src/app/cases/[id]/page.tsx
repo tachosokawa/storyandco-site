@@ -2,9 +2,11 @@ import { client } from '@/lib/microcms'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import type { Metadata } from 'next'
-import SlideCardsSectionClient from '@/components/SlideCardsSectionClient'
+import Section from '@/components/Section'
+import CaseCards from '@/components/CaseCards'
+import MoreLink from '@/components/MoreLink'
+import { INNER_X, ROW_RULE, SECTION_RULE } from '@/lib/ui'
 import ContactSection from '@/components/ContactSection'
-import RecruitSection from '@/components/RecruitSection'
 import { processBodyHTML } from '@/lib/html-processor'
 import Image from "next/image";
 import { ArticleJsonLd } from '@/components/JsonLd'
@@ -99,11 +101,11 @@ export default async function CaseDetailPage({ params }: { params: Promise<{ id:
         datePublished={caseData.publishDate || caseData.publishedAt || caseData.createdAt}
         imageUrl={caseData.thumbnail?.url}
       />
-      <section className="w-full mt-[96px] sm:mt-[80px] md:mt-[96px]">
-        <div className="w-full">
-          <div className="flex flex-col md:grid md:grid-cols-3 border-b border-[#2d2a24] items-start">
+      <section className={`w-full mt-[63px] md:mt-[95px] ${SECTION_RULE}`}>
+        <div className={INNER_X}>
+          <div className="flex flex-col md:grid md:grid-cols-3 md:gap-[48px] lg:gap-[64px] items-start py-[32px] md:py-[64px]">
             {/* Main content */}
-            <div className="w-full md:col-span-2 md:border-r border-b-0 border-[#2d2a24] px-[20px] py-[40px] sm:px-6 md:px-[80px] sm:pt-12 md:pt-[80px] md:pb-[260px] font-sans text-[#333] text-sm sm:text-base md:text-[16px] leading-[1.4] order-2 md:order-1">
+            <div className="w-full md:col-span-2 pt-[24px] md:pt-0 md:pb-[80px] font-sans text-[#333] text-sm sm:text-base md:text-[16px] leading-[1.4] order-2 md:order-1">
               {/* Hero image */}
               {caseData.thumbnail && (
                 <Image
@@ -128,8 +130,8 @@ export default async function CaseDetailPage({ params }: { params: Promise<{ id:
             </div>
 
             {/* Sidebar */}
-            <div className="w-full md:col-span-1 md:sticky md:top-[96px] self-start order-1 md:order-2">
-              <div className="w-full px-[20px] pt-[20px] pb-[56px] sm:p-6 md:p-[80px] border-b border-[#2d2a24]">
+            <div className="w-full md:col-span-1 md:sticky md:top-[128px] self-start order-1 md:order-2">
+              <div className="w-full">
                 <Link href="/cases" className='font-sans text-xs sm:text-sm md:text-[14px] text-[#333] font-bold tracking-[0.08em] leading-[2] hover:text-[#18bed7]'>
                   {Array.isArray(caseData.businesses) && caseData.businesses.length > 0
                     ? caseData.businesses.join(' | ')
@@ -156,7 +158,7 @@ export default async function CaseDetailPage({ params }: { params: Promise<{ id:
               </div>
               {/* 空の項目は表示しない（2026/12 修正依頼 4） */}
               {(caseData.clientName || caseData.slug) && (
-                <div className="w-full py-[40px] md:py-[40px] px-[20px] md:px-[80px] border-b border-[#2d2a24] md:border-b-0">
+                <div className={`w-full mt-6 pt-6 border-t ${ROW_RULE}`}>
                   {caseData.clientName && <p className="font-sans text-xs sm:text-sm md:text-[12px] text-[#333] font-bold leading-[2] tracking-[0.08em]">{caseData.clientName}</p>}
                   {caseData.slug && <p className="font-sans text-xs sm:text-sm md:text-[12px] text-[#2d2a24] font-medium leading-[2] tracking-[0.08em]">{caseData.slug}</p>}
                 </div>
@@ -165,12 +167,11 @@ export default async function CaseDetailPage({ params }: { params: Promise<{ id:
           </div>
         </div>
       </section>
-      <section className="w-full overflow-hidden">
-        <h2 className="border-b border-[#2d2a24] px-[80px] pt-[38px] pb-[42px] font-sans font-bold text-[24px] leading-[2] tracking-[0.04em] text-[#2d2a24] text-center">関連記事</h2>
-      </section>
-      <SlideCardsSectionClient slideCards={cases} linkHref="cases" linkText="すべての事例を見る" />
+      <Section en="Related" ja="関連する事例">
+        <CaseCards items={cases.filter((c) => String(c.id) !== String(id)).slice(0, 3)} />
+        <MoreLink linkText="すべての事例を見る" href="/cases" />
+      </Section>
       <ContactSection />
-      <RecruitSection />
     </>
   )
 }

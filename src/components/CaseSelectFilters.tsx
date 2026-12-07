@@ -51,7 +51,7 @@ export default function CaseSelectFilters({ current, issues, industries }: Props
   const go = (patch: Partial<Props['current']>) => router.push(buildHref({ ...current, ...patch }), { scroll: false })
   const hasCondition = Boolean(current.issue || current.industry || current.business)
   return (
-    <div className="border-b border-[#2d2a24] px-[20px] md:px-[40px] py-[20px] md:py-[24px] flex flex-col md:flex-row md:items-center gap-3 md:gap-8">
+    <div className="pt-[16px] pb-[28px] md:pt-[20px] md:pb-[32px] flex flex-col md:flex-row md:items-center gap-3 md:gap-8">
       <Select id="case-issue" label="課題" value={current.issue} options={issues} onChange={(v) => go({ issue: v })} />
       <Select id="case-industry" label="業種" value={current.industry} options={industries} onChange={(v) => go({ industry: v })} />
       {hasCondition && (

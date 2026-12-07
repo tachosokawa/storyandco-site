@@ -2,8 +2,9 @@
 // 並び：冒頭 → 法人・パートナーの方へ → 店舗 → お直しメニュー・料金 → よくあるご質問 → 写真2枚
 // お直しメニュー・よくあるご質問の中身は microCMS の本文から、その見出しの部分だけを取り出して使う。
 import Image from 'next/image'
-import SectionHeading from '@/components/SectionHeading'
-import CommonLink from '@/components/CommonLink'
+import Section from '@/components/Section'
+import MoreLink from '@/components/MoreLink'
+import { ROW_RULE } from '@/lib/ui'
 import { processBodyHTML } from '@/lib/html-processor'
 import { ServiceHero, splitBodySections, CardGrid, bodyText, cardTitle } from '@/components/service/ServiceParts'
 
@@ -21,25 +22,83 @@ const SERVICES = [
   { title: 'PATCH&PLAY for Work', text: '社員・家族向けのイベントや研修に、刺繍・ものづくりの体験を。', image: '/images/service/pp-for-work.webp' },
 ]
 
-// 店舗（営業時間は書かない。営業時間・臨時休業はGoogleマップだけで管理する）
+// 店舗（営業時間は書かない。営業時間・臨時休業はGoogleマップだけで管理する）。説明文は置かず、店名・住所とアクセス・地図の導線だけ（2026/12 修正依頼③ 13）
 const STORES = [
   {
     name: 'PATCH&PLAY 原宿',
-    text: 'ワッペンや刺繍アイテムが並ぶ旗艦店。お直しとカスタムのご相談を店頭で承ります。',
     address: '〒150-0001 東京都渋谷区神宮前6丁目6-2 原宿ベルピア 1F',
     access: '原宿駅 徒歩5分',
     map: 'https://share.google/Xc1W2xQNhRepS6TIV',
-    image: '/images/service/pp-harajuku.webp',
+    image: '/images/service/pp-harajuku-sign.webp',
   },
   {
     name: 'PATCH&PLAY 新宿',
-    text: '東急ステイ新宿の1階にある店舗。お直しと刺繍のご相談を承ります。',
     address: '〒160-0022 東京都新宿区新宿3丁目7-1 東急ステイ新宿 1F',
     access: '新宿三丁目駅 C3出口 徒歩1分・JR新宿駅 徒歩8分',
     map: 'https://share.google/d1U2yjHM9XiClMEJK',
     image: '/images/service/pp-shinjuku.webp',
   },
 ]
+
+// microCMSの本文（段落の並び）から、段落の中の文字だけを取り出す
+function paragraphs(html: string): string[] {
+  return [...html.matchAll(/<p[^>]*>([\s\S]*?)<\/p>/gi)].map((m) => m[1].replace(/<br\s*\/?>/gi, '\n').replace(/<[^>]+>/g, '').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').trim()).filter(Boolean)
+}
+
+// お直しメニュー：料金の行（「〜：¥〜」）は内側の細い線で区切った表にする
+function MenuBody({ html }: { html: string }) {
+  const ps = paragraphs(html)
+  const rows = ps.map((t) => t.match(/^(.+?)[：:]\s*(¥[\d,]+.*)$/)).filter(Boolean) as RegExpMatchArray[]
+  const firstRow = ps.findIndex((t) => /^(.+?)[：:]\s*¥[\d,]+/.test(t))
+  const intro = ps.slice(0, Math.max(0, firstRow)).filter((t) => !/^お直し料金/.test(t))
+  const label = ps.find((t) => /^お直し料金/.test(t))
+  const notes = ps.filter((t) => /^※/.test(t))
+  return (
+    <div className="max-w-[880px]">
+      {intro.map((t, i) => (
+        <p key={i} className={`${bodyText} ${i > 0 ? 'mt-4' : ''}`}>{t}</p>
+      ))}
+      {label && <p className="mt-8 md:mt-10 font-sans font-bold text-[15px] md:text-[17px] text-[#2d2a24] tracking-[0.04em]">{label}</p>}
+      <dl className="mt-3">
+        {rows.map((m, i) => (
+          <div key={i} className={`flex items-baseline justify-between gap-6 py-[14px] md:py-[16px] ${i > 0 ? `border-t ${ROW_RULE}` : ''}`}>
+            <dt className={bodyText}>{m[1]}</dt>
+            <dd className="font-sans font-bold text-[14px] md:text-[16px] text-[#2d2a24] shrink-0">{m[2]}</dd>
+          </div>
+        ))}
+      </dl>
+      {notes.map((t, i) => (
+        <p key={i} className="mt-4 font-sans text-[12px] md:text-[13px] text-[#555] leading-[1.9]">{t}</p>
+      ))}
+    </div>
+  )
+}
+
+// よくあるご質問：Q.とA.を1組にして、内側の細い線で区切る
+function FaqBody({ html }: { html: string }) {
+  const ps = paragraphs(html)
+  const pairs: { q: string; a: string[] }[] = []
+  for (const t of ps) {
+    if (/^Q[.．]/.test(t)) pairs.push({ q: t.replace(/^Q[.．]\s*/, ''), a: [] })
+    else if (pairs.length) pairs[pairs.length - 1].a.push(t.replace(/^A[.．]\s*/, ''))
+  }
+  return (
+    <dl className="max-w-[880px]">
+      {pairs.map((p, i) => (
+        <div key={i} className={`py-[20px] md:py-[24px] ${i > 0 ? `border-t ${ROW_RULE}` : 'pt-0 md:pt-0'}`}>
+          <dt className="flex gap-3 font-sans font-bold text-[15px] md:text-[17px] text-[#2d2a24] leading-[1.8]">
+            <span className="font-poppins text-[#18bed7] shrink-0">Q.</span>
+            <span>{p.q}</span>
+          </dt>
+          <dd className={`flex gap-3 mt-2 ${bodyText}`}>
+            <span className="font-poppins font-bold text-[#2d2a24] shrink-0">A.</span>
+            <span>{p.a.join(' ')}</span>
+          </dd>
+        </div>
+      ))}
+    </dl>
+  )
+}
 
 function CardImage({ src, alt }: { src: string; alt: string }) {
   return (
@@ -75,35 +134,32 @@ export default function PatchAndPlayService({ service, sns }: { service: any; sn
         sns={sns}
       />
 
-      {/* 法人・パートナーの方へ */}
-      <section className="w-full border-b border-[#2d2a24]">
-        <SectionHeading en="For Business" ja="法人・パートナーの方へ" />
-        <p className={`${bodyText} px-[20px] md:px-[40px] lg:px-[80px] py-[32px] md:py-[48px] max-w-[1040px]`}>{BUSINESS_TEXT}</p>
-        <div className="border-t border-[#2d2a24]">
-          <CardGrid cols={4}>
-            {SERVICES.map((s) => (
-              <div key={s.title}>
-                <CardImage src={s.image} alt={s.title} />
-                <h3 className={`${cardTitle} mt-5 md:mt-6`}>{s.title}</h3>
-                <p className={`${bodyText} mt-2`}>{s.text}</p>
-              </div>
-            ))}
-          </CardGrid>
+      {/* 法人・パートナーの方へ（4枚のカード） */}
+      <Section en="For Business" ja="法人・パートナーの方へ">
+        <p className={`${bodyText} max-w-[880px] mb-[28px] md:mb-[36px]`}>{BUSINESS_TEXT}</p>
+        <CardGrid cols={4}>
+          {SERVICES.map((s) => (
+            <div key={s.title}>
+              <CardImage src={s.image} alt={s.title} />
+              <h3 className={`${cardTitle} mt-4`}>{s.title}</h3>
+              <p className={`${bodyText} mt-2`}>{s.text}</p>
+            </div>
+          ))}
+        </CardGrid>
+        <div className="flex flex-wrap justify-end gap-x-8">
+          <MoreLink linkText="PATCH&PLAYの事例を見る" href={`/cases?business=${encodeURIComponent('PATCH&PLAY')}`} />
+          <MoreLink linkText="お問い合わせ" href="/contact" />
         </div>
-        <CommonLink linkText="PATCH&PLAYの事例を見る" href={`/cases?business=${encodeURIComponent('PATCH&PLAY')}`} className="border-t border-[#2d2a24] text-[14px] md:text-[16px]" />
-        <CommonLink linkText="お問い合わせ" href="/contact" className="border-t border-[#2d2a24] text-[14px] md:text-[16px]" />
-      </section>
+      </Section>
 
-      {/* 店舗 */}
-      <section className="w-full border-b border-[#2d2a24]">
-        <SectionHeading en="Stores" ja="店舗" />
+      {/* 店舗（2枚のカード） */}
+      <Section en="Stores" ja="店舗">
         <CardGrid cols={2}>
           {STORES.map((s) => (
             <div key={s.name}>
               <CardImage src={s.image} alt={s.name} />
-              <h3 className={`${cardTitle} mt-5 md:mt-6`}>{s.name}</h3>
-              <p className={`${bodyText} mt-2`}>{s.text}</p>
-              <p className={`${bodyText} mt-4`}>
+              <h3 className={`${cardTitle} mt-4`}>{s.name}</h3>
+              <p className={`${bodyText} mt-2`}>
                 {s.address}
                 <br />
                 {s.access}
@@ -112,47 +168,40 @@ export default function PatchAndPlayService({ service, sns }: { service: any; sn
                 href={s.map}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-block mt-4 font-sans font-bold text-[13px] md:text-[15px] leading-[2] tracking-[0.04em] text-[#2d2a24] underline underline-offset-4 hover:text-[#18bed7]"
+                className="group inline-flex items-center gap-2 mt-3 min-h-[44px] font-sans font-semibold text-[14px] tracking-[0.04em] text-[#2d2a24] hover:text-[#18bed7] transition-colors"
               >
-                営業時間・地図はGoogleマップで →
+                営業時間・地図はGoogleマップで <span aria-hidden="true" className="transition-transform group-hover:translate-x-1">→</span>
               </a>
             </div>
           ))}
         </CardGrid>
-      </section>
+      </Section>
 
-      {/* お直しメニュー・料金 */}
+      {/* お直しメニュー・料金（料金は内側の線で区切る） */}
       {menu && (
-        <section className="w-full border-b border-[#2d2a24]">
-          <SectionHeading en="Menu" ja="お直しメニュー・料金" />
-          <div className="px-[20px] py-[40px] sm:px-6 md:px-[80px] md:py-[64px] font-sans text-[#333] text-sm sm:text-base md:text-[16px] leading-[1.4]">
-            <div id="detail_body" className="font-sans max-w-none" dangerouslySetInnerHTML={{ __html: processBodyHTML(menu + lineButton) }} />
-          </div>
-        </section>
+        <Section en="Menu" ja="お直しメニュー・料金">
+          <MenuBody html={menu} />
+          {lineButton && <div id="detail_body" className="mt-6 font-sans" dangerouslySetInnerHTML={{ __html: processBodyHTML(lineButton) }} />}
+        </Section>
       )}
 
-      {/* よくあるご質問 */}
+      {/* よくあるご質問（内側の線） */}
       {faq && (
-        <section className="w-full border-b border-[#2d2a24]">
-          <SectionHeading en="FAQ" ja="よくあるご質問" />
-          <div className="px-[20px] py-[40px] sm:px-6 md:px-[80px] md:py-[64px] font-sans text-[#333] text-sm sm:text-base md:text-[16px] leading-[1.4]">
-            <div className="font-sans max-w-none detail-body" dangerouslySetInnerHTML={{ __html: processBodyHTML(faq) }} />
-          </div>
-        </section>
+        <Section en="FAQ" ja="よくあるご質問">
+          <FaqBody html={faq} />
+        </Section>
       )}
 
-      {/* 写真2枚（NewMakeのページ末尾と同じ流れ） */}
+      {/* 写真2枚（線で囲まず、余白で並べる） */}
       {(service.image1 || service.image2) && (
-        <section className="w-full border-b border-[#2d2a24]">
-          <div className="grid grid-cols-1 md:grid-cols-2">
+        <Section>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-[16px] md:gap-[24px]">
             {[service.image1, service.image2].filter(Boolean).map((img: any, i: number) => (
-              <div key={i} className={`p-6 md:p-12 bg-[#FAF9F5] border-[#2d2a24] ${i === 0 ? 'border-b md:border-b-0 md:border-r' : ''}`}>
-                {/* 画像の中の文字が切れないよう、元の比率のまま表示する */}
-                <img src={`${img.url}?w=1200&q=85`} alt={img.alt || service.title} className="w-full h-auto" loading="lazy" />
-              </div>
+              // 画像の中の文字が切れないよう、元の比率のまま表示する
+              <img key={i} src={`${img.url}?w=1200&q=85`} alt={img.alt || service.title} className="w-full h-auto rounded-lg" loading="lazy" />
             ))}
           </div>
-        </section>
+        </Section>
       )}
     </>
   )

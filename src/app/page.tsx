@@ -5,8 +5,8 @@ import ServicesSection from '@/components/ServicesSection'
 import IssuesSection from '@/components/IssuesSection'
 import NewsSection from '@/components/NewsSection'
 import ContactSection from '@/components/ContactSection'
-import RecruitSection from '@/components/RecruitSection'
 import { getTopContent } from '@/lib/top-content'
+import { SECTION_RULE } from '@/lib/ui'
 
 export const metadata: Metadata = {
   alternates: { canonical: '/' },
@@ -18,13 +18,15 @@ export default async function HomePage() {
   const { issues, industries } = await getTopContent()
   return (
     <>
-      <HeroSection />
-      <ClientsSection />
+      {/* 最初の画面＋ロゴの帯で1つの欄。その下の Our Services との切れ目にだけ線を引く */}
+      <div className={SECTION_RULE}>
+        <HeroSection />
+        <ClientsSection />
+      </div>
       <ServicesSection />
       <IssuesSection issues={issues} industries={industries} />
       <NewsSection />
       <ContactSection />
-      <RecruitSection />
     </>
   )
 }
