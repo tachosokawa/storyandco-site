@@ -30,7 +30,8 @@ async function getNews() {
         next: { revalidate: 86400 }
       }
     })
-    return data.contents
+    // 英語版のお知らせ（タイトルに日本語がない記事）は一覧に出さない。記事のページは残す（TOPのNewsと同じ扱い）
+    return data.contents.filter((n: { title: string }) => /[぀-ヿ一-鿿]/.test(n.title))
   } catch (error) {
     console.error('Failed to fetch news from microCMS:', error)
     return []
