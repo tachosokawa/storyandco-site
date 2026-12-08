@@ -82,6 +82,14 @@ function BusinessTabs({ current }: { current: Record<FilterKey, string> }) {
   )
 }
 
+// 何で絞ったかの一行（例：『廃材・在庫を活かしたい』の事例 3件。2026/12 修正依頼④ 2）
+function conditionLabel(current: Record<FilterKey, string>) {
+  return (['business', 'issue', 'industry'] as FilterKey[])
+    .filter((k) => current[k])
+    .map((k) => `『${current[k]}』`)
+    .join('×')
+}
+
 type SearchParams = Promise<{ [key: string]: string | string[] | undefined }>
 
 function firstParam(v: string | string[] | undefined): string {
@@ -120,8 +128,16 @@ export default async function CasesPage({ searchParams }: { searchParams: Search
         <p className="mt-5 text-[18px] sm:text-lg md:text-xl lg:text-[20px] font-sans font-bold text-[#2d2a24] leading-[2] tracking-[0.04em]">事例のご紹介</p>
       </div>
       <Section>
-        <BusinessTabs current={current} />
-        <CaseSelectFilters current={current} issues={issueOptions} industries={industryOptions} />
+        {/* 絞り込んだ一覧へ外から飛んできたときは、ここから表示する（ヘッダーの高さ分を空ける） */}
+        <div id="filters" className="scroll-mt-[80px] md:scroll-mt-[112px]">
+          {hasCondition && (
+            <p className="mb-[16px] md:mb-[20px] font-sans font-bold text-[15px] md:text-[18px] leading-[1.8] tracking-[0.04em] text-[#2d2a24]" aria-live="polite">
+              {conditionLabel(current)}の事例<span className="ml-[1em] font-poppins font-medium">{cases.length}</span>件
+            </p>
+          )}
+          <BusinessTabs current={current} />
+          <CaseSelectFilters current={current} issues={issueOptions} industries={industryOptions} />
+        </div>
         {hasCondition && cases.length === 0 ? (
           <p className="py-[24px] font-sans font-medium text-[14px] md:text-[16px] leading-[2] tracking-[0.04em] text-[#333]">
             条件に合う事例はまだありません。

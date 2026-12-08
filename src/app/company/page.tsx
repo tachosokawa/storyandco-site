@@ -154,7 +154,8 @@ export default async function CompanyPage() {
             { label: 'Value', sub: 'バリュー', text: ['その一歩を、より良いものにするためにわたしたちは挑戦しつづける。'] },
           ].map((item) => (
             <div key={item.label}>
-              <p className="font-poppins font-semibold text-[#2d2a24] leading-[1] text-[34px] md:text-[40px]">{item.label}</p>
+              {/* 英語の見出しはTOPの課題カードの番号と同じ水色＋縁取り。本文は濃い色のまま（2026/12 修正依頼④ 11） */}
+              <p className="issue-number font-poppins font-semibold leading-[1] text-[34px] md:text-[40px]">{item.label}</p>
               <p className="mt-2 font-sans font-medium text-[#2d2a24] text-[12px] md:text-[14px] leading-[2] tracking-[0.04em]">{item.sub}</p>
               <div className="mt-5 md:mt-6 space-y-3">
                 {item.text.map((t) => (
@@ -213,7 +214,7 @@ export default async function CompanyPage() {
         <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-[12px] md:gap-[16px]">
           {members.map((m) => (
             <li key={m.name} className={`${CARD} p-[16px] md:p-[20px]`}>
-              <img src={m.photo?.url} alt={m.name} className="w-full h-auto rounded-md" loading="lazy" />
+              <img src={m.photo?.url} alt={m.name} className="w-full h-auto rounded-[4px]" loading="lazy" />
               <p className="mt-4 font-sans font-bold text-[16px] md:text-[18px] text-[#2d2a24] leading-[1.8]">{m.name}</p>
               <p className="font-sans font-bold text-[12px] md:text-[13px] text-[#555] leading-[1.8]">{m.position}</p>
               <p className="mt-3 font-sans font-medium text-[13px] md:text-[14px] text-[#2d2a24] leading-[1.9]">{m.profile}</p>

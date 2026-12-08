@@ -23,8 +23,8 @@ export default function ClientsMarquees({ children }: { children: React.ReactNod
             aria-pressed={paused}
             className="inline-flex items-center gap-2 min-h-[44px] font-sans font-medium text-[12px] md:text-[13px] tracking-[0.04em] text-[#555] hover:text-[#18bed7] transition-colors"
           >
-            <span aria-hidden="true" className="inline-block w-[10px] text-center">{paused ? '▶' : 'II'}</span>
-            {paused ? 'ロゴの帯を動かす' : 'ロゴの帯を止める'}
+            {/* 2026/12 修正依頼④ 6 */}
+            {paused ? '▶ 再生' : '⏸ 一時停止'}
           </button>
         </div>
       )}

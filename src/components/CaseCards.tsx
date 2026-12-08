@@ -2,10 +2,12 @@
 
 import { useState } from 'react'
 import Link from 'next/link'
-import { CARD, CARD_HOVER } from '@/lib/ui'
+import { CARD, CARD_PHOTO } from '@/lib/ui'
+import { casesBusinessHref } from '@/lib/top-content'
 
 // 事例のカード（事例一覧・各事業ページで共通。2026/12 修正依頼③）
-// 横に隙間を空けたカード。カード全体を押せ、右下に→。一番下に事業の目印
+// 横に隙間を空けたカード。カード全体を押せる。一番下に事業の目印
+// 写真とタイトルで押せると伝わるので→は付けない。マウスを重ねると写真が少し大きくなり、タイトルに下線（2026/12 修正依頼④ 8）
 export type CaseCardItem = {
   id: string | number
   title: string
@@ -27,26 +29,27 @@ export default function CaseCards({ items, perPage = 9, loadMoreText = 'もっ�
     <>
       <ul className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-[12px] md:gap-[16px]">
         {items.slice(0, count).map((item) => (
-          <li key={item.id} className={`relative flex flex-col ${CARD} ${CARD_HOVER} overflow-hidden`}>
+          <li key={item.id} className={`relative flex flex-col ${CARD} overflow-hidden`}>
             <Link href={`/cases/${item.id}`} target="_blank" rel="noopener noreferrer" className="group flex flex-col flex-1 p-[16px] md:p-[20px] text-[#2d2a24]">
               {item.thumbnail && (
-                <img src={`${item.thumbnail.url}?w=800&q=80`} alt="" loading="lazy" className="w-full aspect-[16/10] object-cover rounded-md" />
+                <div className={`w-full aspect-[16/10] overflow-hidden ${CARD_PHOTO}`}>
+                  <img src={`${item.thumbnail.url}?w=800&q=80`} alt="" loading="lazy" className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.04]" />
+                </div>
               )}
               {item.publishDate && (
                 <p className="mt-4 font-poppins font-normal text-[12px] md:text-[13px] tracking-[0.04em] text-[#777]">{formatDate(item.publishDate)}</p>
               )}
-              <h3 className="mt-2 font-sans font-bold text-[15px] md:text-[17px] leading-[1.8] tracking-[0.02em] line-clamp-2 group-hover:text-[#18bed7] transition-colors">{item.title}</h3>
+              <h3 className="mt-2 font-sans font-bold text-[15px] md:text-[17px] leading-[1.8] tracking-[0.02em] line-clamp-2 underline-offset-4 decoration-1 group-hover:underline">{item.title}</h3>
               {(item.excerpt || item.summary) && (
                 <p className="mt-2 font-sans font-medium text-[13px] md:text-[14px] leading-[1.9] text-[#555] line-clamp-3">{item.excerpt || item.summary}</p>
               )}
-              <span aria-hidden="true" className="mt-auto pt-4 self-end text-[18px] transition-transform group-hover:translate-x-1">→</span>
             </Link>
             {Array.isArray(item.businesses) && item.businesses.length > 0 && (
               <div className="flex flex-wrap gap-2 px-[16px] md:px-[20px] pb-[16px] md:pb-[20px] -mt-[8px]">
                 {item.businesses.map((b) => (
                   <Link
                     key={b}
-                    href={`/cases?business=${encodeURIComponent(b)}`}
+                    href={casesBusinessHref(b)}
                     className="relative z-10 border border-[#2d2a24] rounded-md px-[8px] py-[4px] font-sans font-medium text-[11px] md:text-[12px] leading-[100%] tracking-[0.06em] hover:bg-[#18bed7] hover:border-[#18bed7] hover:text-white transition-colors"
                   >
                     {b}

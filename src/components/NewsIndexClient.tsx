@@ -1,12 +1,12 @@
 'use client'
 
 import { useMemo, useState } from 'react'
-import NewsList, { type NewsListItem } from '@/components/NewsList'
+import NewsCards, { type NewsCardItem } from '@/components/NewsCards'
 
-// インフォメーション一覧（/news）。種類のタブは左右に余白をとった幅に収め、一覧はTOPと同じ形（2026/12 修正依頼③）
+// インフォメーション一覧（/news）。種類のタブは左右に余白をとった幅に収め、一覧は横長の行のカード（2026/12 修正依頼④ 9）
 type Tab = { id: string; label: string; category: string | null }
 
-export default function NewsIndexClient({ tabs, items, perPage = 12 }: { tabs: Tab[]; items: (NewsListItem & { category?: string[] | string })[]; perPage?: number }) {
+export default function NewsIndexClient({ tabs, items, perPage = 12 }: { tabs: Tab[]; items: NewsCardItem[]; perPage?: number }) {
   const [active, setActive] = useState(tabs[0]?.id || '')
   const [count, setCount] = useState(perPage)
   const cat = tabs.find((t) => t.id === active)?.category
@@ -36,7 +36,7 @@ export default function NewsIndexClient({ tabs, items, perPage = 12 }: { tabs: T
           )
         })}
       </div>
-      <NewsList items={filtered.slice(0, count)} />
+      <NewsCards items={filtered.slice(0, count)} />
       {filtered.length > count && (
         <div className="flex justify-end mt-[24px]">
           <button

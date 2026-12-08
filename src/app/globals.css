@@ -61,6 +61,17 @@ body {
 .clients-marquee-track {
   animation: marquee var(--marquee-duration, 80s) linear infinite;
 }
+/* 帯の左右の端をぼかして消す */
+.clients-marquee-fade {
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 64px, #000 calc(100% - 64px), transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0, #000 64px, #000 calc(100% - 64px), transparent 100%);
+}
+@media (max-width: 767px) {
+  .clients-marquee-fade {
+    -webkit-mask-image: linear-gradient(to right, transparent 0, #000 32px, #000 calc(100% - 32px), transparent 100%);
+    mask-image: linear-gradient(to right, transparent 0, #000 32px, #000 calc(100% - 32px), transparent 100%);
+  }
+}
 .clients-marquee-track.is-reverse {
   animation-direction: reverse;
 }

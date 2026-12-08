@@ -91,7 +91,8 @@ function LogoImg({ logo, area, maxH, maxW, alt }: { logo: Logo; area: number; ma
 function Row({ logos, repeat, duration, reverse, label }: { logos: Logo[]; repeat: number; duration: number; reverse?: boolean; label: string }) {
   const half = Array.from({ length: repeat }, () => logos).flat()
   return (
-    <div className="clients-marquee overflow-hidden" tabIndex={0} aria-label={label}>
+    <div className={`${INNER_X} w-full`}>
+      <div className="clients-marquee clients-marquee-fade overflow-hidden" tabIndex={0} aria-label={label}>
       <ul
         className={`clients-marquee-track flex w-max items-center h-[72px] md:h-[96px] ${reverse ? 'is-reverse' : ''}`}
         style={{ ['--marquee-duration' as string]: `${duration}s` }}
@@ -102,6 +103,7 @@ function Row({ logos, repeat, duration, reverse, label }: { logos: Logo[]; repea
           </li>
         ))}
       </ul>
+      </div>
     </div>
   )
 }
@@ -113,6 +115,7 @@ export default function ClientsSection() {
       <div className={INNER_X}>
         <SectionHeading en="Our clients" ja="主な実績" />
       </div>
+      {/* 帯も見出しと同じ左右の余白の内側に収め、左右の端はふわっと消す（2026/12 修正依頼④ 5） */}
       <ClientsMarquees>
         <Row logos={fixedLogos} repeat={3} duration={70} label="主な実績（1段目）" />
         <Row logos={flowingLogos.slice(0, 16)} repeat={1} duration={90} reverse label="主な実績（2段目）" />

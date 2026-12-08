@@ -6,6 +6,7 @@ import Section from '@/components/Section'
 import MoreLink from '@/components/MoreLink'
 import { ROW_RULE } from '@/lib/ui'
 import { processBodyHTML } from '@/lib/html-processor'
+import { casesBusinessHref } from '@/lib/top-content'
 import { ServiceHero, splitBodySections, CardGrid, bodyText, cardTitle } from '@/components/service/ServiceParts'
 
 const DESCRIPTION =
@@ -20,6 +21,12 @@ const SERVICES = [
   { title: '常設・拠点出店', text: '施設やホテルの中に、お直しと刺繍の店を常設で出店。', image: '/images/service/pp-shinjuku.webp' },
   { title: '公式リペア・カスタム', text: 'ブランドの公式リペア・カスタムの受付・加工・発信を一式で。', image: '/images/service/pp-repair.webp' },
   { title: 'PATCH&PLAY for Work', text: '社員・家族向けのイベントや研修に、刺繍・ものづくりの体験を。', image: '/images/service/pp-for-work.webp' },
+]
+
+// ページ下の写真2枚（Drive「PATCH&PLAYページ_画像」のページ下_写真1・2）
+const BOTTOM_PHOTOS = [
+  { src: '/images/service/pp-bottom-tshirt.webp', alt: 'PATCH&PLAYで刺繍のカスタムをしたTシャツ' },
+  { src: '/images/service/pp-bottom-fullbody.webp', alt: 'PATCH&PLAYで刺繍のカスタムをした服の着こなし' },
 ]
 
 // 店舗（営業時間は書かない。営業時間・臨時休業はGoogleマップだけで管理する）。説明文は置かず、店名・住所とアクセス・地図の導線だけ（2026/12 修正依頼③ 13）
@@ -102,7 +109,7 @@ function FaqBody({ html }: { html: string }) {
 
 function CardImage({ src, alt }: { src: string; alt: string }) {
   return (
-    <div className="relative w-full aspect-[3/2] overflow-hidden rounded-lg">
+    <div className="relative w-full aspect-[3/2] overflow-hidden rounded-[4px]">
       <Image src={src} alt={alt} fill sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 25vw" className="object-cover" />
     </div>
   )
@@ -147,7 +154,7 @@ export default function PatchAndPlayService({ service, sns }: { service: any; sn
           ))}
         </CardGrid>
         <div className="flex flex-wrap justify-end gap-x-8">
-          <MoreLink linkText="PATCH&PLAYの事例を見る" href={`/cases?business=${encodeURIComponent('PATCH&PLAY')}`} />
+          <MoreLink linkText="PATCH&PLAYの事例を見る" href={casesBusinessHref('PATCH&PLAY')} />
           <MoreLink linkText="お問い合わせ" href="/contact" />
         </div>
       </Section>
@@ -192,17 +199,16 @@ export default function PatchAndPlayService({ service, sns }: { service: any; sn
         </Section>
       )}
 
-      {/* 写真2枚（線で囲まず、余白で並べる） */}
-      {(service.image1 || service.image2) && (
-        <Section>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-[16px] md:gap-[24px]">
-            {[service.image1, service.image2].filter(Boolean).map((img: any, i: number) => (
-              // 画像の中の文字が切れないよう、元の比率のまま表示する
-              <img key={i} src={`${img.url}?w=1200&q=85`} alt={img.alt || service.title} className="w-full h-auto rounded-lg" loading="lazy" />
-            ))}
-          </div>
-        </Section>
-      )}
+      {/* 写真2枚（刺繍のカスタムの仕上がりが分かる縦長のフィルム写真。同じ比率の枠で高さをそろえる。2026/12 修正依頼④ 12） */}
+      <Section>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-[16px] md:gap-[24px] max-w-[880px] mx-auto">
+          {BOTTOM_PHOTOS.map((img) => (
+            <div key={img.src} className="relative w-full aspect-[2/3] overflow-hidden rounded-md">
+              <Image src={img.src} alt={img.alt} fill sizes="(max-width: 768px) 100vw, 440px" className="object-cover" />
+            </div>
+          ))}
+        </div>
+      </Section>
     </>
   )
 }

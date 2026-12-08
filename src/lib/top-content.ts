@@ -61,6 +61,13 @@ export async function getTopContent(): Promise<{ issues: TopIssue[]; industries:
   }
 }
 
+// 絞り込んだ事例一覧へ飛ぶときは、ページの一番上ではなく絞り込みの位置から表示する（2026/12 修正依頼④ 2）
+export const CASES_FILTER_HASH = '#filters'
+
+export function casesBusinessHref(business: string): string {
+  return `/cases?business=${encodeURIComponent(business)}${CASES_FILTER_HASH}`
+}
+
 export function casesFilterHref(kind: 'issue' | 'industry', name: string): string {
-  return `/cases?${kind}=${encodeURIComponent(name)}`
+  return `/cases?${kind}=${encodeURIComponent(name)}${CASES_FILTER_HASH}`
 }

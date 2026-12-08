@@ -5,6 +5,7 @@ import CaseCards from '@/components/CaseCards'
 import MoreLink from '@/components/MoreLink'
 import { CARD, INNER_X, SECTION_RULE } from '@/lib/ui'
 import { client } from '@/lib/microcms'
+import { casesBusinessHref } from '@/lib/top-content'
 
 export type ServiceCase = {
   id: string
@@ -41,7 +42,7 @@ export function ServiceCases({ business, cases }: { business: string; cases: Ser
   return (
     <Section en="Cases" ja="事例">
       <CaseCards items={cases.slice(0, 3)} />
-      {cases.length > 3 && <MoreLink linkText={`${business}の事例をもっと見る`} href={`/cases?business=${encodeURIComponent(business)}`} />}
+      {cases.length > 3 && <MoreLink linkText={`${business}の事例をもっと見る`} href={casesBusinessHref(business)} />}
     </Section>
   )
 }
