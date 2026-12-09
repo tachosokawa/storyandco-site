@@ -177,7 +177,8 @@ export default function PatchAndPlayService({ service, sns }: { service: any; sn
                 rel="noopener noreferrer"
                 className="group inline-flex items-center gap-2 mt-3 min-h-[44px] font-sans font-semibold text-[14px] tracking-[0.04em] text-[#2d2a24] hover:text-[#18bed7] transition-colors"
               >
-                営業時間・地図はGoogleマップで <span aria-hidden="true" className="transition-transform group-hover:translate-x-1">→</span>
+                {/* 住所と最寄り駅はカードにあるので、リンクは行き先だけ（2026/12 修正依頼④ 14） */}
+                Googleマップで見る <span aria-hidden="true" className="transition-transform group-hover:translate-x-1">→</span>
               </a>
             </div>
           ))}
