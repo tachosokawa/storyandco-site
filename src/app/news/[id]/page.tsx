@@ -110,7 +110,7 @@ export default async function NewsDetailPage({ params }: { params: Promise<{ id:
                 <div
                   id="detail_body"
                   className="font-sans text-sm sm:text-base md:text-[16px] text-[#333]"
-                  dangerouslySetInnerHTML={{ __html: processBodyHTML(newsData.body) }}
+                  dangerouslySetInnerHTML={{ __html: processBodyHTML(newsData.body, newsData.title) }}
                 />
               )}
 

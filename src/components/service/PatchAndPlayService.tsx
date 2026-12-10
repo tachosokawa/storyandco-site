@@ -6,7 +6,7 @@ import Section from '@/components/Section'
 import MoreLink from '@/components/MoreLink'
 import { ROW_RULE } from '@/lib/ui'
 import { processBodyHTML } from '@/lib/html-processor'
-import { casesBusinessHref } from '@/lib/top-content'
+import { casesBusinessHref, CONTACT_PP_HREF } from '@/lib/top-content'
 import { ServiceHero, splitBodySections, CardGrid, bodyText, cardTitle } from '@/components/service/ServiceParts'
 
 const DESCRIPTION =
@@ -155,7 +155,7 @@ export default function PatchAndPlayService({ service, sns }: { service: any; sn
         </CardGrid>
         <div className="flex flex-wrap justify-end gap-x-8">
           <MoreLink linkText="PATCH&PLAYの事例を見る" href={casesBusinessHref('PATCH&PLAY')} />
-          <MoreLink linkText="お問い合わせ" href="/contact" />
+          <MoreLink linkText="お問い合わせ" href={CONTACT_PP_HREF} />
         </div>
       </Section>
 

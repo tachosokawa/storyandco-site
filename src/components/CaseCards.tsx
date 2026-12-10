@@ -33,7 +33,7 @@ export default function CaseCards({ items, perPage = 9, loadMoreText = 'もっ�
             <Link href={`/cases/${item.id}`} target="_blank" rel="noopener noreferrer" className="group flex flex-col flex-1 p-[16px] md:p-[20px] text-[#2d2a24]">
               {item.thumbnail && (
                 <div className={`w-full aspect-[16/10] overflow-hidden ${CARD_PHOTO}`}>
-                  <img src={`${item.thumbnail.url}?w=800&q=80`} alt="" loading="lazy" className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.04]" />
+                  <img src={`${item.thumbnail.url}?w=800&q=80`} alt={item.title} loading="lazy" className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.04]" />
                 </div>
               )}
               {item.publishDate && (

@@ -3,7 +3,7 @@
  * Adds layout/typography classes while preserving microCMS's
  * inline styles (font-size, color, etc.) and existing classes.
  */
-export function processBodyHTML(html: string): string {
+export function processBodyHTML(html: string, imgAlt?: string): string {
   if (!html) return html
 
   let processed = html
@@ -67,6 +67,16 @@ export function processBodyHTML(html: string): string {
     'h3',
     'font-bold leading-[2] tracking-[0.04em] mt-8 sm:mt-12 md:mt-[80px]'
   )
+
+  // 説明（alt）が空の画像に、記事のタイトルを入れる（2026/12 修正依頼⑤ 6）
+  if (imgAlt) {
+    const safe = imgAlt.replace(/"/g, '&quot;')
+    processed = processed.replace(/<img(\s[^>]*)?>/gi, (match, attrs = '') => {
+      if (/\balt=["'][^"']+["']/i.test(attrs)) return match
+      const rest = attrs.replace(/\salt=["']["']/i, '')
+      return `<img${rest} alt="${safe}">`.replace(/\s*\/>$/, '>')
+    })
+  }
 
   // Keep <strong> tags — microCMS bold formatting should be preserved
 

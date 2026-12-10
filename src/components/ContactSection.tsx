@@ -3,11 +3,12 @@ import { INNER_X } from '@/lib/ui'
 
 // ページ下のお問い合わせ（全ページ共通）。行ごとの全幅の線はやめ、欄の中に
 // お問い合わせの枠付きボタンと、採用情報（Wantedly）の文字リンクを置く（2026/12 修正依頼③）。上下の線は前後の欄・フッターの線が兼ねる
-export default function ContactSection() {
+// href：PATCH&PLAYのページや事例から開くときは、種別を選んだ状態のお問い合わせへ（2026/12 修正依頼⑤ 4）
+export default function ContactSection({ href = '/contact' }: { href?: string }) {
   return (
     <section className="w-full text-center">
       <div className={`${INNER_X} pt-[96px] pb-[80px] md:pt-[120px] md:pb-[96px] lg:pt-[144px] lg:pb-[112px]`}>
-        <Link href="/contact" className="block">
+        <Link href={href} className="block">
           <h2 className="font-poppins text-[56px] sm:text-6xl md:text-8xl lg:text-[100px] xl:text-[160px] [-webkit-text-stroke:1px_#2d2a24] md:[-webkit-text-stroke:2px_#2d2a24] font-semibold leading-[100%] tracking-[-4%] text-center">
             <span id="contact-colorful1">C</span>
             <span id="contact-colorful2">o</span>
@@ -24,7 +25,7 @@ export default function ContactSection() {
         </Link>
         <div className="mt-10 md:mt-12 flex flex-col items-center gap-6">
           <Link
-            href="/contact"
+            href={href}
             className="inline-flex items-center justify-center gap-3 min-w-[260px] h-[56px] px-8 border border-[#2d2a24] rounded-lg font-sans font-bold text-[15px] tracking-[0.04em] text-[#2d2a24] hover:bg-[#18bed7] hover:border-[#18bed7] hover:text-white transition-colors"
           >
             お問い合わせ <span aria-hidden="true">→</span>

@@ -9,6 +9,7 @@ import PatchAndPlayService from '@/components/service/PatchAndPlayService'
 import NewMakeService from '@/components/service/NewMakeService'
 import EventService from '@/components/service/EventService'
 import { getCasesByBusiness } from '@/components/service/ServiceParts'
+import { CONTACT_PP_HREF } from '@/lib/top-content'
 
 type CaseItem = {
   id: string | number
@@ -283,7 +284,7 @@ export default async function ServiceDetailPage({ params }: { params: Promise<{ 
           {slug === 'patchandplay' && <PatchAndPlayService service={serviceData} sns={snsBlock} />}
           {slug === 'newmake' && <NewMakeService service={serviceData} cases={businessCases} sns={snsBlock} />}
           {slug === 'event' && <EventService service={serviceData} cases={businessCases} />}
-          <ContactSection />
+          <ContactSection href={slug === 'patchandplay' ? CONTACT_PP_HREF : '/contact'} />
         </>
       ) : (
       <>
@@ -351,7 +352,7 @@ export default async function ServiceDetailPage({ params }: { params: Promise<{ 
               <div
                 id="detail_body"
                 className="font-sans max-w-none"
-                dangerouslySetInnerHTML={{ __html: processBodyHTML(serviceData.body) }}
+                dangerouslySetInnerHTML={{ __html: processBodyHTML(serviceData.body, serviceData.title) }}
               />
             </div>
           </div>
@@ -774,7 +775,7 @@ export default async function ServiceDetailPage({ params }: { params: Promise<{ 
         </>
       )}
 
-      <ContactSection />
+      <ContactSection href={slug === 'patchandplay' ? CONTACT_PP_HREF : '/contact'} />
       </>
       )}
     </>

@@ -62,6 +62,9 @@ export async function getTopContent(): Promise<{ issues: TopIssue[]; industries:
 }
 
 // 絞り込んだ事例一覧へ飛ぶときは、ページの一番上ではなく絞り込みの位置から表示する（2026/12 修正依頼④ 2）
+// PATCH&PLAYの企業向けの相談：種別「PATCH&PLAYについて」を選んだ状態でお問い合わせを開く（2026/12 修正依頼⑤ 4）
+export const CONTACT_PP_HREF = '/contact?type=patchandplay'
+
 export const CASES_FILTER_HASH = '#filters'
 
 export function casesBusinessHref(business: string): string {

@@ -1,12 +1,32 @@
 'use client'
 
-import { useState } from 'react'
-import type { Metadata } from 'next'
+import { useEffect, useState } from 'react'
 import CommonButton from '@/components/CommonButton'
+
+// お問い合わせ種別。value はメール・GA4にそのまま送る
+const CATEGORIES = [
+  'お仕事のご相談・ご依頼',
+  'PATCH&PLAYについて',
+  'NewMakeについて',
+  '取材・メディアについて',
+  '採用について',
+  '一緒に何かやりたい',
+  'その他',
+]
+const CATEGORY_BY_TYPE: Record<string, string> = { patchandplay: 'PATCH&PLAYについて', newmake: 'NewMakeについて' }
+
+// 当社を何で知ったか（2026/12 修正依頼⑤ 3）
+const SOURCES = ['検索', 'Instagram', 'PATCH&PLAYの店舗', '知人・取引先の紹介', '記事・プレスリリース', 'イベント', 'その他']
 
 export default function ContactPage() {
   const [sending, setSending] = useState(false)
   const [sent, setSent] = useState(false)
+  // PATCH&PLAYのページや事例から来たとき（/contact?type=patchandplay）は、種別を「PATCH&PLAYについて」で選んだ状態で開く（2026/12 修正依頼⑤ 4）
+  const [category, setCategory] = useState('')
+  useEffect(() => {
+    const type = new URLSearchParams(window.location.search).get('type')
+    if (type && CATEGORY_BY_TYPE[type]) setCategory(CATEGORY_BY_TYPE[type])
+  }, [])
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
@@ -35,7 +55,8 @@ export default function ContactPage() {
         throw new Error(`送信エラー: ${res.status}`)
       }
       setSent(true)
-      // GA4：送信完了を計測（リニューアル前後の比較用）。generate_lead は GA4 の推奨イベント
+      // GA4：送信が完了したときだけ計測（リニューアル前後の比較用）。generate_lead は GA4 の推奨イベント
+      // inquiry_category（種別）はGA4のカスタムディメンションに登録して、種別ごとに見られるようにする（2026/12 修正依頼⑤ 5）
       if (typeof window !== 'undefined' && (window as any).gtag) {
         (window as any).gtag('event', 'contact_form_submit', {
           event_category: 'engagement',
@@ -118,16 +139,14 @@ export default function ContactPage() {
               <select
                 id="category"
                 required
+                value={category}
+                onChange={(e) => setCategory(e.target.value)}
                 className="w-full border-b border-[#D0C8B8] bg-transparent pb-[32px] text-[16px] font-sana text-medium focus:outline-none focus:border-[#1A1A1A] transition-colors"
               >
                 <option value="">選択してください</option>
-              　<option>お仕事のご相談・ご依頼</option>
-              　<option>PATCH&PLAYについて</option>
-              　<option>NewMakeについて</option>
-              　<option>取材・メディアについて</option>
-              　<option>採用について</option>
-              　<option>一緒に何かやりたい</option>
-              　<option>その他</option>
+                {CATEGORIES.map((c) => (
+                  <option key={c} value={c}>{c}</option>
+                ))}
               </select>
             </div>
 
@@ -140,15 +159,9 @@ export default function ContactPage() {
                 className="w-full border-b border-[#D0C8B8] bg-transparent pb-[32px] text-[16px] font-sana text-medium focus:outline-none focus:border-[#1A1A1A] transition-colors"
               >
                 <option value="">選択してください</option>
-                <option>検索（Google・Yahoo!など）</option>
-                <option>Instagram・SNS</option>
-                <option>PATCH&amp;PLAYの店舗</option>
-                <option>NewMake</option>
-                <option>ご紹介</option>
-                <option>ニュース・メディアの記事</option>
-                <option>イベント・展示会</option>
-                <option>以前にお取引がある</option>
-                <option>その他</option>
+                {SOURCES.map((c) => (
+                  <option key={c} value={c}>{c}</option>
+                ))}
               </select>
             </div>
 

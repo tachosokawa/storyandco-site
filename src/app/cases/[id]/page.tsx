@@ -7,6 +7,7 @@ import CaseCards from '@/components/CaseCards'
 import MoreLink from '@/components/MoreLink'
 import { INNER_X, ROW_RULE, SECTION_RULE } from '@/lib/ui'
 import ContactSection from '@/components/ContactSection'
+import { CONTACT_PP_HREF } from '@/lib/top-content'
 import { processBodyHTML } from '@/lib/html-processor'
 import Image from "next/image";
 import { ArticleJsonLd } from '@/components/JsonLd'
@@ -125,7 +126,7 @@ export default async function CaseDetailPage({ params }: { params: Promise<{ id:
                 <div
                   id="detail_body"
                   className="font-sans mt-10 md:mt-[80px]"
-                  dangerouslySetInnerHTML={{ __html: processBodyHTML(caseData.body) }}
+                  dangerouslySetInnerHTML={{ __html: processBodyHTML(caseData.body, caseData.title) }}
                 />
               )}
 
@@ -173,7 +174,7 @@ export default async function CaseDetailPage({ params }: { params: Promise<{ id:
         <CaseCards items={cases.filter((c) => String(c.id) !== String(id)).slice(0, 3)} />
         <MoreLink linkText="すべての事例を見る" href="/cases" />
       </Section>
-      <ContactSection />
+      <ContactSection href={Array.isArray(caseData.businesses) && caseData.businesses.includes('PATCH&PLAY') ? CONTACT_PP_HREF : '/contact'} />
     </>
   )
 }

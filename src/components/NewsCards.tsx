@@ -29,7 +29,7 @@ export default function NewsCards({ items }: { items: NewsCardItem[] }) {
         >
           <div className={`w-full aspect-[4/3] overflow-hidden bg-[#f2f0ea] ${CARD_PHOTO}`}>
             {n.thumbnail?.url && (
-              <img src={`${n.thumbnail.url}?w=480&q=80`} alt="" loading="lazy" className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.04]" />
+              <img src={`${n.thumbnail.url}?w=480&q=80`} alt={n.title} loading="lazy" className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.04]" />
             )}
           </div>
           <div className="min-w-0">
