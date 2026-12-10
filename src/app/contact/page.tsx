@@ -94,9 +94,12 @@ export default function ContactPage() {
       </div>
 
       <div className="max-w-[760px] mx-auto py-16">
-        <p className="font-sans font-medium text-[16px] md:text-base lg:text-[16px] leading-[2] tracking-[0.04em] text-[#2d2a24] mt-4 md:mt-5 text-left mx-auto px-4 md:px-0 mb-12">
-          少しでもご興味持っていただけましたら、まずはお問い合わせください。
-        </p>
+        {/* 送信完了の画面では出さない（2026/12 修正依頼⑤ 9） */}
+        {!sent && (
+          <p className="font-sans font-medium text-[16px] md:text-base lg:text-[16px] leading-[2] tracking-[0.04em] text-[#2d2a24] mt-4 md:mt-5 text-left mx-auto px-4 md:px-0 mb-12">
+            少しでもご興味持っていただけましたら、まずはお問い合わせください。
+          </p>
+        )}
 
         {sent ? (
           <div className="text-center py-16 px-[20px]">
