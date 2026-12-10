@@ -21,18 +21,18 @@ const fixedLogos: Logo[] = [
   { name: '東急不動産', src: '/images/clients/trim/tokyu.svg', h: 60, ratio: 1.362, className: 'brightness-[0.6] contrast-[1.3]' },
   { name: 'ブラザー販売', src: '/images/clients/trim/brother.svg', h: 43, ratio: 2.636 },
   { name: 'タカラトミー', src: '/images/clients/trim/takaratomy.png', h: 44, ratio: 1.825 },
-  { name: 'メルカリ', src: '/images/clients/trim/mercari.svg', h: 31, ratio: 4.964, className: 'opacity-75' },
+  { name: 'メルカリ', src: '/images/clients/trim/mercari.svg', h: 27, ratio: 4.964, className: 'opacity-75' },
   { name: '東急ステイ（東急リゾーツ＆ステイ）', src: '/images/clients/trim/tokyustay.svg', h: 36, ratio: 5.338, className: 'brightness-[0.55] contrast-[1.4]' },
   { name: 'MINI（ビー・エム・ダブリュー）', src: '/images/clients/trim/mini.png', h: 50, ratio: 2.279, className: 'opacity-75' },
 ]
 
 // 2・3段目：「取引先ロゴ 掲載・許可管理」で継続掲載の残り32社（16社ずつ）
 const flowingLogos: Logo[] = [
-  { name: 'ルミネエスト新宿', src: '/images/clients/trim/lumineest.png', h: 46, ratio: 4.152, className: 'brightness-[0.7] contrast-[1.3]' },
-  { name: '調布PARCO', src: '/images/clients/trim/chofuparco.svg', h: 38, ratio: 3.788 },
+  { name: 'ルミネエスト新宿', src: '/images/clients/trim/lumineest.png', h: 40, ratio: 4.152, className: 'brightness-[0.7] contrast-[1.3]' },
+  { name: '調布PARCO', src: '/images/clients/trim/chofuparco.svg', h: 33, ratio: 3.788 },
   { name: "ARC'TERYX", src: '/images/clients/trim/arcteryx.svg', h: 52, ratio: 1.525 },
   { name: "BAYCREW'S", src: '/images/clients/trim/baycrews.png', h: 52, ratio: 1.661 },
-  { name: 'URBAN RESEARCH', src: '/images/clients/trim/urbanresearch.png', h: 50, ratio: 2.733 },
+  { name: 'URBAN RESEARCH', src: '/images/clients/trim/urbanresearch.png', h: 44, ratio: 2.733 },
   { name: 'Coachtopia', src: '/images/clients/trim/coachtopia.png', h: 29, ratio: 5.48 },
   { name: 'MISSONI', src: '/images/clients/trim/missoni.png', h: 24, ratio: 5.269 },
   { name: 'WHILL', src: '/images/clients/trim/whill.png', h: 51, ratio: 1.692 },
@@ -66,7 +66,8 @@ const flowingLogos: Logo[] = [
 // 枠の大きさではなく見た目の大きさがそろうよう、ロゴごとに高さ（h）を決めている。
 // 決め方：余白を切り落とした画像の縦横比と、白黒にしたときの濃さ（黒い部分の割合）から、
 // 「面積 × 濃さ」がほぼ同じになる大きさを出し、横は190pxまでに抑えた。そのうえで、
-// マークに対して文字が小さいロゴ（Osaka Metro・東京メトロ・東急不動産）は少し大きくしている。
+// マークに対して文字が小さいロゴ（Osaka Metro・東京メトロ・東急不動産）は少し大きく、
+// 太い字で大きく見えるロゴ（mercari・調布PARCO・URBAN RESEARCH・ルミネエスト）は少し小さくしている。
 // スマホは同じ比率のまま0.62倍
 function LogoImg({ logo, alt }: { logo: Logo; alt?: string }) {
   const height = logo.h
