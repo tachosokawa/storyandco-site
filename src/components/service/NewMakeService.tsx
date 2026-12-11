@@ -65,7 +65,7 @@ export default function NewMakeService({ service, cases, sns }: { service: any; 
             <p className="mt-5 font-sans text-[12px] md:text-[14px] font-medium text-[#555] leading-[2] tracking-[0.04em]">
               おもちゃ店・手芸店・学童保育・住宅会社・商業施設・行政イベントなどで開催されています。（例：
               <Link href="/cases/ximopdwqz7z" className="underline underline-offset-4 hover:text-[#18bed7]">遊びの創造ランド おもちゃ王国</Link>／
-              <Link href="/cases/jdatk0z505" className="underline underline-offset-4 hover:text-[#18bed7]">中山学童保育なかよしの家</Link>／東京都環境局主催イベント）
+              <Link href="/cases/jdatk0z505" className="underline underline-offset-4 hover:text-[#18bed7]">中山学童保育なかよしの家</Link>／<Link href="/cases/uwswmmrh0e" className="underline underline-offset-4 hover:text-[#18bed7]">東京都環境局主催イベント</Link>）
             </p>
           </div>
           <div className="flex items-center justify-center">

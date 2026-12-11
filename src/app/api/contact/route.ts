@@ -67,12 +67,13 @@ export async function POST(req: Request) {
         <div style="font-family:sans-serif;max-width:600px;margin:0 auto;padding:40px 20px;color:#333;">
           <h2 style="font-size:18px;font-weight:bold;margin-bottom:32px;">新しいお問い合わせが届きました</h2>
           ${[
-            ['Name', name],
-            ['KanaName', kana],
-            ['Email', email],
-            ['tel', tel || 'なし'],
-            ['companyName', company || 'なし'],
-            ['Options 1', category],
+            // 項目名は日本語にそろえる（2026/12 修正依頼⑤ 12）
+            ['お名前', name],
+            ['フリガナ', kana],
+            ['メールアドレス', email],
+            ['電話番号', tel || 'なし'],
+            ['会社・組織名', company || 'なし'],
+            ['お問い合わせ種別', category],
             ['当社を何で知ったか', source || '未回答'],
           ].map(([label, value]) => `
             <div style="border-bottom:1px solid #eee;padding:16px 0;">
@@ -81,7 +82,7 @@ export async function POST(req: Request) {
             </div>
           `).join('')}
           <div style="border-bottom:1px solid #eee;padding:16px 0;">
-            <p style="font-size:12px;color:#999;margin:0 0 8px;">Message</p>
+            <p style="font-size:12px;color:#999;margin:0 0 8px;">お問い合わせ内容</p>
             <p style="font-size:16px;margin:0;white-space:pre-wrap;">${message}</p>
           </div>
         </div>
