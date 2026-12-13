@@ -136,16 +136,17 @@ export function Header() {
         </button>
       </div>
 
-      {/* Mobile menu */}
+      {/* Mobile menu：どの項目を押してもメニューを閉じる。お問い合わせもほかと同じ太さ（2026/12 修正依頼⑤ 25・26） */}
       {menuOpen && (
         <div className="menu:hidden bg-[#2d2a24] text-white">
-          {navItems.map((item) => 
+          {navItems.map((item) =>
             item.external ? (
               <a
                 key={item.href}
                 href={item.href}
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={() => setMenuOpen(false)}
                 className="block px-6 py-4 text-sm border-b border-white/10 hover:bg-white/5 transition-colors"
               >
                 {item.label}
@@ -154,6 +155,7 @@ export function Header() {
               <Link
                 key={item.href}
                 href={item.href}
+                onClick={() => setMenuOpen(false)}
                 className="block px-6 py-4 text-sm border-b border-white/10 hover:bg-white/5 transition-colors"
               >
                 {item.label}
@@ -162,9 +164,10 @@ export function Header() {
           )}
           <Link
             href="/contact"
+            onClick={() => setMenuOpen(false)}
             className="block px-6 py-4 text-sm border-b border-white/10 hover:bg-white/5 transition-colors"
           >
-            <span className="text-[15px] font-bold">お問い合わせ</span>
+            お問い合わせ
           </Link>
         </div>
       )}

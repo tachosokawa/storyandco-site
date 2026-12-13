@@ -159,11 +159,10 @@ export default async function CaseDetailPage({ params }: { params: Promise<{ id:
                   )))}
                 </div>
               </div>
-              {/* 空の項目は表示しない（2026/12 修正依頼 4） */}
-              {(caseData.clientName || caseData.slug) && (
+              {/* 空の項目は表示しない（2026/12 修正依頼 4）。slugは管理用なので出さない（2026/12 修正依頼⑤ 21） */}
+              {caseData.clientName && (
                 <div className={`w-full mt-6 pt-6 border-t ${ROW_RULE}`}>
                   {caseData.clientName && <p className="font-sans text-xs sm:text-sm md:text-[12px] text-[#333] font-bold leading-[2] tracking-[0.08em]">{caseData.clientName}</p>}
-                  {caseData.slug && <p className="font-sans text-xs sm:text-sm md:text-[12px] text-[#2d2a24] font-medium leading-[2] tracking-[0.08em]">{caseData.slug}</p>}
                 </div>
               )}
             </div>

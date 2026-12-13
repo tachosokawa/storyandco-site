@@ -18,7 +18,7 @@ export default function Section({
   children: React.ReactNode
 }) {
   return (
-    <section id={id} className={`w-full ${rule ? SECTION_RULE : ''} ${id ? 'scroll-mt-[80px]' : ''} ${className}`}>
+    <section id={id} className={`w-full ${rule ? SECTION_RULE : ''} ${id ? 'scroll-mt-[80px] md:scroll-mt-[112px]' : ''} ${className}`}>
       <div className={SECTION_INNER}>
         {en && ja && <SectionHeading en={en} ja={ja} />}
         {children}
