@@ -11,6 +11,7 @@ const footerLinks = {
     { label: '採用情報', href: 'https://www.wantedly.com/companies/storyandco' },
     { label: 'お問い合わせ', href: '/contact' },
     { label: 'プライバシーポリシー', href: '/privacy' },
+    { label: 'English', href: '/en' },
   ],
   services: [
     { label: 'PATCH&PLAY', href: '/service/patchandplay' },

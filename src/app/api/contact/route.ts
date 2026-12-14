@@ -35,7 +35,9 @@ export async function POST(req: Request) {
     }
 
     const body = await req.json()
-    const { name, kana, email, tel, company, category, source, message } = body
+    const { name, kana, email, tel, company, category, source, message, country } = body
+    // 英語ページ（/en）からの送信はフリガナを聞かない（2026/12）
+    const isEn = body.lang === 'en'
 
     // Honeypot: if this hidden field is filled, it's a bot
     if (body.website) {
@@ -44,7 +46,7 @@ export async function POST(req: Request) {
     }
 
     // Basic validation
-    if (!name || !kana || !email || !category || !message) {
+    if (!name || (!isEn && !kana) || !email || !category || !message) {
       return NextResponse.json(
         { success: false, error: '必須項目を入力してください。' },
         { status: 400 }
@@ -62,14 +64,14 @@ export async function POST(req: Request) {
     await resend.emails.send({
       from: 'STORY&Co. <support@storyandco.co>',
       to: 'support@storyandco.co',
-      subject: `【STORY&Co.】新しいお問い合わせが届きました`,
+      subject: isEn ? `【STORY&Co.】英語ページからお問い合わせが届きました` : `【STORY&Co.】新しいお問い合わせが届きました`,
        html: `
         <div style="font-family:sans-serif;max-width:600px;margin:0 auto;padding:40px 20px;color:#333;">
           <h2 style="font-size:18px;font-weight:bold;margin-bottom:32px;">新しいお問い合わせが届きました</h2>
           ${[
             // 項目名は日本語にそろえる（2026/12 修正依頼⑤ 12）
             ['お名前', name],
-            ['フリガナ', kana],
+            ...(isEn ? [['国・地域', country || '未回答']] : [['フリガナ', kana]]),
             ['メールアドレス', email],
             ['電話番号', tel || 'なし'],
             ['会社・組織名', company || 'なし'],

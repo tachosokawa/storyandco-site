@@ -7,7 +7,7 @@ export type TopIssue = {
   name: string
   description: string
   example?: string
-  link?: string // 絞り込み一覧ではなく別ページへ送るときだけ指定（例：05）
+  link?: string // 絞り込み一覧ではなく別ページへ送るときだけ指定
 }
 
 export type TopIndustry = {
@@ -20,7 +20,7 @@ export const DEFAULT_TOP_ISSUES: TopIssue[] = [
   { name: '訪れた人の思い出に残る体験をつくりたい', description: '館内や店頭で、その場で仕上がる刺繍・カスタム体験。海外のお客様にも。', example: '東急ステイ様' },
   { name: '廃材・在庫を活かしたい', description: 'クリエイターコミュニティによるアップサイクルの企画・制作・展示・販売。', example: 'MISSONI様' },
   { name: '人が集まる理由をつくりたい', description: '体験型POP-UP、テナントや地域と連携した企画、クリエイター公募。', example: '調布PARCO様' },
-  { name: '自社製品を長く使ってもらいたい', description: '公式リペア・カスタムの受付・加工・発信を一式で。', example: '公式リペア導入ブランド様', link: '/service/patchandplay' },
+  { name: '自社製品を長く使ってもらいたい', description: '公式リペア・カスタムの受付・加工・発信を一式で。', example: 'アークテリクス様' },
   { name: '社員の学びや交流の機会をつくりたい', description: '福利厚生のイベントや研修に、ものづくりの体験を。企画から当日運営まで。', example: '大手企業様の社員・家族向けイベント' },
 ]
 
