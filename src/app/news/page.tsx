@@ -27,7 +27,7 @@ async function getNews() {
       endpoint: 'news',
       queries: { limit: 100, orders: '-publishDate' },
       customRequestInit: {
-        next: { revalidate: 86400 }
+        next: { revalidate: 3600 }
       }
     })
     // 英語版のお知らせ（タイトルに日本語がない記事）は一覧に出さない。記事のページは残す（TOPのNewsと同じ扱い）

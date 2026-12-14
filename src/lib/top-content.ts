@@ -44,7 +44,7 @@ export async function getTopContent(): Promise<{ issues: TopIssue[]; industries:
     const data = (await client.get({
       endpoint: 'company',
       queries: { fields: 'topIssues,topIndustries' },
-      customRequestInit: { next: { revalidate: 86400 } },
+      customRequestInit: { next: { revalidate: 3600 } },
     })) as CompanyTopFields
     const issues = (data.topIssues || [])
       .filter((i) => i.name)
