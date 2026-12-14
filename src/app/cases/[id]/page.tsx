@@ -23,9 +23,10 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
         next: { revalidate: 3600 }
       }
     })
-    const description = data.summary
-      || (data.content ? data.content.replace(/<[^>]*>/g, '').slice(0, 120) + '...' : '')
-      || `STORY&Co.の事例: ${data.title}`
+    // 説明文は「概要」の文だけで作る。概要が空のときだけ本文の冒頭を使う（2026/12 修正依頼⑤ 29）
+    const description = (data.excerpt || data.summary || '').trim()
+      || (data.body ? data.body.replace(/<[^>]*>/g, '').trim().slice(0, 120) + '…' : '')
+      || data.title
     return {
       title: data.title,
       description,
@@ -91,7 +92,7 @@ export default async function CaseDetailPage({ params }: { params: Promise<{ id:
     notFound()
   }
 
-  const caseDescription = caseData.summary
+  const caseDescription = caseData.excerpt || caseData.summary
     || (caseData.body ? caseData.body.replace(/<[^>]*>/g, '').slice(0, 120) : '')
     || caseData.title
 
