@@ -3,6 +3,7 @@ import { INNER_X } from '@/lib/ui'
 
 // ページ下のお問い合わせ（全ページ共通）。行ごとの全幅の線はやめ、欄の中に
 // お問い合わせの枠付きボタンと、採用情報（Wantedly）の文字リンクを置く（2026/12 修正依頼③）。上下の線は前後の欄・フッターの線が兼ねる
+// 見出しと本文は、自社で事業を運営し実行まで担う会社としての言い方に（2026/12）
 // href：PATCH&PLAYのページや事例から開くときは、種別を選んだ状態のお問い合わせへ（2026/12 修正依頼⑤ 4）
 export default function ContactSection({ href = '/contact' }: { href?: string }) {
   return (
@@ -18,9 +19,11 @@ export default function ContactSection({ href = '/contact' }: { href?: string })
             <span id="contact-colorful6">c</span>
             <span id="contact-colorful7">t</span>
           </h2>
-          <h2 className="font-sans font-bold text-[16px] md:text-lg lg:text-[20px] tracking-[0.04em] text-center mt-4 md:mt-5 text-[#333]" style={{ lineHeight: '2' }}>お気軽にお問い合わせください</h2>
+          <h2 className="font-sans font-bold text-[16px] md:text-lg lg:text-[20px] tracking-[0.04em] text-center mt-4 md:mt-5 text-[#333]" style={{ lineHeight: '2' }}>次の物語を、一緒につくりませんか。</h2>
           <p className="font-sans font-medium text-sm md:text-base lg:text-[16px] tracking-[0.04em] text-[#333] mt-4 md:mt-10 text-left md:mx-auto md:max-w-[700px]" style={{ lineHeight: '2' }}>
-          少しでもご興味を持っていただけましたら、何ができるかもこちらで考えてみますので、まずはお問い合わせいただけると幸いです。
+          企業や地域が持つ資産や魅力を、人の心を動かす体験へ。<br className="hidden md:inline" />
+          企画から制作、現場での運営まで、自社でお店やコミュニティを営んできた私たちがご一緒します。<br className="hidden md:inline" />
+          構想段階からでも、お気軽にご相談ください。
           </p>
         </Link>
         <div className="mt-10 md:mt-12 flex flex-col items-center gap-6">
