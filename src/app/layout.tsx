@@ -17,7 +17,7 @@ export const metadata: Metadata = {
     template: '%s | STORY & Co.',
   },
   description:
-    'STORY&Co.（ストーリーアンドカンパニー）は体験をデザインすることで人生に出会いと変化をもたらす企業です。AND STORY・NewMake・タワーのアワーなどのプラットフォーム・コミュニティ事業を展開しています。',
+    'STORY&Co.（ストーリーアンドカンパニー）は、刺繍とお直しの店「PATCH&PLAY」と、1,600名以上のクリエイターコミュニティ「NewMake」を運営。そこで培ったノウハウを活かして、企業・自治体の体験づくりを企画から運営まで担います。',
   keywords: ['STORY&Co', 'ストーリーアンドカンパニー', 'コミュニティ', 'AND STORY', 'NewMake', 'アップサイクル'],
   openGraph: {
     type: 'website',
