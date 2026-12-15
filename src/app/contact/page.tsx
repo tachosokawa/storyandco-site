@@ -170,7 +170,7 @@ export default function ContactPage() {
 
             <div>
               <label htmlFor="message" className="font-sans block text-sm font-bold text-[#2d2a24] leading-[2] tracking-[0.04em] mb-2">
-                お問合せ内容<span className="text-[#EF4444] ml-1 text-xs">＊必須</span>
+                お問い合わせ内容<span className="text-[#EF4444] ml-1 text-xs">＊必須</span>
               </label>
               <textarea
                 id="message"

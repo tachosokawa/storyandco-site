@@ -103,7 +103,7 @@ export default function PrivacyPage() {
         </p>
 
         <div className="mt-16 pt-8 border-t border-[#D0C8B8]">
-          <p className="mb-2">上記プライバシーポリシーについてのお問合せは下記までメールにてご連絡お願いいたします。</p>
+          <p className="mb-2">上記プライバシーポリシーについてのお問い合わせは下記までメールにてご連絡お願いいたします。</p>
           <p className="mt-4 font-bold">株式会社STORY&Co. サポートデスク</p>
           <p>メールアドレス：<a href="mailto:support@storyandco.co" className="text-[#18bed7] hover:underline">support@storyandco.co</a></p>
         </div>

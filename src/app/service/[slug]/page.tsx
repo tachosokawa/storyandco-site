@@ -174,7 +174,7 @@ export default async function ServiceDetailPage({ params }: { params: Promise<{ 
               { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'ファスナー交換（スラックス）' }, priceSpecification: { '@type': 'UnitPriceSpecification', price: '3300', priceCurrency: 'JPY', valueAddedTaxIncluded: true } },
               { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'ウエスト調整（紳士スラックス・後ろ中心）' }, priceSpecification: { '@type': 'UnitPriceSpecification', price: '3900', priceCurrency: 'JPY', valueAddedTaxIncluded: true } },
               { '@type': 'Offer', itemOffered: { '@type': 'Service', name: '袖丈つめ（ジャケット・筒袖まつり）' }, priceSpecification: { '@type': 'UnitPriceSpecification', price: '3900', priceCurrency: 'JPY', valueAddedTaxIncluded: true } },
-              { '@type': 'Offer', itemOffered: { '@type': 'Service', name: '刺繡・ワッペン（カスタム）' } },
+              { '@type': 'Offer', itemOffered: { '@type': 'Service', name: '刺繍・ワッペン（カスタム）' } },
               { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'アップサイクル' } },
             ],
           },
@@ -213,10 +213,10 @@ export default async function ServiceDetailPage({ params }: { params: Promise<{ 
             },
             {
               '@type': 'Question',
-              name: 'お直しと一緒に、刺繡やワッペンもできますか？',
+              name: 'お直しと一緒に、刺繍やワッペンもできますか？',
               acceptedAnswer: {
                 '@type': 'Answer',
-                text: 'できます。お直し跡を生かしたワンポイント刺繡や、お好みのワッペン付けなど、あなた通りのカスタムをご提案します。',
+                text: 'できます。お直し跡を生かしたワンポイント刺繍や、お好みのワッペン付けなど、あなた通りのカスタムをご提案します。',
               },
             },
             {
@@ -410,7 +410,7 @@ export default async function ServiceDetailPage({ params }: { params: Promise<{ 
                 企業・ブランドとのコラボレーション
               </h2>
               <p className="font-sans text-[12px] md:text-[16px] font-medium text-[#333] leading-[2] tracking-[0.08em] mt-6 md:mt-[40px]">
-                PATCH&PLAYでは、企業・ブランド・自治体の皆さまと共に、サステナビリティやアップサイクル文化を発信するコラボレーション企画を提供しています。限定パッチや刺繡アイテムの共同制作、POP-UP・展示の共同開催、ブランドやイベントテーマに合わせたデザイン提案など、世界観や素材を生かした多様なプロモーションが可能です。CSRキャンペーンとの連動や商業施設での展示など、企画内容や展開方法を目的に合わせた最適なかたちでご提案します。さらに、NewMakeとの連動によって、企業が伝えたいメッセージをより創造的に届ける設計も可能です。
+                PATCH&PLAYでは、企業・ブランド・自治体の皆さまと共に、サステナビリティやアップサイクル文化を発信するコラボレーション企画を提供しています。限定パッチや刺繍アイテムの共同制作、POP-UP・展示の共同開催、ブランドやイベントテーマに合わせたデザイン提案など、世界観や素材を生かした多様なプロモーションが可能です。CSRキャンペーンとの連動や商業施設での展示など、企画内容や展開方法を目的に合わせた最適なかたちでご提案します。さらに、NewMakeとの連動によって、企業が伝えたいメッセージをより創造的に届ける設計も可能です。
               </p>
             </div>
             {/* Right column: image */}
