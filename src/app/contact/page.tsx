@@ -1,6 +1,7 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
+import Script from 'next/script'
 import CommonButton from '@/components/CommonButton'
 
 // お問い合わせ種別。value はメール・GA4にそのまま送る
@@ -15,6 +16,9 @@ const CATEGORIES = [
 ]
 const CATEGORY_BY_TYPE: Record<string, string> = { patchandplay: 'PATCH&PLAYについて', newmake: 'NewMakeについて' }
 
+// Cloudflare Turnstile のサイトキー。Vercelの環境変数に入れたときだけ表示する（2026/12 修正依頼⑤ 33）
+const TURNSTILE_SITE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY || ''
+
 // 当社を何で知ったか（2026/12 修正依頼⑤ 3）
 const SOURCES = ['検索', 'Instagram', 'PATCH&PLAYの店舗', '知人・取引先の紹介', '記事・プレスリリース', 'イベント', 'その他']
 
@@ -23,6 +27,11 @@ export default function ContactPage() {
   const [sent, setSent] = useState(false)
   // PATCH&PLAYのページや事例から来たとき（/contact?type=patchandplay）は、種別を「PATCH&PLAYについて」で選んだ状態で開く（2026/12 修正依頼⑤ 4）
   const [category, setCategory] = useState('')
+  // ページを開いた時刻。開いてすぐの送信を機械的なものとして見分ける
+  const openedAt = useRef(0)
+  useEffect(() => {
+    openedAt.current = Date.now()
+  }, [])
   useEffect(() => {
     const type = new URLSearchParams(window.location.search).get('type')
     if (type && CATEGORY_BY_TYPE[type]) setCategory(CATEGORY_BY_TYPE[type])
@@ -45,6 +54,9 @@ export default function ContactPage() {
     // Honeypot field for bot detection
     const honeypot = (form.querySelector('#website') as HTMLInputElement)?.value
     if (honeypot) data.website = honeypot
+    data.elapsed = String(openedAt.current ? Date.now() - openedAt.current : 0)
+    const turnstileToken = (form.querySelector('[name="cf-turnstile-response"]') as HTMLInputElement | null)?.value
+    if (turnstileToken) data.turnstileToken = turnstileToken
     try {
       const res = await fetch('/api/contact', {
         method: 'POST',
@@ -54,10 +66,12 @@ export default function ContactPage() {
       if (!res.ok) {
         throw new Error(`送信エラー: ${res.status}`)
       }
+      const result = await res.json().catch(() => ({}))
       setSent(true)
-      // GA4：送信が完了したときだけ計測（リニューアル前後の比較用）。generate_lead は GA4 の推奨イベント
+      // GA4：メールが実際に届いたとき（delivered: true）だけ計測。機械的な送信は数えない（2026/12 修正依頼⑤ 33）
+      // generate_lead は GA4 の推奨イベント
       // inquiry_category（種別）はGA4のカスタムディメンションに登録して、種別ごとに見られるようにする（2026/12 修正依頼⑤ 5）
-      if (typeof window !== 'undefined' && (window as any).gtag) {
+      if (result?.delivered === true && typeof window !== 'undefined' && (window as any).gtag) {
         (window as any).gtag('event', 'contact_form_submit', {
           event_category: 'engagement',
           event_label: data.category,
@@ -113,8 +127,8 @@ export default function ContactPage() {
               <input type="text" id="website" name="website" tabIndex={-1} autoComplete="off" />
             </div>
             {[
-              { label: 'お名前', id: 'name', placeholder: '松岡 正剛', required: true, autoComplete: 'name' },
-              { label: 'フリガナ', id: 'kana', placeholder: 'マツオカ セイゴウ', required: true, autoComplete: 'off' },
+              { label: 'お名前', id: 'name', placeholder: '山田 太郎', required: true, autoComplete: 'name' },
+              { label: 'フリガナ', id: 'kana', placeholder: 'ヤマダ タロウ', required: true, autoComplete: 'off' },
               { label: 'メールアドレス', id: 'email', placeholder: 'monogatari@storyandco.co', required: true, type: 'email', autoComplete: 'email' },
               { label: '電話番号', id: 'tel', placeholder: '00-0000-0000', type: 'tel', autoComplete: 'tel' },
               { label: '会社・組織名', id: 'company', placeholder: '株式会社モノガタリ', autoComplete: 'organization' },
@@ -192,6 +206,13 @@ export default function ContactPage() {
                 プライバシーポリシーに同意して送信する
               </label>
             </div>
+
+            {TURNSTILE_SITE_KEY && (
+              <>
+                <Script src="https://challenges.cloudflare.com/turnstile/v0/api.js" strategy="afterInteractive" />
+                <div className="cf-turnstile" data-sitekey={TURNSTILE_SITE_KEY} data-language="ja" />
+              </>
+            )}
 
             <CommonButton
               buttonText={sending ? '送信中...' : '送信する'}

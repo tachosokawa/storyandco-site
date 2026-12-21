@@ -1,10 +1,12 @@
 import type { Metadata } from 'next'
+import { OGP_IMAGE } from '@/lib/ogp'
 
 export const metadata: Metadata = {
   title: 'プライバシーポリシー',
   description: 'STORY&Co.のプライバシーポリシー。個人情報の取り扱いについて。',
   alternates: { canonical: '/privacy' },
-  openGraph: { type: 'website', siteName: 'STORY & Co.', url: '/privacy' },
+  openGraph: { type: 'website', siteName: 'STORY & Co.', url: '/privacy', images: [OGP_IMAGE] },
+  twitter: { card: 'summary_large_image', images: [OGP_IMAGE] },
 }
 
 export default function PrivacyPage() {

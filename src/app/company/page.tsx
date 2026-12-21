@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { OGP_IMAGE } from '@/lib/ogp'
 import ContactSection from '@/components/ContactSection'
 import Section from '@/components/Section'
 import { CARD, ROW_RULE } from '@/lib/ui'
@@ -16,7 +17,8 @@ export const metadata: Metadata = {
   title: '会社のこと',
   description: 'STORY&Co.の会社情報。ミッション・ビジョン・バリュー、代表メッセージ、メンバー紹介、会社概要。',
   alternates: { canonical: '/company' },
-  openGraph: { type: 'website', siteName: 'STORY & Co.', url: '/company' },
+  openGraph: { type: 'website', siteName: 'STORY & Co.', url: '/company', images: [OGP_IMAGE] },
+  twitter: { card: 'summary_large_image', images: [OGP_IMAGE] },
 }
 
 type MemberItem = {

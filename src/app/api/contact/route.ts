@@ -21,6 +21,23 @@ function isRateLimited(ip: string): boolean {
   return entry.count > RATE_LIMIT
 }
 
+// ページを開いてから送信までの最短時間。これより早い送信は機械的なものとみなす
+const MIN_ELAPSED_MS = 3000
+
+async function verifyTurnstile(secret: string, token: string, ip: string): Promise<boolean> {
+  if (!token) return false
+  try {
+    const form = new URLSearchParams({ secret, response: token })
+    if (ip && ip !== 'unknown') form.set('remoteip', ip)
+    const res = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', { method: 'POST', body: form })
+    const json = (await res.json()) as { success?: boolean }
+    return json.success === true
+  } catch (e) {
+    console.error('Turnstile verify error:', e)
+    return false
+  }
+}
+
 export async function POST(req: Request) {
   try {
     // Rate limiting by IP
@@ -39,10 +56,24 @@ export async function POST(req: Request) {
     // 英語ページ（/en）からの送信はフリガナを聞かない（2026/12）
     const isEn = body.lang === 'en'
 
-    // Honeypot: if this hidden field is filled, it's a bot
-    if (body.website) {
-      // Silently accept but don't send email
-      return NextResponse.json({ success: true })
+    // 機械的な送信（bot）は、エラーを返さずに受け付けたふりをして、メールは送らない。
+    // delivered: false を返し、フォーム側ではGA4の送信件数に数えない（2026/12 修正依頼⑤ 33）
+    // ①隠し欄（website）が埋まっている ②ページを開いてから3秒未満で送られた
+    const elapsed = Number(body.elapsed)
+    if (body.website || !Number.isFinite(elapsed) || elapsed < MIN_ELAPSED_MS) {
+      return NextResponse.json({ success: true, delivered: false })
+    }
+
+    // Cloudflare Turnstile（環境変数 TURNSTILE_SECRET_KEY を入れたときだけ有効）
+    const turnstileSecret = process.env.TURNSTILE_SECRET_KEY
+    if (turnstileSecret) {
+      const ok = await verifyTurnstile(turnstileSecret, String(body.turnstileToken || ''), ip)
+      if (!ok) {
+        return NextResponse.json(
+          { success: false, error: '送信の確認ができませんでした。ページを再読み込みして、もう一度お試しください。' },
+          { status: 400 }
+        )
+      }
     }
 
     // Basic validation
@@ -90,7 +121,7 @@ export async function POST(req: Request) {
         </div>
       `,
     })
-    return NextResponse.json({ success: true })
+    return NextResponse.json({ success: true, delivered: true })
   } catch (error) {
     console.error('Contact form error:', error)
     const errorMessage = error instanceof Error ? error.message : 'Unknown error'

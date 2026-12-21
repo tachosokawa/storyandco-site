@@ -183,12 +183,12 @@ export default function PatchAndPlayService({ service, sns }: { service: any; sn
             </div>
           ))}
         </CardGrid>
-        {/* 検索で来た一般のお客様を店舗サイトへ送る（2026/12） */}
+        {/* 検索で来た一般のお客様を店舗サイトへ送る（2026/12）。参照元が伝わるよう noreferrer は付けない（修正依頼⑤ 31） */}
         <div className="mt-8 md:mt-10">
           <a
             href="https://patchandplay.jp/"
             target="_blank"
-            rel="noopener noreferrer"
+            rel="noopener"
             className="inline-flex items-center justify-center gap-3 min-w-[260px] h-[56px] px-8 border border-[#2d2a24] rounded-lg font-sans font-bold text-[15px] tracking-[0.04em] text-[#2d2a24] hover:bg-[#18bed7] hover:border-[#18bed7] hover:text-white transition-colors"
           >
             PATCH&amp;PLAY公式サイト <span aria-hidden="true">→</span>

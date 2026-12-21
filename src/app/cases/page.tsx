@@ -1,5 +1,6 @@
 import { client } from '@/lib/microcms'
 import type { Metadata } from 'next'
+import { OGP_IMAGE } from '@/lib/ogp'
 import ContactSection from '@/components/ContactSection'
 import CaseCards from '@/components/CaseCards'
 import Section from '@/components/Section'
@@ -12,7 +13,8 @@ export const metadata: Metadata = {
   title: '事例のご紹介',
   description: 'STORY&Co.の事例紹介。PATCH&PLAY・NewMake・地域・イベントプロデュースの実績を、課題・業種から探せます。',
   alternates: { canonical: '/cases' },
-  openGraph: { type: 'website', siteName: 'STORY & Co.', url: '/cases' },
+  openGraph: { type: 'website', siteName: 'STORY & Co.', url: '/cases', images: [OGP_IMAGE] },
+  twitter: { card: 'summary_large_image', images: [OGP_IMAGE] },
 }
 
 type CaseItem = {

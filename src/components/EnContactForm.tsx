@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 
 // 英語ページ（/en）のお問い合わせフォーム。フリガナは聞かない。送信先は日本語のフォームと同じ /api/contact（lang: 'en'）
 const FIELD = 'w-full border border-[#2d2a24] rounded-[6px] bg-white px-4 py-3 font-sans text-[15px] text-[#333] focus:outline-none focus:border-[#18bed7]'
@@ -10,6 +10,10 @@ export default function EnContactForm() {
   const [sending, setSending] = useState(false)
   const [sent, setSent] = useState(false)
   const [error, setError] = useState('')
+  const openedAt = useRef(0)
+  useEffect(() => {
+    openedAt.current = Date.now()
+  }, [])
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
@@ -27,6 +31,7 @@ export default function EnContactForm() {
     }
     const honeypot = String(f.get('website') || '')
     if (honeypot) data.website = honeypot
+    data.elapsed = String(openedAt.current ? Date.now() - openedAt.current : 0)
     try {
       const res = await fetch('/api/contact', {
         method: 'POST',
@@ -34,8 +39,9 @@ export default function EnContactForm() {
         body: JSON.stringify(data),
       })
       if (!res.ok) throw new Error(String(res.status))
+      const result = await res.json().catch(() => ({}))
       setSent(true)
-      if (typeof window !== 'undefined' && (window as any).gtag) {
+      if (result?.delivered === true && typeof window !== 'undefined' && (window as any).gtag) {
         ;(window as any).gtag('event', 'generate_lead', { inquiry_category: data.category })
       }
     } catch {

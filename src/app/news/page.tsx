@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import { client } from '@/lib/microcms'
 import type { Metadata } from 'next'
+import { OGP_IMAGE } from '@/lib/ogp'
 import ContactSection from '@/components/ContactSection'
 import Section from '@/components/Section'
 import NewsIndexClient from '@/components/NewsIndexClient'
@@ -10,7 +11,8 @@ export const metadata: Metadata = {
   title: 'お知らせ・プレスリリース',
   description: 'STORY&Co.のお知らせ・プレスリリース・メディア掲載・イベント情報。PATCH&PLAY・NewMakeの最新情報を掲載しています。',
   alternates: { canonical: '/news' },
-  openGraph: { type: 'website', siteName: 'STORY & Co.', url: '/news' },
+  openGraph: { type: 'website', siteName: 'STORY & Co.', url: '/news', images: [OGP_IMAGE] },
+  twitter: { card: 'summary_large_image', images: [OGP_IMAGE] },
 }
 
 const tabs = [

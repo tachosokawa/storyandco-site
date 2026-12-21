@@ -1,6 +1,7 @@
 import { client } from '@/lib/microcms'
 import { notFound } from 'next/navigation'
 import type { Metadata } from 'next'
+import { OGP_IMAGE } from '@/lib/ogp'
 import Image from 'next/image'
 import SlideCardsSectionClient from '@/components/SlideCardsSectionClient'
 import ContactSection from '@/components/ContactSection'
@@ -39,7 +40,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       title: service.title,
       description: service.description,
       alternates: { canonical: `/service/${slug}` },
-      openGraph: { url: `/service/${slug}` },
+      openGraph: { url: `/service/${slug}`, images: [OGP_IMAGE] },
+      twitter: { card: 'summary_large_image', images: [OGP_IMAGE] },
     }
   } catch {
     return { title: 'サービス詳細' }
@@ -233,7 +235,17 @@ export default async function ServiceDetailPage({ params }: { params: Promise<{ 
 
   // 公式SNS（PATCH&PLAY・NewMake）。アイコンだけのリンクなので、読み上げ用の名前を aria-label で付ける（2026/12 修正依頼⑤ 8）
   const snsBlock = (slug === 'patchandplay' || slug === 'newmake') ? (
-<div className="mt-8 md:mt-[60px]">
+<div className="mt-8 md:mt-[60px] flex flex-wrap items-start gap-x-10 gap-y-6">
+              {/* PATCH&PLAYは「公式SNS」の左隣に公式サイトを置く。参照元がP&Pサイト側に伝わるよう noreferrer は付けない（2026/12 修正依頼⑤ 31） */}
+              {slug === 'patchandplay' && (
+                <div>
+                  <p className="font-sans text-[12px] md:text-[14px] text-[#2d2a24] font-bold tracking-[0.08em] leading-[2]">公式サイト</p>
+                  <a href="https://patchandplay.jp/" target="_blank" rel="noopener" className="inline-flex items-center gap-2 mt-2 min-h-[24px] font-sans font-semibold text-[14px] md:text-[16px] tracking-[0.04em] text-[#2d2a24] hover:text-[#18bed7] transition-colors">
+                    patchandplay.jp <span aria-hidden="true">→</span>
+                  </a>
+                </div>
+              )}
+              <div>
                 <p className="font-sans text-[12px] md:text-[14px] text-[#2d2a24] font-bold tracking-[0.08em] leading-[2]">公式SNS</p>
                 <div className="flex items-center gap-4 mt-2">
                   {slug === 'patchandplay' && (
@@ -258,6 +270,7 @@ export default async function ServiceDetailPage({ params }: { params: Promise<{ 
                     </a>
                   )}
                 </div>
+              </div>
               </div>
   ) : null
 
