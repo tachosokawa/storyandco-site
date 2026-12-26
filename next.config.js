@@ -21,11 +21,10 @@ const nextConfig = {
   },
   async redirects() {
     return [
-      // 2026-12 TOP改修：事業の一覧ページと採用ページを廃止
+      // 2026-12 TOP改修：事業の一覧ページを廃止
       { source: '/service', destination: '/#business', permanent: true },
       // SDGs推進支援のページは廃止し、NewMakeへ（2026/12/4 修正依頼②）
       { source: '/service/sdgs', destination: '/service/newmake', permanent: true },
-      { source: '/recruit', destination: 'https://www.wantedly.com/companies/storyandco', permanent: true },
       // 事例の旧い区分の一覧は廃止し、事例一覧へ（2026/12 修正依頼⑤ 15）
       { source: '/cases/category/:path*', destination: '/cases', permanent: true },
       // 旧WordPressの記事（/our-story/〜）。対応表（Drive「旧URL our-story 一覧」）のとおり。表にないものは /news へ（2026/12 修正依頼⑤ 27）

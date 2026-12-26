@@ -2,7 +2,7 @@ import Link from 'next/link'
 import { INNER_X } from '@/lib/ui'
 
 // ページ下のお問い合わせ（全ページ共通）。行ごとの全幅の線はやめ、欄の中に
-// お問い合わせの枠付きボタンと、採用情報（Wantedly）の文字リンクを置く（2026/12 修正依頼③）。上下の線は前後の欄・フッターの線が兼ねる
+// お問い合わせの枠付きボタンと、採用情報の文字リンクを置く（2026/12 修正依頼③）。上下の線は前後の欄・フッターの線が兼ねる
 // 見出しと本文は、自社で事業を運営し実行まで担う会社としての言い方に（2026/12）
 // href：PATCH&PLAYのページや事例から開くときは、種別を選んだ状態のお問い合わせへ（2026/12 修正依頼⑤ 4）
 export default function ContactSection({ href = '/contact' }: { href?: string }) {
@@ -33,14 +33,12 @@ export default function ContactSection({ href = '/contact' }: { href?: string })
           >
             お問い合わせ <span aria-hidden="true">→</span>
           </Link>
-          <a
-            href="https://www.wantedly.com/companies/storyandco"
-            target="_blank"
-            rel="noopener noreferrer"
+          <Link
+            href="/recruit"
             className="group inline-flex items-center gap-2 min-h-[44px] font-sans font-semibold text-[14px] tracking-[0.04em] text-[#333] hover:text-[#18bed7] transition-colors"
           >
-            採用情報（Wantedly）<span aria-hidden="true" className="transition-transform group-hover:translate-x-1">→</span>
-          </a>
+            採用情報 <span aria-hidden="true" className="transition-transform group-hover:translate-x-1">→</span>
+          </Link>
         </div>
       </div>
     </section>

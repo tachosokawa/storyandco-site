@@ -5,12 +5,12 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import Image from 'next/image'
 
-const navItems = [
+const navItems: { label: string; href: string; external?: boolean }[] = [
   { label: '会社のこと', href: '/company' },
   { label: '事業のこと', href: '/#business' },
   { label: '事例のご紹介', href: '/cases' },
   { label: 'インフォメーション', href: '/news' },
-  { label: '採用情報', href: 'https://www.wantedly.com/companies/storyandco', external: true },
+  { label: '採用情報', href: '/recruit' },
 ]
 
 export function Header() {

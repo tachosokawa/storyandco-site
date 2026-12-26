@@ -48,7 +48,6 @@ const jsonLd = {
   description:
     'STORY&Co.は体験をデザインすることで人生に出会いと変化をもたらす企業です。',
   sameAs: [
-    'https://www.wantedly.com/companies/storyandco',
     'https://www.instagram.com/newmakelabo/',
   ],
   contactPoint: {

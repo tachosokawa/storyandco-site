@@ -14,7 +14,7 @@ const CATEGORIES = [
   '一緒に何かやりたい',
   'その他',
 ]
-const CATEGORY_BY_TYPE: Record<string, string> = { patchandplay: 'PATCH&PLAYについて', newmake: 'NewMakeについて' }
+const CATEGORY_BY_TYPE: Record<string, string> = { patchandplay: 'PATCH&PLAYについて', newmake: 'NewMakeについて', recruit: '採用について' }
 
 // Cloudflare Turnstile のサイトキー。Vercelの環境変数に入れたときだけ表示する（2026/12 修正依頼⑤ 33）
 const TURNSTILE_SITE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY || ''
