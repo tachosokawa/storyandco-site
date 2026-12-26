@@ -111,7 +111,7 @@ export default function ContactPage() {
         {/* 送信完了の画面では出さない（2026/12 修正依頼⑤ 9） */}
         {!sent && (
           <p className="font-sans font-medium text-[16px] md:text-base lg:text-[16px] leading-[2] tracking-[0.04em] text-[#2d2a24] mt-4 md:mt-5 text-left mx-auto px-4 md:px-0 mb-12">
-            少しでもご興味持っていただけましたら、まずはお問い合わせください。
+            お仕事のご相談も、「一緒に何かやりたい」も、お気軽にお聞かせください。
           </p>
         )}
 
@@ -127,8 +127,8 @@ export default function ContactPage() {
               <input type="text" id="website" name="website" tabIndex={-1} autoComplete="off" />
             </div>
             {[
-              { label: 'お名前', id: 'name', placeholder: '山田 太郎', required: true, autoComplete: 'name' },
-              { label: 'フリガナ', id: 'kana', placeholder: 'ヤマダ タロウ', required: true, autoComplete: 'off' },
+              { label: 'お名前', id: 'name', placeholder: '物語 つむぎ', required: true, autoComplete: 'name' },
+              { label: 'フリガナ', id: 'kana', placeholder: 'モノガタリ ツムギ', required: true, autoComplete: 'off' },
               { label: 'メールアドレス', id: 'email', placeholder: 'monogatari@storyandco.co', required: true, type: 'email', autoComplete: 'email' },
               { label: '電話番号', id: 'tel', placeholder: '00-0000-0000', type: 'tel', autoComplete: 'tel' },
               { label: '会社・組織名', id: 'company', placeholder: '株式会社モノガタリ', autoComplete: 'organization' },
