@@ -29,19 +29,20 @@ const BOTTOM_PHOTOS = [
   { src: '/images/service/pp-bottom-fullbody.webp', alt: 'PATCH&PLAYで刺繍のカスタムをした服の着こなし' },
 ]
 
+// 住所とアクセスは patchandplay.jp の店舗ページの表記に合わせる（2026/12）
 // 店舗（営業時間は書かない。営業時間・臨時休業はGoogleマップだけで管理する）。説明文は置かず、店名・住所とアクセス・地図の導線だけ（2026/12 修正依頼③ 13）
 const STORES = [
   {
     name: 'PATCH&PLAY 原宿',
-    address: '〒150-0001 東京都渋谷区神宮前6丁目6-2 原宿ベルピア 1F',
-    access: '原宿駅 徒歩5分',
+    address: '〒150-0001 東京都渋谷区神宮前6丁目6-2 原宿ベルピア104',
+    access: '明治神宮前〈原宿〉駅から徒歩3分',
     map: 'https://share.google/Xc1W2xQNhRepS6TIV',
     image: '/images/service/pp-harajuku-sign.webp',
   },
   {
     name: 'PATCH&PLAY 新宿',
     address: '〒160-0022 東京都新宿区新宿3丁目7-1 東急ステイ新宿 1F',
-    access: '新宿三丁目駅 C3出口 徒歩1分・JR新宿駅 徒歩8分',
+    access: '新宿三丁目駅C3出口から徒歩1分',
     map: 'https://share.google/d1U2yjHM9XiClMEJK',
     image: '/images/service/pp-shinjuku.webp',
   },
