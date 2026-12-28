@@ -12,6 +12,7 @@ const CATEGORIES = [
   '取材・メディアについて',
   '採用について',
   '一緒に何かやりたい',
+  '営業・サービスのご案内', // 売り込みを本当の相談と分けて数えるため（2026/12/28）
   'その他',
 ]
 const CATEGORY_BY_TYPE: Record<string, string> = { patchandplay: 'PATCH&PLAYについて', newmake: 'NewMakeについて', recruit: '採用について' }
