@@ -124,7 +124,7 @@ export default async function NewsDetailPage({ params }: { params: Promise<{ id:
                     ? newsData.category.map((c: string) => c === 'お知らせ' ? 'インフォメーション' : c).join(' | ')
                     : ''}
                 </Link>
-                <h2 className="font-sans font-bold text-[20px] md:text-[28px] text-[#2d2a24] leading-[2] tracking-[0.04em] mt-2 sm:mt-4 md:mt-[20px] mb-9 md:mb-[40px]">{newsData.title}</h2>
+                <h1 className="font-sans font-bold text-[20px] md:text-[28px] text-[#2d2a24] leading-[2] tracking-[0.04em] mt-2 sm:mt-4 md:mt-[20px] mb-9 md:mb-[40px]">{newsData.title}</h1>
                 <div className="flex flex-wrap items-center mb-10 gap-2">
                   <p className="font-sans text-[12px] sm:text-sm md:text-[14px] text-[#2d2a24] font-medium leading-[1]">
                     {(() => { const d = new Date(newsData.publishDate); return `${d.getUTCFullYear()}.${String(d.getUTCMonth()+1).padStart(2,'0')}.${String(d.getUTCDate()).padStart(2,'0')}`; })()}

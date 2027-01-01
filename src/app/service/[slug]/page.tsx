@@ -310,13 +310,13 @@ export default async function ServiceDetailPage({ params }: { params: Promise<{ 
               {serviceData.category || ''}
             </p>
             {serviceData.logo ? (
-              <img
+              <h1 className="mt-6 md:mt-[40px]"><img
                 src={serviceData.logo.url}
                 alt={serviceData.title}
-                className="mt-6 md:mt-[40px] max-w-[200px] md:max-w-[300px] h-auto"
-              />
+                className="max-w-[200px] md:max-w-[300px] h-auto"
+              /></h1>
             ) : (
-              <h2 className="font-sans font-bold text-[30px] md:text-[48px] text-[#2d2a24] leading-[1.4] tracking-[0.04em] mt-6 md:mt-[40px]">{serviceData.title}</h2>
+              <h1 className="font-sans font-bold text-[30px] md:text-[48px] text-[#2d2a24] leading-[1.4] tracking-[0.04em] mt-6 md:mt-[40px]">{serviceData.title}</h1>
             )}
             {serviceData.description && (
               <p className="font-sans text-[12px] md:text-[16px] font-medium text-[#333] leading-[2] tracking-[0.08em] mt-6 md:mt-[40px]">{serviceData.description}</p>

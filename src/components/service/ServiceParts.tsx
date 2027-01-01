@@ -86,9 +86,9 @@ export function ServiceHero({
         <div className="font-sans flex flex-col justify-center">
           {category && <p className="font-sans text-[12px] md:text-[14px] text-[#333] font-bold tracking-[0.08em] leading-[2]">{category}</p>}
           {logo ? (
-            <img src={logo.url} alt={title} className="mt-6 md:mt-[40px] max-w-[200px] md:max-w-[300px] h-auto" />
+            <h1 className="mt-6 md:mt-[40px]"><img src={logo.url} alt={title} className="max-w-[200px] md:max-w-[300px] h-auto" /></h1>
           ) : (
-            <h2 className="font-sans font-bold text-[30px] md:text-[40px] lg:text-[48px] text-[#2d2a24] leading-[1.4] tracking-[0.04em] mt-6 md:mt-[40px]">{titleWithBreaks(title)}</h2>
+            <h1 className="font-sans font-bold text-[30px] md:text-[40px] lg:text-[48px] text-[#2d2a24] leading-[1.4] tracking-[0.04em] mt-6 md:mt-[40px]">{titleWithBreaks(title)}</h1>
           )}
           {catchFirst ? [catchEl, descEl] : [descEl, catchEl]}
           {sns}
